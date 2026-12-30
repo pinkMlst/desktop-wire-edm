@@ -243,10 +243,11 @@ G1 Y-5 F200     ; jog Y by -5 mm
 ## Known issues
 
 - **Y idler side removed, table is somewhat flimsy.** Rev 3.8z7 removed r3_06 because it bound against the frame and twisted the drive side r3_05. The archived parts are in [history/removed_y_idler_r3_06/](history/removed_y_idler_r3_06/). The idler hardware was 2 rollers, 2 bolts, 2 nuts and 4 spacers, and the rollers ran directly on the left extrusion with no rail. Without the idler, the U-table is a one-sided cantilever supported only by r3_05, so cutting and flushing forces twist it. The proposed fix is a second Y stepper and leadscrew on the idler side (dual-drive Y). Clone Y onto the CNC Shield V3 A slot with jumpers, so GRBL needs no change. The screws must be parallel, and a skipped step racks the table, so square it against a hard stop. [#1](https://github.com/pinkMlst/desktop-wire-edm/issues/1).
-- **Workpiece holding is open.** This is tied to the Y idler issue. The current holder is the r3_07 U-table with r3_07b edge clamp bars, plus the r3_07c small-part crossbar for small blanks. The table is only as stiff as the one-sided Y support, and small parts still need a repeatable clamp that stays clear of the wire and the dielectric. See the workpiece-holding issue, linked from [#1](https://github.com/pinkMlst/desktop-wire-edm/issues/1).
-- **GRBL Hold does not auto-resume.** When GP11 pulls Hold low, GRBL stays in Feed Hold after the short clears. Send a tilde to resume. GP12 auto-resume is open.
-- **No limit switches yet.** Mechanical switches, printed mounts, and XY-only homing are open.
-- **Soft limits are larger than measured travel.** $130=150 and $131=110, while measured travel is about 145 x 98 mm.
+- **Workpiece holding is open.** This is tied to the Y idler issue. The current holder is the r3_07 U-table with r3_07b edge clamp bars, plus the r3_07c small-part crossbar for small blanks. The table is only as stiff as the one-sided Y support, and small parts still need a repeatable clamp that stays clear of the wire and the dielectric. See [#2](https://github.com/pinkMlst/desktop-wire-edm/issues/2), linked from [#1](https://github.com/pinkMlst/desktop-wire-edm/issues/1).
+- **GRBL Hold does not auto-resume.** When GP11 pulls Hold low, GRBL stays in Feed Hold after the short clears. Send a tilde to resume. GP12 auto-resume is open: [#6](https://github.com/pinkMlst/desktop-wire-edm/issues/6).
+- **No limit switches yet.** Mechanical switches and printed mounts are [#3](https://github.com/pinkMlst/desktop-wire-edm/issues/3). XY-only homing is [#4](https://github.com/pinkMlst/desktop-wire-edm/issues/4). Pico touch-off on Probe/SCL is [#5](https://github.com/pinkMlst/desktop-wire-edm/issues/5).
+- **Soft limits are larger than measured travel.** $130=150 and $131=110, while measured travel is about 145 x 98 mm. See [#7](https://github.com/pinkMlst/desktop-wire-edm/issues/7).
+- **r3_05 drop leg stiffness.** The drive-side riser now carries the table alone. See [#8](https://github.com/pinkMlst/desktop-wire-edm/issues/8).
 
 ## Repository layout
 
