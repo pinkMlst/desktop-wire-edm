@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1270 880" width="1270" height="880" font-family="sans-serif">
+<rect width="1270" height="880" fill="#ffffff"/>
+<!-- spark -->
+<g stroke="#2f6fd6" stroke-width="3" fill="none" stroke-linecap="round">
+  <path d="M130,130 L130,90 L340,90"/>
+  <path d="M440,90 L640,90"/>
+  <path d="M640,90 L700,90 L700,120"/>
+  <path d="M700,160 L700,262"/>
+  <path d="M700,372 L700,430 L880,430"/>
+  <path d="M640,90 L640,112 L560,112 L560,128"/>
+  <path d="M600,112 L600,128"/>
+  <path d="M560,172 L560,190 L600,190 L600,172"/>
+  <path d="M580,190 L580,285 L440,285 L440,800"/>
+  <path d="M940,510 L940,800"/>
+  <path d="M770,430 L770,268"/>
+  <path d="M770,232 L770,140 L740,140"/>
+  <path d="M60,130 L60,800 L940,800"/>
+</g>
+<g fill="none" stroke="#2f6fd6" stroke-width="2.5">
+  <rect x="40" y="130" width="180" height="110" rx="8"/>
+  <rect x="340" y="74" width="100" height="32" rx="4"/>
+  <rect x="660" y="120" width="80" height="40" rx="4"/>
+  <rect x="880" y="410" width="120" height="100" rx="8"/>
+</g>
+<g stroke="#2f6fd6" stroke-width="3">
+  <line x1="544" y1="128" x2="576" y2="128"/><line x1="544" y1="140" x2="576" y2="140"/>
+  <line x1="584" y1="128" x2="616" y2="128"/><line x1="584" y1="140" x2="616" y2="140"/>
+  <line x1="544" y1="160" x2="576" y2="160"/><line x1="544" y1="172" x2="576" y2="172"/>
+  <line x1="584" y1="160" x2="616" y2="160"/><line x1="584" y1="172" x2="616" y2="172"/>
+  <line x1="560" y1="140" x2="560" y2="160"/><line x1="600" y1="140" x2="600" y2="160"/>
+</g>
+<rect x="662" y="262" width="76" height="110" rx="4" fill="none" stroke="#2f6fd6" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="672" y1="262" x2="728" y2="372" stroke="#2f6fd6" stroke-width="3"/>
+<polygon points="754,268 786,268 770,236" fill="#2f6fd6"/>
+<line x1="750" y1="232" x2="790" y2="232" stroke="#2f6fd6" stroke-width="4"/>
+<g fill="#111" font-size="14">
+  <text x="130" y="175" text-anchor="middle" font-weight="bold" font-size="16">DROK 0-60V 8A</text>
+  <text x="130" y="198" text-anchor="middle" font-size="13" fill="#555">set 110V on side switch</text>
+  <text x="130" y="218" text-anchor="middle" font-size="13" fill="#555">+ top, - bottom</text>
+  <text x="140" y="112" font-weight="bold">+60V</text>
+  <text x="70" y="150" font-weight="bold">-</text>
+  <text x="390" y="62" text-anchor="middle" font-weight="bold">50 W 10 Ω</text>
+  <text x="390" y="124" text-anchor="middle" font-size="12" fill="#555">charge resistor</text>
+  <text x="536" y="146" text-anchor="end" font-size="13">2x 4.7 µF</text>
+  <text x="536" y="164" text-anchor="end" font-size="12" fill="#555">in parallel</text>
+  <text x="716" y="112" text-anchor="start" font-weight="bold" font-size="13">Workpiece (+)</text>
+  <text x="652" y="322" text-anchor="end" font-size="13" fill="#555">spark gap</text>
+  <text x="690" y="410" text-anchor="end" font-weight="bold" font-size="13">Wire (-)</text>
+  <text x="796" y="226" font-weight="bold" font-size="13">SR5200</text>
+  <text x="796" y="244" font-size="12" fill="#555">stripe (cathode)</text>
+  <text x="796" y="260" font-size="12" fill="#555">to Workpiece (+)</text>
+  <text x="796" y="280" font-size="12" fill="#555">anode to Drain</text>
+  <text x="940" y="452" text-anchor="middle" font-weight="bold" font-size="15">IRFP250N</text>
+  <text x="940" y="474" text-anchor="middle" font-size="12" fill="#555">N-MOSFET</text>
+  <text x="872" y="424" text-anchor="end" font-weight="bold">D</text>
+  <text x="950" y="504" font-weight="bold">S</text>
+  <text x="872" y="484" text-anchor="end" font-weight="bold">G</text>
+  <text x="990" y="590" font-size="12" fill="#b3261e">metal tab = Drain,</text>
+  <text x="990" y="606" font-size="12" fill="#b3261e">live at 60 V</text>
+  <text x="500" y="830" text-anchor="middle" font-size="13" fill="#555">STAR GND: Row 17 rail (DROK -, cap bank, MOSFET Source, 12V -, Pico GND)</text>
+</g>
+<!-- gate -->
+<g stroke="#c8960a" stroke-width="3" fill="none" stroke-linecap="round">
+  <path d="M170,750 L170,765 L20,765 L20,262 L455,262 L455,370 L470,370"/>
+  
+  <path d="M320,470 L320,590 L290,590"/>
+  <path d="M410,405 L470,405"/>
+  <path d="M650,405 L730,405 L730,480 L740,480"/>
+  <path d="M800,480 L880,480"/>
+  <path d="M840,480 L840,540"/>
+  <path d="M840,604 L840,800"/>
+  <path d="M410,440 L360,440 L360,590 L350,590"/>
+</g>
+<path d="M350,405 L410,405" stroke="#c8960a" stroke-width="3" stroke-dasharray="6 5" fill="none"/>
+<g fill="none" stroke="#c8960a" stroke-width="2.5">
+  <rect x="170" y="690" width="240" height="60" rx="8"/>
+  <rect x="170" y="320" width="240" height="320" rx="8"/>
+  <rect x="470" y="355" width="180" height="120" rx="8"/>
+  <rect x="740" y="464" width="60" height="32" rx="4"/>
+  <rect x="824" y="540" width="32" height="64" rx="4"/>
+</g>
+<g fill="#111">
+  <text x="290" y="716" text-anchor="middle" font-weight="bold" font-size="15">12 V 2 A wall adapter</text>
+  <text x="290" y="736" text-anchor="middle" font-size="12" fill="#555">+ to TC4420 P1/P8, - to GND</text>
+  <text x="178" y="784" font-size="12" font-weight="bold">12V+</text>
+  <text x="290" y="350" text-anchor="middle" font-weight="bold" font-size="15">Raspberry Pi Pico</text>
+  <text x="470" y="374" font-size="12">P1/P8</text>
+  <text x="350" y="256" text-anchor="middle" font-size="12">12V+</text>
+  <text x="398" y="410" text-anchor="end" font-size="13">GP10</text>
+  <text x="398" y="520" text-anchor="end" font-size="13">ADC1</text>
+  <text x="398" y="560" text-anchor="end" font-size="13">ADC0</text>
+  <text x="398" y="600" text-anchor="end" font-size="12">GND (S-09)</text>
+  <text x="560" y="400" text-anchor="middle" font-weight="bold" font-size="15">TC4420EPA</text>
+  <text x="560" y="420" text-anchor="middle" font-size="12" fill="#555">(arrives Wed)</text>
+  <text x="480" y="410" font-size="12">P2 IN</text>
+  <text x="480" y="445" font-size="12">P4/P5 GND</text>
+  <text x="640" y="372" text-anchor="end" font-size="12">P6/P7 OUT</text>
+  <text x="770" y="456" text-anchor="middle" font-size="12">10 Ω gate</text>
+  <text x="864" y="576" font-size="12">10k pull-down</text>
+  <text x="846" y="444" text-anchor="end" font-size="12" fill="#555">gate node V-11</text>
+</g>
+<!-- sense -->
+<g stroke="#1497ad" stroke-width="3" fill="none" stroke-linecap="round">
+  <path d="M640,90 L640,50 L1110,50 L1110,90"/>
+  <path d="M1110,150 L1110,180"/>
+  <path d="M1110,240 L1110,260"/>
+  <path d="M1110,180 L1060,180 L1060,515 L410,515"/>
+  <path d="M830,430 L830,392 L1150,392 L1150,470"/>
+  
+  <path d="M1150,530 L1150,555"/>
+  <path d="M1150,615 L1150,630"/>
+  <path d="M1150,555 L410,555"/>
+  <path d="M350,590 L450,590 L450,800"/>
+</g>
+<g fill="none" stroke="#1497ad" stroke-width="2.5">
+  <rect x="1094" y="90" width="32" height="60" rx="4"/>
+  <rect x="1094" y="180" width="32" height="60" rx="4"/>
+  <rect x="1134" y="470" width="32" height="60" rx="4"/>
+  <rect x="1134" y="555" width="32" height="60" rx="4"/>
+</g>
+<g fill="#111" font-size="12">
+  <text x="1136" y="114">220k</text>
+  <text x="1136" y="130" fill="#555">B-12 to F-12</text>
+  <text x="1136" y="204">10k</text>
+  <text x="1136" y="220" fill="#555">F-12 to F-17</text>
+  <text x="1052" y="172" text-anchor="end" fill="#555">F-12 tap</text>
+  <text x="1110" y="36" text-anchor="middle">Sense 1 divider (cap bank node) to ADC1 (J-02)</text>
+  <text x="1176" y="494">220k</text>
+  <text x="1176" y="510" fill="#555">G-12 to K-12</text>
+  <text x="1176" y="580">10k</text>
+  <text x="1176" y="596" fill="#555">K-12 to K-17</text>
+  <text x="1160" y="548" fill="#555">K-12 tap</text>
+  <text x="1150" y="670" text-anchor="middle">Sense 2 (Drain)</text>
+  <text x="1150" y="686" text-anchor="middle">to ADC0 (K-02)</text>
+</g>
+<g stroke="#111" stroke-width="2.5">
+  <line x1="424" y1="800" x2="456" y2="800"/><line x1="430" y1="806" x2="450" y2="806"/><line x1="436" y1="812" x2="444" y2="812"/>
+  <line x1="824" y1="800" x2="856" y2="800"/><line x1="830" y1="806" x2="850" y2="806"/><line x1="836" y1="812" x2="844" y2="812"/>
+  <line x1="434" y1="800" x2="466" y2="800"/><line x1="440" y1="806" x2="460" y2="806"/><line x1="446" y1="812" x2="454" y2="812"/>
+  <line x1="1094" y1="260" x2="1126" y2="260"/><line x1="1100" y1="266" x2="1120" y2="266"/><line x1="1106" y1="272" x2="1114" y2="272"/>
+  <line x1="1134" y1="630" x2="1166" y2="630"/><line x1="1140" y1="636" x2="1160" y2="636"/><line x1="1146" y1="642" x2="1154" y2="642"/>
+</g>
+<g fill="#111">
+  <circle cx="640" cy="90" r="5"/><circle cx="700" cy="430" r="5"/><circle cx="770" cy="430" r="5"/><circle cx="840" cy="480" r="5"/><circle cx="1110" cy="180" r="5"/><circle cx="1150" cy="555" r="5"/><circle cx="830" cy="430" r="5"/>
+</g>
+</svg>

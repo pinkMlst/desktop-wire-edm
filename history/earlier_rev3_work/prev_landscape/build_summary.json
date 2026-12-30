@@ -1,0 +1,920 @@
+[
+  {
+    "file": "r3_01_beam_post_x2.stl",
+    "qty": 2,
+    "orient": "yfront",
+    "watertight": true,
+    "winding": true,
+    "bodies": 1,
+    "extents": [
+      108.0,
+      40.0,
+      30.0
+    ],
+    "vol_cm3": 59.14,
+    "est_abs_g": 33.8,
+    "overhangs_gt8mm": [],
+    "ok": true,
+    "eng_bounds": [
+      [
+        30.0,
+        275.0,
+        20.0
+      ],
+      [
+        70.0,
+        305.0,
+        128.0
+      ]
+    ],
+    "drop_shift": [
+      -20.0,
+      -30.0,
+      -275.0
+    ],
+    "rot": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "file": "r3_02a_rear_standoff_strip_90mm_x1.stl",
+    "qty": 1,
+    "orient": "xface",
+    "watertight": true,
+    "winding": true,
+    "bodies": 1,
+    "extents": [
+      10.0,
+      20.0,
+      90.0
+    ],
+    "vol_cm3": 17.05,
+    "est_abs_g": 9.8,
+    "overhangs_gt8mm": [],
+    "ok": true,
+    "eng_bounds": [
+      [
+        75.0,
+        300.0,
+        128.0
+      ],
+      [
+        165.0,
+        310.0,
+        148.0
+      ]
+    ],
+    "drop_shift": [
+      -300.0,
+      -128.0,
+      -75.0
+    ],
+    "rot": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "file": "r3_02b_rear_standoff_strip_100mm_x1.stl",
+    "qty": 1,
+    "orient": "xface",
+    "watertight": true,
+    "winding": true,
+    "bodies": 1,
+    "extents": [
+      10.0,
+      20.0,
+      100.0
+    ],
+    "vol_cm3": 19.05,
+    "est_abs_g": 10.9,
+    "overhangs_gt8mm": [],
+    "ok": true,
+    "eng_bounds": [
+      [
+        170.0,
+        300.0,
+        128.0
+      ],
+      [
+        270.0,
+        310.0,
+        148.0
+      ]
+    ],
+    "drop_shift": [
+      -300.0,
+      -128.0,
+      -170.0
+    ],
+    "rot": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "file": "r3_05_y_left_riser_bridge_x1.stl",
+    "qty": 1,
+    "orient": "yfront",
+    "watertight": true,
+    "winding": true,
+    "bodies": 1,
+    "extents": [
+      85.0,
+      55.5,
+      48.0
+    ],
+    "vol_cm3": 73.44,
+    "est_abs_g": 42.0,
+    "overhangs_gt8mm": [],
+    "ok": true,
+    "eng_bounds": [
+      [
+        -3.5,
+        121.0,
+        33.0
+      ],
+      [
+        52.0,
+        169.0,
+        118.0
+      ]
+    ],
+    "drop_shift": [
+      -33.0,
+      3.5,
+      -121.0
+    ],
+    "rot": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "file": "r3_05b_y_nut_tower_x1.stl",
+    "qty": 1,
+    "orient": "xface",
+    "watertight": true,
+    "winding": true,
+    "bodies": 1,
+    "extents": [
+      18.0,
+      18.0,
+      23.0
+    ],
+    "vol_cm3": 2.55,
+    "est_abs_g": 1.5,
+    "overhangs_gt8mm": [],
+    "ok": true,
+    "eng_bounds": [
+      [
+        -1.5,
+        142.0,
+        39.0
+      ],
+      [
+        21.5,
+        160.0,
+        57.0
+      ]
+    ],
+    "drop_shift": [
+      -142.0,
+      -39.0,
+      1.5
+    ],
+    "rot": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "file": "r3_06_y_right_roller_yoke_riser_bridge_x1.stl",
+    "qty": 1,
+    "orient": "yfront",
+    "watertight": true,
+    "winding": true,
+    "bodies": 1,
+    "extents": [
+      110.0,
+      69.2,
+      60.0
+    ],
+    "vol_cm3": 119.26,
+    "est_abs_g": 68.2,
+    "overhangs_gt8mm": [],
+    "ok": true,
+    "eng_bounds": [
+      [
+        278.0,
+        115.0,
+        8.0
+      ],
+      [
+        347.2,
+        175.0,
+        118.0
+      ]
+    ],
+    "drop_shift": [
+      -8.0,
+      -278.0,
+      -115.0
+    ],
+    "rot": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "file": "r3_07_stationary_u_table_x1.stl",
+    "qty": 1,
+    "orient": "flat",
+    "watertight": true,
+    "winding": true,
+    "bodies": 1,
+    "extents": [
+      240.0,
+      96.0,
+      8.0
+    ],
+    "vol_cm3": 46.38,
+    "est_abs_g": 26.5,
+    "overhangs_gt8mm": [],
+    "ok": true,
+    "eng_bounds": [
+      [
+        45.0,
+        97.0,
+        33.0
+      ],
+      [
+        285.0,
+        193.0,
+        41.0
+      ]
+    ],
+    "drop_shift": [
+      -45.0,
+      -97.0,
+      -33.0
+    ],
+    "rot": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ]
+  },
+  {
+    "file": "r3_07b_edge_clamp_bar_x2.stl",
+    "qty": 2,
+    "orient": "flat",
+    "watertight": true,
+    "winding": true,
+    "bodies": 1,
+    "extents": [
+      12.0,
+      24.0,
+      6.0
+    ],
+    "vol_cm3": 1.58,
+    "est_abs_g": 0.9,
+    "overhangs_gt8mm": [],
+    "ok": true,
+    "eng_bounds": [
+      [
+        -6.0,
+        0.0,
+        0.0
+      ],
+      [
+        6.0,
+        24.0,
+        6.0
+      ]
+    ],
+    "drop_shift": [
+      6.0,
+      -0.0,
+      -0.0
+    ],
+    "rot": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ]
+  },
+  {
+    "file": "r3_07c_small_part_crossbar_x1.stl",
+    "qty": 1,
+    "orient": "flat",
+    "watertight": true,
+    "winding": true,
+    "bodies": 1,
+    "extents": [
+      225.0,
+      20.0,
+      8.0
+    ],
+    "vol_cm3": 29.51,
+    "est_abs_g": 16.9,
+    "overhangs_gt8mm": [],
+    "ok": true,
+    "eng_bounds": [
+      [
+        52.5,
+        0.0,
+        0.0
+      ],
+      [
+        277.5,
+        20.0,
+        8.0
+      ]
+    ],
+    "drop_shift": [
+      -52.5,
+      -0.0,
+      -0.0
+    ],
+    "rot": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ]
+  },
+  {
+    "file": "r3_08_moving_c_frame_carriage_x1.stl",
+    "qty": 1,
+    "orient": "xface",
+    "watertight": true,
+    "winding": true,
+    "bodies": 1,
+    "extents": [
+      57.0,
+      108.0,
+      48.0
+    ],
+    "vol_cm3": 62.8,
+    "est_abs_g": 35.9,
+    "overhangs_gt8mm": [],
+    "ok": true,
+    "eng_bounds": [
+      [
+        141.0,
+        252.0,
+        104.0
+      ],
+      [
+        189.0,
+        309.0,
+        212.0
+      ]
+    ],
+    "drop_shift": [
+      -252.0,
+      -104.0,
+      -141.0
+    ],
+    "rot": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "file": "r3_08b_supply_spool_yoke_x1.stl",
+    "qty": 1,
+    "orient": "upside",
+    "watertight": true,
+    "winding": true,
+    "bodies": 1,
+    "extents": [
+      56.0,
+      35.0,
+      51.0
+    ],
+    "vol_cm3": 22.99,
+    "est_abs_g": 13.1,
+    "overhangs_gt8mm": [],
+    "ok": true,
+    "eng_bounds": [
+      [
+        140.25,
+        117.15,
+        137.0
+      ],
+      [
+        196.25,
+        152.15,
+        188.0
+      ]
+    ],
+    "drop_shift": [
+      -140.25,
+      152.15,
+      188.0
+    ],
+    "rot": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        -1,
+        0
+      ],
+      [
+        0,
+        0,
+        -1
+      ]
+    ]
+  },
+  {
+    "file": "r3_08c_upper_nozzle_holder_x1.stl",
+    "qty": 1,
+    "orient": "xface",
+    "watertight": true,
+    "winding": true,
+    "bodies": 1,
+    "extents": [
+      40.5,
+      92.1,
+      20.0
+    ],
+    "vol_cm3": 21.08,
+    "est_abs_g": 12.1,
+    "overhangs_gt8mm": [],
+    "ok": true,
+    "eng_bounds": [
+      [
+        155.0,
+        149.5,
+        95.9
+      ],
+      [
+        175.0,
+        190.0,
+        188.0
+      ]
+    ],
+    "drop_shift": [
+      -149.5,
+      -95.9,
+      -155.0
+    ],
+    "rot": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "file": "r3_08d_upper_arm_x1.stl",
+    "qty": 1,
+    "orient": "upside",
+    "watertight": true,
+    "winding": true,
+    "bodies": 1,
+    "extents": [
+      48.0,
+      136.5,
+      24.0
+    ],
+    "vol_cm3": 70.44,
+    "est_abs_g": 40.3,
+    "overhangs_gt8mm": [],
+    "ok": true,
+    "eng_bounds": [
+      [
+        141.0,
+        115.5,
+        188.0
+      ],
+      [
+        189.0,
+        252.0,
+        212.0
+      ]
+    ],
+    "drop_shift": [
+      -141.0,
+      252.0,
+      212.0
+    ],
+    "rot": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        -1,
+        0
+      ],
+      [
+        0,
+        0,
+        -1
+      ]
+    ]
+  },
+  {
+    "file": "r3_08e_x_nut_tower_x1.stl",
+    "qty": 1,
+    "orient": "yfront",
+    "watertight": true,
+    "winding": true,
+    "bodies": 1,
+    "extents": [
+      18.0,
+      18.0,
+      28.0
+    ],
+    "vol_cm3": 3.33,
+    "est_abs_g": 1.9,
+    "overhangs_gt8mm": [],
+    "ok": true,
+    "eng_bounds": [
+      [
+        162.0,
+        276.0,
+        167.0
+      ],
+      [
+        180.0,
+        304.0,
+        185.0
+      ]
+    ],
+    "drop_shift": [
+      -167.0,
+      -162.0,
+      -276.0
+    ],
+    "rot": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "file": "r3_09_lower_underpass_arm_x1.stl",
+    "qty": 1,
+    "orient": "xface",
+    "watertight": true,
+    "winding": true,
+    "bodies": 1,
+    "extents": [
+      95.5,
+      154.5,
+      20.0
+    ],
+    "vol_cm3": 29.54,
+    "est_abs_g": 16.9,
+    "overhangs_gt8mm": [],
+    "ok": true,
+    "eng_bounds": [
+      [
+        155.0,
+        156.5,
+        1.5
+      ],
+      [
+        175.0,
+        252.0,
+        156.0
+      ]
+    ],
+    "drop_shift": [
+      -156.5,
+      -1.5,
+      -155.0
+    ],
+    "rot": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "file": "r3_09b_rear_abs_pulley_x2.stl",
+    "qty": 2,
+    "orient": "flat",
+    "watertight": true,
+    "winding": true,
+    "bodies": 1,
+    "extents": [
+      22.0,
+      22.0,
+      7.0
+    ],
+    "vol_cm3": 2.2,
+    "est_abs_g": 1.3,
+    "overhangs_gt8mm": [],
+    "ok": true,
+    "eng_bounds": [
+      [
+        -11.0,
+        -11.0,
+        0.0
+      ],
+      [
+        11.0,
+        11.0,
+        7.0
+      ]
+    ],
+    "drop_shift": [
+      11.0,
+      11.0,
+      -0.0
+    ],
+    "rot": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ]
+  },
+  {
+    "file": "r3_09d_ceramic_retainer_flange_x2.stl",
+    "qty": 2,
+    "orient": "flat",
+    "watertight": true,
+    "winding": true,
+    "bodies": 1,
+    "extents": [
+      26.0,
+      26.0,
+      1.8
+    ],
+    "vol_cm3": 0.72,
+    "est_abs_g": 0.4,
+    "overhangs_gt8mm": [],
+    "ok": true,
+    "eng_bounds": [
+      [
+        -13.0,
+        -13.0,
+        0.0
+      ],
+      [
+        13.0,
+        13.0,
+        1.8
+      ]
+    ],
+    "drop_shift": [
+      13.0,
+      13.0,
+      -0.0
+    ],
+    "rot": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ]
+  },
+  {
+    "file": "r3_10_worm_takeup_bracket_x1.stl",
+    "qty": 1,
+    "orient": "yrear",
+    "watertight": true,
+    "winding": true,
+    "bodies": 1,
+    "extents": [
+      66.0,
+      60.0,
+      10.2
+    ],
+    "vol_cm3": 12.84,
+    "est_abs_g": 7.3,
+    "overhangs_gt8mm": [],
+    "ok": true,
+    "eng_bounds": [
+      [
+        109.0,
+        239.0,
+        128.0
+      ],
+      [
+        175.0,
+        249.2,
+        188.0
+      ]
+    ],
+    "drop_shift": [
+      -109.0,
+      -128.0,
+      249.2
+    ],
+    "rot": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        -1,
+        0
+      ]
+    ]
+  }
+]

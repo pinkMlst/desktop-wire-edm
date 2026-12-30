@@ -3,7 +3,7 @@ import math
 import numpy as np, trimesh
 from manifold3d import Manifold, CrossSection, Mesh
 SEG = 96
-OUT = "./"
+OUT = "project files"
 M3, M3T, M5, M8 = 3.4, 2.6, 5.5, 8.2
 
 def box(x0, x1, y0, y1, z0, z1):
@@ -64,8 +64,8 @@ def hole_pcd_x(m, x0, x1, yc, zc, r=8.0, d=M3):
 # clear interior: 260 in X (20..280), 300 in Y (20..320)
 FR_X, FR_Y = 300.0, 340.0
 XC = 150.0                       # tank centre X = nominal wire X
-TX, TY = 150.0, 166.3            # tank centre (Rev 3.3c: +0.5 mm vs v1 rim so the rear lip of the slicer's v4 rim stays at Y 286.5 and the stem still hugs it)
-LIP_X0, LIP_X1 = TX - 94.0, TX + 94.0          # rim lip opening in X (portrait), the slicer's v4 rim (v1 was 94.5)
+TX, TY = 150.0, 166.3            # tank centre (Rev 3.3c: +0.5 mm vs v1 rim so the rear lip of the print coordinator's v4 rim stays at Y 286.5 and the stem still hugs it)
+LIP_X0, LIP_X1 = TX - 94.0, TX + 94.0          # rim lip opening in X (portrait), the print coordinator's v4 rim (v1 was 94.5)
 Y_FRONT_LIP, RIM_LIP_Y = TY - 120.2, TY + 120.2  # rim lip opening in Y (portrait), v4 rim (v1 was 120.7)
 TANK_TOP_Z, RIM_TOP_Z = 100.4, 102.8
 BAR_TOP, CAR_TOP, SHAFT_Z = 20.0, 33.0, 45.0
@@ -97,7 +97,7 @@ SIDE_BAR_L = 120.0
 Y_BRG_F = YW + R_WIRE_BRG        # 181.0
 Y_PUL_R = Y_RET - R_WIRE_PUL     # 271.2
 LZ0, LZ1 = 33.0, 41.0            # table ledge
-TB_X0, TB_X1 = 56.2, 243.8   # table outer X (unchanged from Rev 3.3; 0.7 mm inside the v1 lips, 0.2 mm inside the slicer's v4 lips at 56.0 / 244.0)
+TB_X0, TB_X1 = 56.2, 243.8   # table outer X (unchanged from Rev 3.3; 0.7 mm inside the v1 lips, 0.2 mm inside the print coordinator's v4 lips at 56.0 / 244.0)
 LEG_W, BAR_W = 7.0, 16.0
 BL_OVER = 7.5                    # blank overlap on each side ledge
 BL_X0, BL_X1 = TB_X0 + BAR_W - BL_OVER, TB_X1 - BAR_W + BL_OVER   # 65.2..234.8
@@ -120,7 +120,7 @@ YOKE_Y0, YOKE_Y1 = YW - 38.35, YW - 3.35
 TK_Y, TK_Z, TK_R = Y_RET - 14.0, 136.0, 14.0   # Rev 3.6g: lowered 14 mm for 3rd M3 screw on r3_08
 
 # ---------------- Rev 3.1 benchtop electronics (stationary, behind the rear frame) ----------------
-MOT_Y_LEN, MOT_X_LEN = 48.0, 34.0            # the actual motors: tall NEMA17 on Y, short on X
+MOT_Y_LEN, MOT_X_LEN = 48.0, 34.0            # the designer's actual motors: tall NEMA17 on Y, short on X
 PSU = dict(x0=52.0, x1=267.0, y0=352.0, y1=467.0, z0=-5.0, z1=45.0)   # DROK 0-60 V 8 A, 215 x 115 x 50, front panel faces +Y (rear)
 BENCH_Z = -5.0
 TRAY = dict(x0=-45.0, x1=41.0, y0=357.0, y1=427.0, z0=-5.0, z1=-1.0)  # r3_15 Uno + CNC shield tray

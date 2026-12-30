@@ -4,7 +4,7 @@ the foot hugs the front face of the front cross bar (bar_F, 2 x M3 into its fron
 X mount (r3_03x): L-saddle under / behind the left end of the overhead X beam: rear leg on the beam rear face (2 x M3, rear T-slot at Z 138), bottom leg under the beam (2 x M3, bottom T-slot at Y 330);
 the 8 mm motor plate (flange face at X -12) stands at the beam end. Printed motor-plate-face down. The top face stays free for railX."""
 import sys, math
-sys.path.insert(0, ".")
+sys.path.insert(0, "project files")
 from r3_lib import *
 
 CB = 6.5          # M3 socket-head counterbore

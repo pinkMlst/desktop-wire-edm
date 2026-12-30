@@ -1,0 +1,17 @@
+import sys; sys.path.insert(0,"project files"); sys.path.insert(0,"project files")
+from nose import *
+exec(open('project files').read().split('d = build_08d()')[0])
+d0=build_08d(); c0=build_08c()
+d=dome_08d(d0); c=nose_08c(c0)
+print("08d vol", d0.volume(), d.volume(), np.round(to_tm(d).bounds,2).tolist())
+print("08c vol", c0.volume(), c.volume(), np.round(to_tm(c).bounds,2).tolist())
+# removed material must be subset of original: check added = new - old
+print("added 08d", (d - d0).volume(), "added 08c", (c-c0).volume())
+fig, axs = plt.subplots(2,3, figsize=(21,13))
+draw(axs[0,0], d, 'top', 'r3_08d top', xlim=(134,166), ylim=(177,208), grid=1)
+draw(axs[0,1], d, 'side', 'r3_08d side', xlim=(177,200), ylim=(186,206), grid=1)
+draw(axs[0,2], d, 'front', 'r3_08d front', xlim=(134,166), ylim=(186,204), grid=1)
+draw(axs[1,0], c, 'top', 'r3_08c top', xlim=(138,162), ylim=(162,192), grid=1)
+draw(axs[1,1], c, 'side', 'r3_08c side', xlim=(162,192), ylim=(94,104), grid=0.5)
+draw(axs[1,2], d+c, 'front', 'front', xlim=(134,166), ylim=(94,204), grid=2)
+plt.tight_layout(); plt.savefig('_rev36b/try1.png', dpi=100)

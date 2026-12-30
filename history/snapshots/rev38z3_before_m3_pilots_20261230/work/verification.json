@@ -1,0 +1,1064 @@
+{
+  "files": {
+    "base": {
+      "path": "_rev37_enclosure/r3_17a_unified_enclosure_base_x1.stl",
+      "md5": "81fc93a2e58469e5c1319b52ac7dccf6",
+      "volume": 112.5507,
+      "old_volume": 117.6734,
+      "watertight": true,
+      "winding": true,
+      "bodies": 1
+    },
+    "lid": {
+      "path": "_rev37_enclosure/r3_17b_unified_enclosure_lid_x1.stl",
+      "md5": "9fb5067d25fbb950e3bae0b2a93835f7",
+      "volume": 44.8613,
+      "old_volume": 44.8881,
+      "watertight": true,
+      "winding": true,
+      "bodies": 1
+    },
+    "pbase": {
+      "path": "_prototype_thin_abs/prototype_thin_abs_enclosure_base_x1.stl",
+      "md5": "744064c509eaef163b8b396121d8259e",
+      "volume": 32.0053,
+      "old_volume": 35.3691,
+      "watertight": true,
+      "winding": true,
+      "bodies": 1
+    },
+    "plid": {
+      "path": "_prototype_thin_abs/prototype_thin_abs_enclosure_lid_x1.stl",
+      "md5": "ee880036fa32bbdc38f18e54d0e31287",
+      "volume": 12.2298,
+      "old_volume": 12.2463,
+      "watertight": true,
+      "winding": true,
+      "bodies": 1
+    },
+    "pbase_world": {
+      "path": "_prototype_thin_abs/prototype_thin_abs_enclosure_base_x1_world.stl",
+      "md5": "ee2c4eb63012094560cf514d739739b2",
+      "volume": 32.0053,
+      "old_volume": 35.3691,
+      "watertight": true,
+      "winding": true,
+      "bodies": 1
+    },
+    "plid_world": {
+      "path": "_prototype_thin_abs/prototype_thin_abs_enclosure_lid_x1_world.stl",
+      "md5": "fafdd3ee2db14218686f15eaa11cfb42",
+      "volume": 12.2298,
+      "old_volume": 12.2463,
+      "watertight": true,
+      "winding": true,
+      "bodies": 1
+    }
+  },
+  "changes": {
+    "base": {
+      "removed": {
+        "volume": 7727.029,
+        "regions": [
+          {
+            "v": 291.25,
+            "b": [
+              108.4,
+              343.2,
+              64.8,
+              114.0,
+              367.0,
+              67.2
+            ]
+          },
+          {
+            "v": 291.25,
+            "b": [
+              123.2,
+              343.2,
+              64.8,
+              128.8,
+              367.0,
+              67.2
+            ]
+          },
+          {
+            "v": 431.82,
+            "b": [
+              64.7,
+              343.2,
+              137.8,
+              68.2,
+              367.0,
+              143.4
+            ]
+          },
+          {
+            "v": 431.82,
+            "b": [
+              70.5,
+              343.2,
+              137.9,
+              74.0,
+              367.0,
+              143.5
+            ]
+          },
+          {
+            "v": 1020.29,
+            "b": [
+              121.0,
+              343.2,
+              138.4,
+              127.0,
+              381.4,
+              144.4
+            ]
+          },
+          {
+            "v": 493.51,
+            "b": [
+              138.5,
+              343.2,
+              137.8,
+              142.5,
+              367.0,
+              143.4
+            ]
+          },
+          {
+            "v": 1020.31,
+            "b": [
+              144.0,
+              343.2,
+              138.4,
+              150.0,
+              381.4,
+              144.4
+            ]
+          },
+          {
+            "v": 116.2,
+            "b": [
+              117.4,
+              363.1,
+              100.5,
+              119.8,
+              369.4,
+              108.5
+            ]
+          },
+          {
+            "v": 225.82,
+            "b": [
+              117.4,
+              363.1,
+              112.5,
+              119.8,
+              369.4,
+              127.75
+            ]
+          },
+          {
+            "v": 82.18,
+            "b": [
+              117.4,
+              363.1,
+              131.25,
+              119.8,
+              369.4,
+              137.0
+            ]
+          },
+          {
+            "v": 67.46,
+            "b": [
+              115.4,
+              363.1,
+              141.0,
+              121.8,
+              369.4,
+              145.2
+            ]
+          },
+          {
+            "v": 385.33,
+            "b": [
+              232.7,
+              343.2,
+              77.0,
+              237.2,
+              367.0,
+              81.0
+            ]
+          },
+          {
+            "v": 385.33,
+            "b": [
+              232.7,
+              343.2,
+              91.0,
+              237.2,
+              367.0,
+              95.0
+            ]
+          },
+          {
+            "v": 493.51,
+            "b": [
+              157.5,
+              343.2,
+              137.8,
+              161.5,
+              367.0,
+              143.4
+            ]
+          },
+          {
+            "v": 973.0,
+            "b": [
+              177.64,
+              343.2,
+              138.4,
+              183.6,
+              381.4,
+              144.4
+            ]
+          },
+          {
+            "v": 1017.95,
+            "b": [
+              231.2,
+              343.2,
+              138.4,
+              237.2,
+              381.4,
+              144.4
+            ]
+          }
+        ]
+      },
+      "added": {
+        "volume": 2604.337,
+        "regions": [
+          {
+            "v": 646.44,
+            "b": [
+              115.6,
+              343.21,
+              71.0,
+              121.6,
+              381.4,
+              77.0
+            ]
+          },
+          {
+            "v": 900.92,
+            "b": [
+              120.58,
+              343.2,
+              140.2,
+              133.5,
+              381.4,
+              145.2
+            ]
+          },
+          {
+            "v": 503.43,
+            "b": [
+              133.47,
+              343.2,
+              138.4,
+              183.6,
+              381.4,
+              145.2
+            ]
+          },
+          {
+            "v": 547.0,
+            "b": [
+              172.6,
+              343.21,
+              64.8,
+              178.6,
+              381.4,
+              69.8
+            ]
+          },
+          {
+            "v": 1.78,
+            "b": [
+              207.23,
+              343.2,
+              141.4,
+              237.2,
+              345.2,
+              144.9
+            ]
+          }
+        ]
+      }
+    },
+    "lid": {
+      "removed": {
+        "volume": 929.155,
+        "regions": [
+          {
+            "v": 360.36,
+            "b": [
+              84.1,
+              366.0,
+              124.0,
+              86.1,
+              381.4,
+              136.0
+            ]
+          },
+          {
+            "v": 369.6,
+            "b": [
+              114.9,
+              366.0,
+              124.0,
+              116.9,
+              381.4,
+              136.0
+            ]
+          },
+          {
+            "v": 25.13,
+            "b": [
+              116.9,
+              381.4,
+              72.3,
+              120.3,
+              384.2,
+              75.7
+            ]
+          },
+          {
+            "v": 26.83,
+            "b": [
+              115.5,
+              379.4,
+              142.6,
+              125.5,
+              381.42,
+              145.3
+            ]
+          },
+          {
+            "v": 49.67,
+            "b": [
+              127.2,
+              379.4,
+              141.5,
+              133.8,
+              384.2,
+              144.9
+            ]
+          },
+          {
+            "v": 49.67,
+            "b": [
+              172.3,
+              379.4,
+              65.1,
+              178.9,
+              384.2,
+              68.5
+            ]
+          },
+          {
+            "v": 47.88,
+            "b": [
+              172.3,
+              379.4,
+              141.5,
+              178.75,
+              384.2,
+              144.9
+            ]
+          }
+        ]
+      },
+      "added": {
+        "volume": 902.38,
+        "regions": [
+          {
+            "v": 447.16,
+            "b": [
+              86.0,
+              365.1,
+              116.0,
+              88.0,
+              381.4,
+              130.0
+            ]
+          },
+          {
+            "v": 335.48,
+            "b": [
+              122.3,
+              365.1,
+              134.0,
+              127.0,
+              384.2,
+              144.32
+            ]
+          },
+          {
+            "v": 25.13,
+            "b": [
+              145.3,
+              381.4,
+              139.7,
+              148.7,
+              384.2,
+              143.1
+            ]
+          },
+          {
+            "v": 38.24,
+            "b": [
+              178.75,
+              379.4,
+              139.7,
+              183.52,
+              384.2,
+              144.7
+            ]
+          },
+          {
+            "v": 56.34,
+            "b": [
+              231.28,
+              379.4,
+              138.18,
+              236.9,
+              384.2,
+              144.7
+            ]
+          }
+        ]
+      }
+    },
+    "pbase": {
+      "removed": {
+        "volume": 3381.356,
+        "regions": [
+          {
+            "v": 291.25,
+            "b": [
+              108.4,
+              343.2,
+              64.8,
+              114.0,
+              367.0,
+              67.2
+            ]
+          },
+          {
+            "v": 291.25,
+            "b": [
+              123.2,
+              343.2,
+              64.8,
+              128.8,
+              367.0,
+              67.2
+            ]
+          },
+          {
+            "v": 431.82,
+            "b": [
+              64.7,
+              343.2,
+              137.8,
+              68.2,
+              367.0,
+              143.4
+            ]
+          },
+          {
+            "v": 431.82,
+            "b": [
+              70.5,
+              343.2,
+              137.9,
+              74.0,
+              367.0,
+              143.5
+            ]
+          },
+          {
+            "v": 4.62,
+            "b": [
+              127.4,
+              343.2,
+              140.1,
+              138.0,
+              345.2,
+              145.2
+            ]
+          },
+          {
+            "v": 493.51,
+            "b": [
+              138.5,
+              343.2,
+              137.8,
+              142.5,
+              367.0,
+              143.4
+            ]
+          },
+          {
+            "v": 39.02,
+            "b": [
+              118.2,
+              363.1,
+              100.5,
+              119.0,
+              369.4,
+              108.5
+            ]
+          },
+          {
+            "v": 75.56,
+            "b": [
+              118.2,
+              363.1,
+              112.5,
+              119.0,
+              369.4,
+              127.75
+            ]
+          },
+          {
+            "v": 27.68,
+            "b": [
+              118.2,
+              363.1,
+              131.25,
+              119.0,
+              369.4,
+              137.0
+            ]
+          },
+          {
+            "v": 30.61,
+            "b": [
+              116.2,
+              363.1,
+              141.0,
+              121.0,
+              369.4,
+              145.2
+            ]
+          },
+          {
+            "v": 385.33,
+            "b": [
+              232.7,
+              343.2,
+              77.0,
+              237.2,
+              367.0,
+              81.0
+            ]
+          },
+          {
+            "v": 385.33,
+            "b": [
+              232.7,
+              343.2,
+              91.0,
+              237.2,
+              367.0,
+              95.0
+            ]
+          },
+          {
+            "v": 493.51,
+            "b": [
+              157.5,
+              343.2,
+              137.8,
+              161.5,
+              367.0,
+              143.4
+            ]
+          }
+        ]
+      },
+      "added": {
+        "volume": 17.515,
+        "regions": [
+          {
+            "v": 1.36,
+            "b": [
+              120.58,
+              343.2,
+              138.3,
+              127.1,
+              344.15,
+              144.9
+            ]
+          },
+          {
+            "v": 1.72,
+            "b": [
+              133.35,
+              343.2,
+              138.3,
+              172.53,
+              344.15,
+              144.9
+            ]
+          },
+          {
+            "v": 1.42,
+            "b": [
+              177.1,
+              343.2,
+              138.3,
+              200.76,
+              344.15,
+              144.9
+            ]
+          },
+          {
+            "v": 9.08,
+            "b": [
+              231.1,
+              343.2,
+              138.05,
+              237.3,
+              381.4,
+              144.9
+            ]
+          }
+        ]
+      }
+    },
+    "plid": {
+      "removed": {
+        "volume": 335.078,
+        "regions": [
+          {
+            "v": 147.85,
+            "b": [
+              84.1,
+              366.0,
+              124.0,
+              86.1,
+              381.4,
+              136.0
+            ]
+          },
+          {
+            "v": 147.85,
+            "b": [
+              114.9,
+              366.0,
+              124.0,
+              116.9,
+              381.4,
+              136.0
+            ]
+          },
+          {
+            "v": 12.45,
+            "b": [
+              115.5,
+              379.4,
+              139.6,
+              125.5,
+              381.42,
+              145.3
+            ]
+          },
+          {
+            "v": 8.89,
+            "b": [
+              127.34,
+              379.4,
+              144.1,
+              133.66,
+              381.4,
+              144.9
+            ]
+          },
+          {
+            "v": 8.89,
+            "b": [
+              172.44,
+              379.4,
+              65.1,
+              178.76,
+              381.4,
+              65.9
+            ]
+          },
+          {
+            "v": 8.89,
+            "b": [
+              172.44,
+              379.4,
+              144.1,
+              178.75,
+              381.4,
+              144.9
+            ]
+          }
+        ]
+      },
+      "added": {
+        "volume": 318.607,
+        "regions": [
+          {
+            "v": 182.58,
+            "b": [
+              86.0,
+              365.1,
+              116.0,
+              88.0,
+              381.4,
+              130.0
+            ]
+          },
+          {
+            "v": 122.87,
+            "b": [
+              125.0,
+              365.1,
+              134.0,
+              127.0,
+              381.4,
+              143.5
+            ]
+          },
+          {
+            "v": 2.95,
+            "b": [
+              178.75,
+              379.4,
+              144.1,
+              182.49,
+              381.4,
+              144.7
+            ]
+          },
+          {
+            "v": 6.93,
+            "b": [
+              236.1,
+              379.4,
+              138.71,
+              236.9,
+              381.4,
+              144.09
+            ]
+          },
+          {
+            "v": 2.95,
+            "b": [
+              232.31,
+              379.4,
+              144.1,
+              236.09,
+              381.4,
+              144.7
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "overhangs": {
+    "base": [
+      7.788,
+      7.788
+    ],
+    "lid": [
+      43.213,
+      43.663
+    ],
+    "pbase": [
+      175.679,
+      206.402
+    ],
+    "plid": [
+      0.0,
+      0.93
+    ]
+  },
+  "overlaps": [
+    {
+      "part": "pbase",
+      "item": "bolts_r3_17",
+      "new": 59.2828,
+      "old": 59.2832
+    },
+    {
+      "part": "plid",
+      "item": "bus_bolt_12v",
+      "new": 12.1301,
+      "old": 12.1303
+    },
+    {
+      "part": "plid",
+      "item": "bus_bolt_gnd",
+      "new": 12.1301,
+      "old": 12.1303
+    }
+  ],
+  "checks": {
+    "usb_top_wall_base_difference": 0.0,
+    "usb_top_wall_pbase_difference": 0.0,
+    "left_wall_base_difference": 0.0,
+    "left_wall_pbase_difference": 0.0,
+    "old_ties_base": [
+      [
+        "xstep_L",
+        0.0
+      ],
+      [
+        "xstep_R",
+        0.0
+      ],
+      [
+        "xhar_L",
+        0.0
+      ],
+      [
+        "xhar_R",
+        0.0
+      ],
+      [
+        "ystep_A",
+        3.1434
+      ],
+      [
+        "ystep_B",
+        3.1434
+      ],
+      [
+        "pwr_L",
+        4.4135
+      ],
+      [
+        "pwr_R",
+        4.4135
+      ]
+    ],
+    "partition_above_base": 0.0,
+    "partition_below_difference_base": 0.0,
+    "partition_rest_difference_base": 2.6616,
+    "partition_B_difference_base": 0.0,
+    "usb_plug_base": 0.0,
+    "old_ties_pbase": [
+      [
+        "xstep_L",
+        0.0
+      ],
+      [
+        "xstep_R",
+        0.0
+      ],
+      [
+        "xhar_L",
+        0.0
+      ],
+      [
+        "xhar_R",
+        0.0
+      ],
+      [
+        "ystep_A",
+        3.1434
+      ],
+      [
+        "ystep_B",
+        3.1434
+      ],
+      [
+        "pwr_L",
+        4.4135
+      ],
+      [
+        "pwr_R",
+        4.4135
+      ]
+    ],
+    "partition_above_pbase": 0.0,
+    "partition_below_difference_pbase": 0.0,
+    "partition_rest_difference_pbase": 0.0,
+    "partition_B_difference_pbase": 0.0,
+    "usb_plug_pbase": 0.0,
+    "pinch_xstep64.8": [
+      157.359,
+      157.359,
+      157.359
+    ],
+    "pinch_ystep236.6": [
+      174.189,
+      174.189,
+      174.189
+    ],
+    "pinch_xhar144.6": [
+      202.224,
+      202.223,
+      202.224
+    ],
+    "pinch_pwr108.0": [
+      247.827,
+      247.826,
+      247.827
+    ],
+    "pinch_pwr120.2": [
+      250.527,
+      250.526,
+      250.527
+    ],
+    "usb_plug_lid": 0.0
+  },
+  "base_lid": [
+    0.0,
+    0.0
+  ],
+  "orientations": {
+    "A": {
+      "collisions": {},
+      "distances": {
+        "u_logic_pico_socket_2": 5.8,
+        "u_logic_pico": 4.8,
+        "u_logic_pico_chip": 9.298,
+        "u_logic_pico_usb": 5.194,
+        "u_logic_dip_socket": 9.862,
+        "u_logic_tc4420": 6.694,
+        "u_logic_res": 11.287,
+        "u_logic_res_2": 11.287,
+        "u_power_cap": 9.0,
+        "u_power_tgate": 9.28,
+        "u_power_tspark": 8.732,
+        "bus_rings_12v": 6.735,
+        "bus_nut_12v": 11.924
+      },
+      "lowest_y": 365.1,
+      "divider_clearance": 2.0,
+      "distance_to_partition_A": 3.124,
+      "busbar_tabs": {
+        "pwm_pcb / bus_bolt_12v": 13.025,
+        "pwm_pcb / bus_rings_12v": 8.987,
+        "pwm_pcb / bus_nut_12v": 11.924,
+        "pwm_pcb / bus_bolt_gnd": 33.46,
+        "pwm_pcb / bus_rings_gnd": 31.941,
+        "pwm_pcb / bus_nut_gnd": 32.152,
+        "pwm_pcb / logic_pcb": 16.8,
+        "pwm_pcb / power_pcb": 18.014,
+        "pwm_pcb / power_cap": 9.0,
+        "pwm_solder / bus_bolt_12v": 13.712,
+        "pwm_solder / bus_rings_12v": 10.557,
+        "pwm_solder / bus_nut_12v": 12.777,
+        "pwm_solder / bus_bolt_gnd": 34.198,
+        "pwm_solder / bus_rings_gnd": 32.846,
+        "pwm_solder / bus_nut_gnd": 32.961,
+        "pwm_solder / logic_pcb": 14.3,
+        "pwm_solder / power_pcb": 15.921,
+        "pwm_solder / power_cap": 9.5,
+        "pwm_parts / bus_bolt_12v": 12.756,
+        "pwm_parts / bus_rings_12v": 6.735,
+        "pwm_parts / bus_nut_12v": 12.75,
+        "pwm_parts / bus_bolt_gnd": 35.352,
+        "pwm_parts / bus_rings_gnd": 34.801,
+        "pwm_parts / bus_nut_gnd": 35.219,
+        "pwm_parts / logic_pcb": 18.4,
+        "pwm_parts / power_pcb": 19.87,
+        "pwm_parts / power_cap": 10.0,
+        "pwm_yellow / bus_bolt_12v": 16.394,
+        "pwm_yellow / bus_rings_12v": 12.102,
+        "pwm_yellow / bus_nut_12v": 15.257,
+        "pwm_yellow / bus_bolt_gnd": 21.653,
+        "pwm_yellow / bus_rings_gnd": 19.891,
+        "pwm_yellow / bus_nut_gnd": 20.834,
+        "pwm_yellow / logic_pcb": 18.4,
+        "pwm_yellow / power_pcb": 26.449,
+        "pwm_yellow / power_cap": 21.5
+      }
+    },
+    "B": {
+      "collisions": {},
+      "distances": {
+        "u_logic_pico_socket_2": 10.026,
+        "u_logic_pico": 9.184,
+        "u_logic_dip_socket": 10.911,
+        "u_logic_tc4420": 8.112,
+        "u_power_cap": 0.0,
+        "u_power_tsense": 9.433,
+        "u_power_tgate": 7.406,
+        "u_power_tspark": 4.8
+      },
+      "lowest_y": 365.6,
+      "divider_clearance": 2.5,
+      "distance_to_partition_A": 2.5,
+      "busbar_tabs": {
+        "pwm_pcb / bus_bolt_12v": 20.888,
+        "pwm_pcb / bus_rings_12v": 14.735,
+        "pwm_pcb / bus_nut_12v": 20.902,
+        "pwm_pcb / bus_bolt_gnd": 36.869,
+        "pwm_pcb / bus_rings_gnd": 36.014,
+        "pwm_pcb / bus_nut_gnd": 36.738,
+        "pwm_pcb / logic_pcb": 25.2,
+        "pwm_pcb / power_pcb": 25.2,
+        "pwm_pcb / power_cap": 0.0,
+        "pwm_solder / bus_bolt_12v": 21.25,
+        "pwm_solder / bus_rings_12v": 15.246,
+        "pwm_solder / bus_nut_12v": 21.646,
+        "pwm_solder / bus_bolt_gnd": 37.491,
+        "pwm_solder / bus_rings_gnd": 36.681,
+        "pwm_solder / bus_nut_gnd": 37.574,
+        "pwm_solder / logic_pcb": 26.8,
+        "pwm_solder / power_pcb": 26.8,
+        "pwm_solder / power_cap": 0.5,
+        "pwm_parts / bus_bolt_12v": 22.115,
+        "pwm_parts / bus_rings_12v": 15.735,
+        "pwm_parts / bus_nut_12v": 21.75,
+        "pwm_parts / bus_bolt_gnd": 40.0,
+        "pwm_parts / bus_rings_gnd": 39.162,
+        "pwm_parts / bus_nut_gnd": 39.7,
+        "pwm_parts / logic_pcb": 14.8,
+        "pwm_parts / power_pcb": 14.8,
+        "pwm_parts / power_cap": 1.0,
+        "pwm_yellow / bus_bolt_12v": 34.412,
+        "pwm_yellow / bus_rings_12v": 28.767,
+        "pwm_yellow / bus_nut_12v": 33.901,
+        "pwm_yellow / bus_bolt_gnd": 37.381,
+        "pwm_yellow / bus_rings_gnd": 32.813,
+        "pwm_yellow / bus_nut_gnd": 36.75,
+        "pwm_yellow / logic_pcb": 19.2,
+        "pwm_yellow / power_pcb": 19.2,
+        "pwm_yellow / power_cap": 2.0
+      }
+    }
+  },
+  "lid_screws": [
+    [
+      130.5,
+      143.2
+    ],
+    [
+      175.60000000000002,
+      143.2
+    ],
+    [
+      118.6,
+      74.0
+    ],
+    [
+      175.60000000000002,
+      66.8
+    ]
+  ]
+}

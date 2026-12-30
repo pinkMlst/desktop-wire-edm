@@ -1,0 +1,40 @@
+{
+ "upper arm landscape r3_08d (20 x 24, L 86.5)": {
+  "I_vertical_mm4": 23040,
+  "I_lateral_mm4": 16000,
+  "defl_vertical_um_per_N": 4.3,
+  "defl_lateral_um_per_N": 6.1
+ },
+ "upper arm portrait r3_08d (24 x 40, L 112)": {
+  "I_vertical_mm4": 128000,
+  "I_lateral_mm4": 46080,
+  "defl_vertical_um_per_N": 1.7,
+  "defl_lateral_um_per_N": 4.6
+ },
+ "lower arm landscape r3_09 (under-pass 76.5)": {
+  "I_vertical_mm4": 11809,
+  "I_lateral_mm4": 3968,
+  "stem_I_mm4": [
+   55,
+   279,
+   427
+  ],
+  "arm_defl_um_per_N": 5.7,
+  "stem_rotation_mrad_per_N": 6.23,
+  "bearing_rise_incl_stem_um_per_N": 482.4,
+  "lateral_defl_um_per_N": 17.1
+ },
+ "lower arm portrait r3_09 (under-pass 102, with rail)": {
+  "I_vertical_mm4": 12462,
+  "I_lateral_mm4": 6962,
+  "stem_I_mm4": [
+   55,
+   279,
+   427
+  ],
+  "arm_defl_um_per_N": 12.9,
+  "stem_rotation_mrad_per_N": 8.31,
+  "bearing_rise_incl_stem_um_per_N": 860.2,
+  "lateral_defl_um_per_N": 23.1
+ }
+}

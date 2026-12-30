@@ -3,7 +3,7 @@ import math
 Every enclosure is built directly in the engineering frame (X right, Y rear, Z up). 'up' is the lid axis: boxes up='y' (lateral a=X, b=Z), Uno up='z' (a=X, b=Y).
 Wires lie in open-topped U-slots in the base walls; the lid carries a matching tooth per slot (strain relief), an outside clamp block lengthens the clamp."""
 import sys, math
-sys.path.insert(0, ".")
+sys.path.insert(0, "project files")
 from r3_lib import *
 from r3_lib import _ccw
 

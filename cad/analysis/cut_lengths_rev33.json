@@ -1,0 +1,107 @@
+[
+ {
+  "name": "DROK + terminal -> resistor lug (front)",
+  "mm": 259,
+  "inch": 10.2
+ },
+ {
+  "name": "Resistor lug (rear) -> Power Board HV-in pad",
+  "mm": 118,
+  "inch": 4.64
+ },
+ {
+  "name": "DROK - terminal -> Power Board GND pad",
+  "mm": 279,
+  "inch": 10.99
+ },
+ {
+  "name": "Logic gate (TC4420 OUT) -> Power gate pad",
+  "mm": 117,
+  "inch": 4.6
+ },
+ {
+  "name": "Logic GND -> Power source/GND pad",
+  "mm": 117,
+  "inch": 4.6
+ },
+ {
+  "name": "Power sense + -> Logic divider +",
+  "mm": 66,
+  "inch": 2.6
+ },
+ {
+  "name": "Power sense - -> Logic divider -",
+  "mm": 66,
+  "inch": 2.6
+ },
+ {
+  "name": "Power spark + (red) -> workpiece clamp",
+  "mm": 631,
+  "inch": 24.86
+ },
+ {
+  "name": "Power spark - (black) -> upper wire guide",
+  "mm": 571,
+  "inch": 22.49
+ },
+ {
+  "name": "12 V supply + -> Wago +12 V (supply port)",
+  "mm": 74,
+  "inch": 2.91
+ },
+ {
+  "name": "12 V supply GND -> Wago GND (supply port)",
+  "mm": 74,
+  "inch": 2.91
+ },
+ {
+  "name": "Wago +12 V -> Logic Board 12 V+",
+  "mm": 538,
+  "inch": 21.2
+ },
+ {
+  "name": "Wago GND -> Logic Board GND",
+  "mm": 538,
+  "inch": 21.2
+ },
+ {
+  "name": "Wago +12 V -> CNC Shield V3 + terminal",
+  "mm": 117,
+  "inch": 4.6
+ },
+ {
+  "name": "Wago GND -> CNC Shield V3 - terminal",
+  "mm": 117,
+  "inch": 4.6
+ },
+ {
+  "name": "Wago +12 V -> pump +",
+  "mm": 226,
+  "inch": 8.89
+ },
+ {
+  "name": "Wago GND -> pump -",
+  "mm": 226,
+  "inch": 8.89
+ },
+ {
+  "name": "Wago +12 V -> worm motor +",
+  "mm": 669,
+  "inch": 26.35
+ },
+ {
+  "name": "Wago GND -> worm motor -",
+  "mm": 669,
+  "inch": 26.35
+ },
+ {
+  "name": "X stepper cable (Shield X header -> motor)",
+  "mm": 234,
+  "inch": 9.23
+ },
+ {
+  "name": "Y stepper cable (Shield Y header -> motor)",
+  "mm": 595,
+  "inch": 23.43
+ }
+]

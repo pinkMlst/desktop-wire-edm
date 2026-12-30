@@ -1,19 +1,32 @@
-## Rev 3.8z7 (Dec 30 2026): Y-axis idler side removed; Power capacitors shown flat
-- Removed the unused Y idler side r3_06 at X about 10, as requested by the builder because of binding. Removed 13 scene items: r3_06, two 608ZZ rollers, two M8 bolts with separate heads, two M8 nuts and four r3_06d spacers.
+## Rev 3.8w2 (Dec 30 2026): r3_08c shortened F4 idler slot ()
+Snapshot before this change: _archive/pre_ld137w2_short_f4_20261230.zip (MD5 28616ceb09b7cdbc2fb680982d43a74a), containing Rev 3.8w r3_08c, canonical sources, MANIFEST.md, viewers and pages.
+- the designer chose the shortened F4 slot. Edited canonical build_rev3.py; scene_rev3.py labels updated. Removed the forward half of the slot; that area is now solid.
+- F4 axle center range Y 170.40..174.00 (3.60 mm travel), Z 145.0. Slot width 3.40 mm, rounded ends R 1.7; cut extents Y 168.70..175.70. With the retained 623 V-groove pulleys, nozzle entry is 8.008 deg at Y 170.40 and 13.447 deg at Y 174.00.
+- Solid cheek X 138.0..147.6. Front edge moved from Y 161.40 to Y 166.00. Minimum wall around the slot 2.70 mm; 5.30 mm from slot to bottom Z 138.0. Tangent blend from the unchanged F3 ear at (Y 168.0, Z 175.0) to the straight front at Z 162.0, R 4 bottom corner and R 2 root fillet retained. No sharp corners added.
+- F4 hardware unchanged: 623 V-groove pulley, M3x16, M3 nut and one M3 washer. Checked both ends and intermediate positions, plus machine travel at both ends: only intended wire contacts. Pulley to cheek axial gap 0.40 mm. Wire to holder 1.400 mm at the front end and 1.103 mm at the rear end.
+- Separate check with F693ZZ guide bearings at F3 and F4 (8 mm running diameter, 9.5 mm flange, 4 mm width): bearings and wire clear at both ends; flange envelope gap to holder 0.40 mm. With 0.25 mm wire on the 8 mm running surface, entry would be 6.776 to 12.221 deg.
+- r3_08c_upper_nozzle_holder_x1.stl MD5 4a0d73c7da0d273397ffa3a16241ddc3 (was 37f8805b21e0a2def835628d3a6cb194), 26.800 cm3 (was 28.008). Print extents 43.5 x 90.0 x 24.0, orientation unchanged (xface). Watertight, consistent winding, 1 body, no overhangs needing support. Print origin Y is now 164.00; standalone page overlays shifted by -2.60 mm accordingly.
+- build_rev3.py MD5 f6a12edfde0849bde115d783c0babef8; r3_lib.py MD5 ba00f4bd0c19b31ba51b33c81962f33f; scene_rev3.py MD5 8b0785cd70a4b8aa56bb0408e622a735; viewer_scene.json MD5 eca0aaf52a5eebd4b4d21a3db89e2c28; offline wire_edm_rev35_x_gantry_viewer.html MD5 920d3c8a7ebb82b02d2d91d9ecef51e7.
+- Updated pages: r3_08c 61041f33, master page and X-gantry page.
+- Drawing: project files and .pdf.
+- Not sent to the print coordinator and not printed.
+
+## Rev 3.8z7 (Dec 30 2026): Y-axis idler side removed; Power capacitors shown flat ()
+- Removed the unused Y idler side r3_06 at X about 10, as requested by the designer because of binding. Removed 13 scene items: r3_06, two 608ZZ rollers, two M8 bolts with separate heads, two M8 nuts and four r3_06d spacers.
 - No separate idler rail existed; the rollers ran on bar_L. Kept bar_L and the rest of the shared frame, the driven r3_05 side with railY, and the U-table r3_07. The U-table is now supported only by the driven side.
 - MATED in scene_rev3.py contained no mate involving r3_06. The two U-table mounting bolts per side were documented but not modelled as separate scene items. Only the r3_05 pair at X 240.3 is now used; the r3_07 holes at X 59.7, Y 142.75 and 174.75 remain unused and unchanged.
-- Updated scene_rev3.py and build_rev3.py (removed from active build list), viewer_scene.json, master page db4a62e3, wire-management page dc5a5b0f, enclosure page 90fc99ac, dashboard 4f457a6c, and build_page.py.
-- The X-gantry HTML viewer and X-gantry page 7b344739 contain only the X carriage assembly and neither contained r3_06 nor the Power capacitors; left unchanged. The wire and enclosure pages also did not contain r3_06.
+- Updated scene_rev3.py and build_rev3.py (removed from active build list), viewer_scene.json, master page page, wire-management page page, enclosure page page, dashboard page, and build_page.py.
+- The X-gantry HTML viewer and X-gantry page page contain only the X carriage assembly and neither contained r3_06 nor the Power capacitors; left unchanged. The wire and enclosure pages also did not contain r3_06.
 - Archived STL files and dedicated spacer generator: _archive/removed_y_idler_r3_06_20261230/, with README.md. Previous assembly snapshot: before_change.zip in that folder. No files deleted.
 - Older dated audit and build reports retain historical references to r3_06; they are not current assembly definitions.
 - Power capacitors: both turned to run across the Power board (X), laid flat on the PCB. Each occupies X 130.5..162.5; Z 73.0..91.0 and Z 92.0..110.0. Height remains 18.0 mm above the PCB front (Y 356.8..374.8). This placement clears the Power terminals and mounting screws that the previous capacitor positions overlapped.
 - Capacitor clearance to lid: 7.90 mm (first) and 10.60 mm (second); 10.60 mm to the lid underside for both.
 - Printed enclosure parts and remaining active part STLs are unchanged.
 - scene_rev3.py MD5 59b5f62b119824cb384d7cc92f57fa68; build_rev3.py MD5 9fabd1a559b7ff47d501c6b6930c24a5; viewer_scene.json MD5 58134676d3342394f3e5446f40adfabd; _rev37_enclosure/detail/boards.py MD5 cfba45b6636a70c453f93c9a280caffc.
-- Not sent to the slicer and not printed.
+- Not sent to the print coordinator and not printed.
 
-## Rev 3.8z6 (Dec 30 2026): 12 mm Logic and Power perfboard standoffs, 18 mm capacitors
-Snapshot before this change: _archive/snapshot.zip (Rev 3.8z5 canonical sources, canonical and prototype STLs, MANIFEST.md, viewer_scene.json, and page sources).
+## Rev 3.8z6 (Dec 30 2026): 12 mm Logic and Power perfboard standoffs, 18 mm capacitors ()
+Snapshot before this change: _archive/pre_ld140z6_perfboard12_20261230.zip (Rev 3.8z5 canonical sources, canonical and prototype STLs, MANIFEST.md, viewer_scene.json, and page sources).
 - Rev 3.8z6: only the Logic and Power perfboards moved another 2.0 mm toward the lid, onto 12.0 mm standoffs (backs at Y 355.2). These eight standoffs are 7.0 mm outside diameter with a 1.5 mm root fillet. The Uno/shield remain on 10.0 mm standoffs. The lid, rim, outer depth of 48.2 mm, PWM controller, lid-mounted +12 V bus and Uno USB-B opening are unchanged. The Pico micro-USB floor moved from Y 361.15 to Y 363.15; the plug starts 23.65 mm from the extrusion face. The two Power capacitors are now modelled 18.0 mm tall above the PCB front, leaving 10.6 mm to the lid underside. The heatsink is 11.1 mm below the lid underside and 7.62 mm from the nearest lid tab. Minimum power-to-Logic gap is 5.77 mm. The Rev 3.8z5 print files already aligned both USB openings; the earlier display corrections remain.
 - USB check of Rev 3.8z5: the actual base and lid STLs already matched both connectors after the 4.0 mm shift. The display was corrected: 51 board components on the enclosure 3D page had been 0.1 mm too close to the lid, and 10 Power components were also displaced sideways. USB coordinates on the wire page were also stale and were corrected.
 - Pico micro-USB: 11 x 8 mm plug, centre Y 367.65; opening X 74.5..86.5, floor Y 363.15 to rim Y 385.4. Plug clearance 0.50 to floor and each side, 13.75 to lid underside, 3.00 minimum to the whole lid. Uno USB-B unchanged: 16 x 12 plug centred Y 360.25, opening X 207.1..227.1 from Y 353.0; 1.25 above floor, 2.0 to each side, minimum 1.29 to base.
@@ -36,12 +49,12 @@ Snapshot before this change: _archive/snapshot.zip (Rev 3.8z5 canonical sources,
 - _prototype_thin_abs/prototype_thin_abs_enclosure_lid_x1.stl MD5 91d4e5af62f822bcd5f90f1858b20da0, 12.2242 cm3 (unchanged lid).
 - _prototype_thin_abs/prototype_thin_abs_enclosure_lid_x1_world.stl MD5 bf6e1a3c060b1869e9f131ef44f09480, 12.2242 cm3 (unchanged lid).
 - enclosure37_unified.py MD5 036362fa307cf68e60ea7f49f2d561d5. _prototype_thin_abs/build_prototype_thin_abs.py MD5 c2a288e95fddb6d174f0e30dc1576e88. _rev37_enclosure/detail/boards.py MD5 a56fd28cedb8dbbffe05daa9660c6676. All six STLs watertight, consistent winding, single bodies.
-- viewer_scene.json MD5 30ee45d8f628103be4c0896cc5c20ecd. Pages 90fc99ac, db4a62e3, dc5a5b0f and dashboard 4f457a6c updated.
-- Drawing: docs/drawings/ and PDF (three pages).
-- Not sent to the slicer and not printed.
+- viewer_scene.json MD5 30ee45d8f628103be4c0896cc5c20ecd. Pages page, page, page and dashboard page updated.
+- Drawing: project files and PDF (three pages).
+- Not sent to the print coordinator and not printed.
 
-## Rev 3.8z5 (Dec 30 2026): 10 mm board standoffs, enclosure 4 mm deeper
-Snapshot before this change: _archive/snapshot.zip (Rev 3.8z4 canonical sources, canonical and prototype STLs, MANIFEST.md, viewer_scene.json, and four page sources).
+## Rev 3.8z5 (Dec 30 2026): 10 mm board standoffs, enclosure 4 mm deeper ()
+Snapshot before this change: _archive/pre_ld140z5_standoff10_20261230.zip (Rev 3.8z4 canonical sources, canonical and prototype STLs, MANIFEST.md, viewer_scene.json, and four page sources).
 - Rev 3.8z5: all 12 board standoffs are 10.0 mm tall, with 7.0 mm outside diameter and a 1.0 mm root fillet. The Logic, Power, Uno/shield and PWM boards, all ports, partitions, lid bosses, bus bosses and lid moved 4.0 mm away from the fixed back plate. Board backs are at Y 353.2; the rim is Y 385.4. The PWM knob is now at X 106.5, Y 376.6. Lid screws remain at the same T-junction positions. Perfboard mounting remains 64 x 40.5 mm centre to centre. All 12 board pilots are 2.6 mm diameter and 8.0 mm deep, entirely within the standoffs; the four lid pilots are 2.6 x 10.0 mm. The Pico USB plug now starts 21.65 mm from the extrusion face, and the top cable exits start 36.4 mm away, both beyond the 14 mm X-carriage zone. Heatsink to lid remains 7.62 mm; minimum power-to-Logic air gap is 7.57 mm. PWM to Power is 13.33 mm in orientation A and 8.16 mm reversed. Estimated ABS: 152.71 g at 30% gyroid, 156.42 g at 40%.
 - Back plate remains at Y 340.0..343.2; extrusion mounting slots unchanged. Outer depth 44.2 -> 48.2; lid outside Y 388.2.
 - Port depths unchanged. Merged Pico USB/X stepper opening unchanged in X, 64.5..86.5. Pico floor Y 357.15 -> 361.15; Uno USB-B floor Y 349.0 -> 353.0; X stepper, Y stepper and X carriage/spark floors Y 372.4 -> 376.4; power entry floor Y 369.4 -> 373.4. No separate barrel-jack wall opening exists; the Uno barrel jack moved with the Uno.
@@ -60,15 +73,15 @@ Snapshot before this change: _archive/snapshot.zip (Rev 3.8z4 canonical sources,
 - _rev37_enclosure/r3_17a_unified_enclosure_base_x1.stl MD5 2cd20af7b2226a75818fb1c3039a835e, 123.1184 cm3 (was 113.8908).
 - _rev37_enclosure/r3_17b_unified_enclosure_lid_x1.stl MD5 86d7b9f253aba09d5c68ec594dda12e8, 44.8462 cm3 (was 44.8462).
 - enclosure37_unified.py MD5 ff952d4b938cdcf8de561fb55f6194ad. _prototype_thin_abs/build_prototype_thin_abs.py MD5 d6cb84491a1c9b387a5a261ebb7e1f96. All six STLs watertight, consistent winding, single bodies.
-- viewer_scene.json MD5 1f0dab1a13ad8fe980d6a19367a4ac2d. Pages 90fc99ac, db4a62e3, dc5a5b0f and dashboard 4f457a6c updated.
-- Drawing: docs/drawings/ and PDF.
-- Not sent to the slicer and not printed.
+- viewer_scene.json MD5 1f0dab1a13ad8fe980d6a19367a4ac2d. Pages page, page, page and dashboard page updated.
+- Drawing: project files and PDF.
+- Not sent to the print coordinator and not printed.
 
-## Rev 3.8z4 (Dec 30 2026): power board rotated 180 degrees, perfboard mounts at 64 x 40.5
-Snapshot before this change: _archive/snapshot.zip.
-Additional snapshots: _archive/snapshot.zip and _archive/snapshot.zip.
+## Rev 3.8z4 (Dec 30 2026): power board rotated 180 degrees, perfboard mounts at 64 x 40.5 ()
+Snapshot before this change: _archive/pre_ld139z4_power_flip_20261230.zip.
+Additional snapshots: _archive/pre_ld139z4_perfboard_mounts_20261230.zip and _archive/pre_ld139z4_perfboard_40p5_correction_20261230.zip.
 - Power board rotated 180 degrees in its own plane about its centre. MOSFET and heatsink now at top, X 134.0..157.5, Z 111.0..131.0. Capacitors at bottom; all four terminals along the right edge beside Partition B. 50 W resistor remains outside on the rear bar.
-- Logic and Power perfboards remain centred. Both use the corrected 64 x 40.5 hole spacing: insets 4.75 / 45.25 across the 50 mm width and 3.0 / 67.0 along the 70 mm length. This is symmetric under 180 degree rotation.
+- Logic and Power perfboards remain centred. Both use the designer's corrected 64 x 40.5 hole spacing: insets 4.75 / 45.25 across the 50 mm width and 3.0 / 67.0 along the 70 mm length. This is symmetric under 180 degree rotation.
 - Logic standoff X 69.75 / 110.25 (was 68.0 / 112.0); Power standoff X 126.75 / 167.25 (was 125.0 / 169.0); all at Z 70.5 / 134.5. Uno and lid mounts unchanged.
 - All eight moved standoffs are dia 7.0, with dia 2.6 x 8.0 pilots, 0.4 entry chamfers and 2.2 radial wall. Thin prototype pilots remain dia 2.6 x 5.6 deep.
 - Minimum standoff gaps: dividers 3.45; PWM pocket 13.9; lid bosses 2.37; divider cable slots 3.71; outer cable ports 10.22; extrusion mounting slots 7.71.
@@ -86,12 +99,12 @@ Additional snapshots: _archive/snapshot.zip and _archive/snapshot.zip.
 - _prototype_thin_abs/prototype_thin_abs_enclosure_base_x1_world.stl MD5 6b7187a69bf89c3acedd304a96913a65, 32.7728 cm3 (was 32.7726).
 - _prototype_thin_abs/prototype_thin_abs_enclosure_lid_x1_world.stl MD5 29e30afaa04662fa4c6c7d25511e66bb, 12.2242 cm3 (unchanged).
 - enclosure37_unified.py MD5 d94006286410fc38d6b59ba355c5ff91. _rev37_enclosure/detail/boards.py MD5 df2cc291e547870a9915af9e88176919. All six STLs watertight, consistent winding, single bodies.
-- viewer_scene.json MD5 a7d3d25c459884063885e4b0708d4321, enclosure and board meshes updated. Pages 90fc99ac, db4a62e3, dc5a5b0f and dashboard 4f457a6c updated.
-- Drawing: docs/drawings/ and PDF.
-- Not sent to the slicer and not printed.
+- viewer_scene.json MD5 a7d3d25c459884063885e4b0708d4321, enclosure and board meshes updated. Pages page, page, page and dashboard page updated.
+- Drawing: project files and PDF.
+- Not sent to the print coordinator and not printed.
 
-## Rev 3.8z3 (Dec 30 2026): zip ties removed, Partition A lowered for two-way PWM
-Snapshot before this change: _archive/snapshot.zip (canonical sources, canonical and prototype STLs, MANIFEST.md, viewer_scene.json, and four page sources).
+## Rev 3.8z3 (Dec 30 2026): zip ties removed, Partition A lowered for two-way PWM ()
+Snapshot before this change: _archive/pre_ld139z3_pwm_20261230.zip (canonical sources, canonical and prototype STLs, MANIFEST.md, viewer_scene.json, and four page sources).
 - All eight zip-tie posts and their slots removed, including the X stepper pair moved in Rev 3.8z2. Cable notches and lid pinch tabs retained as strain relief.
 - PWM knob hole unchanged at X 106.5, Y 372.6. Partition A lowered from Y 369.4 to Y 363.1 for Z 99.74..145.2; full height elsewhere. Lid insulating divider, +12 V ring lugs and bus boss unchanged.
 - PWM pocket X 88.0..125.0. Orientation A X 88.5..115.5; reversed B X 97.5..124.5. The combined pocket allows 0.5 nominal clearance around the outer ends in the two orientations; reversed board contact with the capacitor is noted below.
@@ -105,7 +118,7 @@ Snapshot before this change: _archive/snapshot.zip (canonical sources, canonical
 - Bosses dia 7.0 around pilots, giving 2.2 radial wall. Both bottom lid bosses remain dia 6.0 below Y 369.9 to clear circuit boards, then taper at 45 degrees to dia 7.0.
 - Lid: four dia 3.4 clearance holes and two dia 3.4 busbar clearance holes with dia 6.2 x 4.2 counterbores. Four extrusion mounting slots unchanged, 3.4 x 9.4.
 - Thin prototype still omits lid bosses and holes. Its 12 board pilots are dia 2.6 x 5.6 deep to retain a 1.2 floor in its thinner back.
-- Additional snapshots within Rev 3.8z3: _archive/snapshot.zip and _archive/snapshot.zip.
+- Additional snapshots within Rev 3.8z3: _archive/pre_ld139z3_lid_t_mounts_20261230.zip and _archive/pre_ld139z3_m3_pilots_20261230.zip.
 - Warning: reversed PWM board touches the modelled power capacitor at X 124.5. Reversed solder is 0.5 and reversed components 1.0 from that capacitor. Separate power-side conductors are at least 7.0 from Logic board components. Reversed terminals face the Logic board; connect both terminal blocks before installing.
 - Merged USB/X stepper opening unchanged. Existing print orientations retained; no new supports. No new solid overlaps.
 - Estimated ABS with four perimeters, gyroid, 8 mm brim, no supports: 30% infill base 104.02 g + lid 40.23 g = 144.25 g; 40% infill base 106.34 g + lid 41.50 g = 147.84 g.
@@ -116,15 +129,15 @@ Snapshot before this change: _archive/snapshot.zip (canonical sources, canonical
 - _prototype_thin_abs/prototype_thin_abs_enclosure_base_x1_world.stl MD5 ae5f41cee2c81a743dd74293c87d05e0, 32.7726 cm3 (was 35.3691).
 - _prototype_thin_abs/prototype_thin_abs_enclosure_lid_x1_world.stl MD5 29e30afaa04662fa4c6c7d25511e66bb, 12.2242 cm3 (was 12.2463).
 - enclosure37_unified.py MD5 2f87c72a2d00ccd2af83e13c6a0feb1f. All six STLs watertight, consistent winding, single bodies.
-- viewer_scene.json MD5 75b945830737e8de6480cf2e96988b9e, enclosure and PWM meshes updated. Pages 90fc99ac, db4a62e3, dc5a5b0f and dashboard 4f457a6c updated.
-- Drawing: docs/drawings/ and three-page PDF; page 2 shows lid mounts, page 3 lists screw holes.
-- Not sent to the slicer and not printed.
+- viewer_scene.json MD5 75b945830737e8de6480cf2e96988b9e, enclosure and PWM meshes updated. Pages page, page, page and dashboard page updated.
+- Drawing: project files and three-page PDF; page 2 shows lid mounts, page 3 lists screw holes.
+- Not sent to the print coordinator and not printed.
 
 
-## Rev 3.8z2 (Dec 30 2026): Pico micro-USB moved to the top wall
-Snapshot before this change: _archive/snapshot.zip (canonical enclosure script, board model, scene script, prototype script, canonical and prototype base and lid STLs, MANIFEST.md, viewer_scene.json, and four page sources).
+## Rev 3.8z2 (Dec 30 2026): Pico micro-USB moved to the top wall ()
+Snapshot before this change: _archive/pre_ld139z2_picousb_20261230.zip (canonical enclosure script, board model, scene script, prototype script, canonical and prototype base and lid STLs, MANIFEST.md, viewer_scene.json, and four page sources).
 - Left wall restored to solid by removing the Rev 3.8y side notch; lid lip restored there.
-- Pico orientation matches the photo with the column-03 edge toward X 65. Connector centre remains X 80.5, Y 361.65. Connector corrected along Z to 127.4..133.0 (formerly 134.0..139.6); mouth is 4.5 inside the perfboard top edge, estimated from the photo.
+- Pico orientation matches the designer's photo with the column-03 edge toward X 65. Connector centre remains X 80.5, Y 361.65. Connector corrected along Z to 127.4..133.0 (formerly 134.0..139.6); mouth is 4.5 inside the perfboard top edge, estimated from the photo.
 - Top-wall USB notch X 74.5..86.5, floor Y 357.15, open to rim Y 381.4. A separate notch would overlap the X stepper slot X 64.5..75.5 by 1.0, so the openings are merged into one stepped opening X 64.5..86.5. X stepper cable position and floor Y 372.4 unchanged.
 - X stepper lid pinch tab now X 64.8..74.2, only over the stepper-cable part. No pinch tab over USB; lid lip relieved across the whole opening.
 - X stepper zip-tie post pair moved 2.3 toward -X: X 64.7..68.2 and 70.5..74.0, preserving all eight slots and clearing the USB plug.
@@ -138,17 +151,17 @@ Snapshot before this change: _archive/snapshot.zip (canonical enclosure script, 
 - _prototype_thin_abs/prototype_thin_abs_enclosure_base_x1_world.stl MD5 8253ea41cbb218f191d1a73bebd92f86, 35.3691 cm3 (was 35.3620).
 - _prototype_thin_abs/prototype_thin_abs_enclosure_lid_x1_world.stl MD5 59fa237815e055d235ad9e73342f3945, 12.2463 cm3 (was 12.2490).
 - enclosure37_unified.py MD5 f4eafc06d1d77ae2acbb28245b48ed6b. All six STLs watertight, consistent winding, single bodies. No new overlaps.
-- viewer_scene.json MD5 949545f9b12185f606087e53abb0a84c, enclosure and Pico component meshes updated. Pages 90fc99ac, db4a62e3, dc5a5b0f and dashboard 4f457a6c updated.
-- Drawings: docs/drawings/ and docs/drawings/ with PDFs.
-- Not sent to the slicer and not printed.
+- viewer_scene.json MD5 949545f9b12185f606087e53abb0a84c, enclosure and Pico component meshes updated. Pages page, page, page and dashboard page updated.
+- Drawings: project files and project files with PDFs.
+- Not sent to the print coordinator and not printed.
 
-## Rev 3.8z (Dec 30 2026): ABS printing improvements and machine fit check
-Snapshot before this change: _archive/snapshot.zip (canonical enclosure script, prototype script, canonical and prototype base and lid STLs, MANIFEST.md, viewer_scene.json, and four page sources).
+## Rev 3.8z (Dec 30 2026): ABS printing improvements and machine fit check ()
+Snapshot before this change: _archive/pre_ld139z_printfit_20261230.zip (canonical enclosure script, prototype script, canonical and prototype base and lid STLs, MANIFEST.md, viewer_scene.json, and four page sources).
 - Restored through slots in all eight zip-tie posts: hexagonal, 3.0 wide, 1.6 straight sides with 45 degree roof and floor, centred Y 362.8. Six posts have 1.3 on each side. The two Y posts have 1.2 on the Uno side and are backed by the right wall on the outer side.
 - Left power-entry pinch tab tip moved from Y 371.4 to Y 372.2; gap above floor Y 369.4 increased from 2.0 to 2.8.
 - R2 inside fillets between walls, at the back plate and along both dividers, interrupted at boards, standoffs, bosses, mounts and openings. R2 rounds on the four outer vertical corners of base and lid. 0.5 lead-in chamfer on the lid locating lip.
 - PWM 7.2 hole changed to a teardrop pointing +Y, upward in print orientation. Shallow outer washer recess remains circular.
-- STL geometry is nominal and not scaled for ABS shrinkage; compensate in the slicer. Fastener pilots unchanged; drill after printing. Pico USB opening unchanged pending the clarification.
+- STL geometry is nominal and not scaled for ABS shrinkage; compensate in the slicer. Fastener pilots unchanged; drill after printing. Pico USB opening unchanged pending the designer's clarification.
 - ABS estimate with 4 perimeters, gyroid infill and 8 mm brim, no supports: 30% base 106.88 g + lid 40.30 g = 147.18 g; 40% base 109.30 g + lid 41.57 g = 150.87 g.
 - _rev37_enclosure/r3_17a_unified_enclosure_base_x1.stl MD5 cbc9116080ecf90eaa0b2a7f027e77ec, 117.6485 cm3 (was 116.2941).
 - _rev37_enclosure/r3_17b_unified_enclosure_lid_x1.stl MD5 c15308d97d58113776240017cb2536c6, 44.8937 cm3 (was 44.9721).
@@ -158,18 +171,18 @@ Snapshot before this change: _archive/snapshot.zip (canonical enclosure script, 
 - _prototype_thin_abs/prototype_thin_abs_enclosure_lid_x1_world.stl MD5 dbf3867104e7ea358ceaeb6989ee5757, 12.2490 cm3 (was 12.3061).
 - enclosure37_unified.py MD5 8af09d2918fe6d66779e9407aa75cf99. All six STLs watertight, consistent winding, single bodies. No new overlaps; pre-existing Pico USB and lid boss overlap remains.
 - Fit (a), fits: mounting slots at X 85 and 215, 130.0 apart, matching measured centres; +/-3.0 adjustment per slot.
-- Fit (b), fits with 1.0 vertical clearance near the extrusion: enclosure bottom 2.0 and top 88.0 above the T-plate; the builder measured 89.0 to the carriage obstruction. X carriage extends about 14.0 from the extrusion face Y 340. X stepper exit Y 372.4..375.8 = 32.4..35.8 from that face; spark/xhar exit Y 372.4..375.2 = 32.4..35.2. Both are at least 18.4 beyond the carriage zone across full X travel. Lid outer face is 44.2 from the extrusion. PWM shaft reaches 98.86 above the T-plate but starts 26.9 from the extrusion including its washer and nut.
+- Fit (b), fits with 1.0 vertical clearance near the extrusion: enclosure bottom 2.0 and top 88.0 above the T-plate; the designer measured 89.0 to the carriage obstruction. X carriage extends about 14.0 from the extrusion face Y 340. X stepper exit Y 372.4..375.8 = 32.4..35.8 from that face; spark/xhar exit Y 372.4..375.2 = 32.4..35.2. Both are at least 18.4 beyond the carriage zone across full X travel. Lid outer face is 44.2 from the extrusion. PWM shaft reaches 98.86 above the T-plate but starts 26.9 from the extrusion including its washer and nut.
 - Fit (c), tight for side cables: body and lid are 180.0 wide; lid lip is internal. In 203.2 (8 in), total spare room is 23.2, or 11.6 per side when centred. Right Y exit is 32.4..35.8 from the extrusion face; left Pico opening starts 17.15 from it. Proposed routing only, not applied: turn side cables up, down or toward the lid and use a right-angle Pico USB plug.
-- viewer_scene.json MD5 89ee3a48495a150793ceacf3795548c1, only r3_17a and r3_17b replaced. Pages 90fc99ac, db4a62e3, dc5a5b0f and dashboard 4f457a6c updated.
-- Drawing: docs/drawings/ and .pdf.
-- Not sent to the slicer and not printed.
+- viewer_scene.json MD5 89ee3a48495a150793ceacf3795548c1, only r3_17a and r3_17b replaced. Pages page, page, page and dashboard page updated.
+- Drawing: project files and .pdf.
+- Not sent to the print coordinator and not printed.
 
-## Rev 3.8y (Dec 30 2026): left-wall Pico micro-USB access restored for troubleshooting
-Snapshot before this change: _archive/snapshot.zip (canonical enclosure script, board model, prototype script, canonical and prototype base and lid STLs, MANIFEST.md, viewer_scene.json, and four page sources).
-- Current modelled Pico connector: X 76.75..84.25, Y 360.3..363.0, Z 134.0..139.6; centre X 80.5, Y 361.65, Z 136.8. The modelled connector, and the connector in the earlier photos, faces the top wall (+Z).
+## Rev 3.8y (Dec 30 2026): left-wall Pico micro-USB access restored for troubleshooting ()
+Snapshot before this change: _archive/pre_ld139y_picousb_20261230.zip (canonical enclosure script, board model, prototype script, canonical and prototype base and lid STLs, MANIFEST.md, viewer_scene.json, and four page sources).
+- Current modelled Pico connector: X 76.75..84.25, Y 360.3..363.0, Z 134.0..139.6; centre X 80.5, Y 361.65, Z 136.8. The modelled connector, and the connector in the designer's earlier photos, faces the top wall (+Z).
 - Left-wall (-X) notch: centre Z 136.8, 12.0 wide, Z 130.8..142.8; floor Y 357.15, 4.5 below the connector centre, open through to the rim Y 381.4. Full through cut of the 2.8 wall. No lid pinch tab; lid lip relieved Z 130.3..143.3.
 - xstep_L zip-tie post blocked part of the plug path and was moved 4.2 toward +X, from X 62.8..66.3 to X 67.0..70.5, same Z 138.2..141.7. Bosses, standoffs, left mount slots, divider slots and 60 V isolation unchanged.
-- the builder reported that the plug starts around 11 mm left of the breadboard edge. Reading this as beyond the perfboard edge X 65.0 gives X 54.0: 8.8 beyond the inner face X 62.8 and 6.0 beyond the outer face X 60.0; 22.75 farther -X than the modelled connector's left edge. Board not moved. The 21.0 wide Pico PCB would not pass through the 12.0 notch in that interpretation. Confirm the measurement before printing.
+- the designer reported that the plug starts around 11 mm left of the breadboard edge. Reading this as beyond the perfboard edge X 65.0 gives X 54.0: 8.8 beyond the inner face X 62.8 and 6.0 beyond the outer face X 60.0; 22.75 farther -X than the modelled connector's left edge. Board not moved. The 21.0 wide Pico PCB would not pass through the 12.0 notch in that interpretation. Confirm the measurement before printing.
 - Modelled connector mouth is 8.4 from the top outer wall and 5.6 from its inner wall; the lid boss at X 81.0, Z 141.4 still overlaps it.
 - _rev37_enclosure/r3_17a_unified_enclosure_base_x1.stl MD5 18576fdd846e131026d39e6753785cce, 116.2941 cm3 (was 117.1089).
 - _rev37_enclosure/r3_17b_unified_enclosure_lid_x1.stl MD5 5bb3b9c3ec7025326aae9dc2fa3e2861, 44.9721 cm3 (was 45.0217).
@@ -178,16 +191,16 @@ Snapshot before this change: _archive/snapshot.zip (canonical enclosure script, 
 - _prototype_thin_abs/prototype_thin_abs_enclosure_base_x1_world.stl MD5 b009e6512d13cc4d3bdb3a2db52df00e, 33.8639 cm3 (was 34.0967).
 - _prototype_thin_abs/prototype_thin_abs_enclosure_lid_x1_world.stl MD5 6650e27c26dd221368ff50e5c2dc411e, 12.3061 cm3 (was 12.3269).
 - enclosure37_unified.py MD5 01ee91f152cea72bc85f6e6abcd6a7d1. Checks: all six STLs watertight, consistent winding, 1 body. No new overhangs or overlaps; the previously recorded overlaps remain.
-- viewer_scene.json MD5 876efdf6f3ab50619703577b9e37ecff, only r3_17a and r3_17b replaced. Pages 90fc99ac, db4a62e3, dc5a5b0f and dashboard 4f457a6c updated.
-- Drawing: docs/drawings/ and .pdf.
-- Not sent to the slicer and not printed.
+- viewer_scene.json MD5 876efdf6f3ab50619703577b9e37ecff, only r3_17a and r3_17b replaced. Pages page, page, page and dashboard page updated.
+- Drawing: project files and .pdf.
+- Not sent to the print coordinator and not printed.
 
-## Rev 3.8x (Dec 30 2026): Y stepper slot moved to the Y driver motor header and widened for limit switches
-Snapshot before this change: _archive/snapshot.zip (canonical and prototype scripts, canonical and prototype base and lid STLs, MANIFEST.md, viewer_scene.json, and four page sources).
-- the builder corrected the stepper cable locations: the cables plug into the 4-pin motor header beside each A4988 driver on the CNC Shield V3. The earlier position at Z 86.0 was based on the wrong pin location.
+## Rev 3.8x (Dec 30 2026): Y stepper slot moved to the Y driver motor header and widened for limit switches ()
+Snapshot before this change: _archive/pre_ld139_ystep_20261230.zip (canonical and prototype scripts, canonical and prototype base and lid STLs, MANIFEST.md, viewer_scene.json, and four page sources).
+- the designer corrected the stepper cable locations: the cables plug into the 4-pin motor header beside each A4988 driver on the CNC Shield V3. The earlier position at Z 86.0 was based on the wrong pin location.
 - Y motor header estimated at X 217.7, Z 121.8, on the shield top Y 363.4, with the flipped Uno and USB-B at -Z. Positions taken from scaled top views of the common CNC Shield V3 (https://github.com/Spraio/Fritzing-Parts and https://docs.keyestudio.com/projects/KS0160/en/latest/docs/KS0160.html), approximately +/- 1 mm relative to the Uno layout.
 - Right-wall (+X) ystep slot moved 36.0 mm up, centre Z 86.0 to Z 122.0, and widened from 6.5 to 11.0 for the Y 4-core cable plus 2 future limit switch pairs (allowing three 22-24 AWG wires per switch). Slot Z 116.5..127.5, floor Y 372.4. Lid pinch tab Z 116.8..127.2, tip Y 375.8, pinch gap 3.4; matching lid lip relief. Old slot closed.
-- Clearance: 10.9 mm to the right-side lid screw boss and 17.7 mm to the inside of the top wall. Board standoffs, busbar and Rev 3.8t divider slots unchanged. X stepper slot retained at X 70 as the builder confirmed. Existing Y zip-tie anchor posts remain at Z 77..81 and Z 91..95.
+- Clearance: 10.9 mm to the right-side lid screw boss and 17.7 mm to the inside of the top wall. Board standoffs, busbar and Rev 3.8t divider slots unchanged. X stepper slot retained at X 70 as the designer confirmed. Existing Y zip-tie anchor posts remain at Z 77..81 and Z 91..95.
 - A motor header is at the same Z 121.8, X 193.7. X and Z motor headers are about Z 100.5. Y and X limit switch pins are along the +Z end of the shield at about Z 133, X 209.7 and X 204.7; their wires can run to the new slot with a short diagonal route.
 - _rev37_enclosure/r3_17a_unified_enclosure_base_x1.stl MD5 0240c8e3bb43498c39371cc70c811fde, 117.1089 cm3 (was 117.2223).
 - _rev37_enclosure/r3_17b_unified_enclosure_lid_x1.stl MD5 a82832001813ab756f340ef7b388a2fd, 45.0217 cm3 (was 44.9641).
@@ -196,45 +209,45 @@ Snapshot before this change: _archive/snapshot.zip (canonical and prototype scri
 - _prototype_thin_abs/prototype_thin_abs_enclosure_base_x1_world.stl MD5 3d7298f4ae713a0b83e5c557bd749567, 34.0967 cm3 (was 34.1291).
 - _prototype_thin_abs/prototype_thin_abs_enclosure_lid_x1_world.stl MD5 a1006b35d74f59cc771d10807ec20658, 12.3269 cm3 (was 12.2989).
 - enclosure37_unified.py MD5 09805f4a5ca3baf3d3a8ee22f64af340. Checks: all six STLs watertight, consistent winding, 1 body. No new overhangs or overlaps; the previously recorded overlaps remain.
-- viewer_scene.json MD5 3682894c3a4388a857b5326026e62025, only r3_17a and r3_17b replaced. Pages 90fc99ac, db4a62e3, dc5a5b0f and dashboard 4f457a6c updated.
-- Drawing: docs/drawings/ and .pdf.
-- Not sent to the slicer and not printed.
+- viewer_scene.json MD5 3682894c3a4388a857b5326026e62025, only r3_17a and r3_17b replaced. Pages page, page, page and dashboard page updated.
+- Drawing: project files and .pdf.
+- Not sent to the print coordinator and not printed.
 
-## Rev 3.8w (Dec 30 2026): r3_09 larger R 13.4 corner fillet, r3_08c solid rounded cheek with F4 adjustment slot, for review
-Snapshots before this change: _archive/snapshot.zip (MD5 1702e10fe50b183de939b911e68a6d14), taken before any Rev 3.8w change; _archive/snapshot.zip (MD5 e3dd83dce4394ba961babab89cc908d5), supplemental snapshot taken after the r3_09 change and before the r3_08c change.
-- r3_09: the builder noted there was more room at the rear-pulley channel corner. The earlier clearance calculation that set the R 2.0 limit was wrong: the existing R 2.0 fillet was actually 4.80 mm from the pulley flanges. New concave circular R 13.4 fillet at floor Z 4.0 / rear wall Y 283.0, X 144.7..160.0, centered at Y 269.6, Z 17.4. It runs from (Y 269.6, Z 4.0) to (Y 283.0, Z 17.4). Added 539.74 mm3, removed nothing.
+## Rev 3.8w (Dec 30 2026): r3_09 larger R 13.4 corner fillet, r3_08c solid rounded cheek with F4 adjustment slot, for review ()
+Snapshots before this change: _archive/pre_ld137w_r3_09_larger_blend_20261230.zip (MD5 1702e10fe50b183de939b911e68a6d14), taken before any Rev 3.8w change; _archive/pre_ld137w_r3_08c_slotted_cheek_20261230.zip (MD5 e3dd83dce4394ba961babab89cc908d5), supplemental snapshot taken after the r3_09 change and before the r3_08c change.
+- r3_09: the designer noted there was more room at the rear-pulley channel corner. The earlier clearance calculation that set the R 2.0 limit was wrong: the existing R 2.0 fillet was actually 4.80 mm from the pulley flanges. New concave circular R 13.4 fillet at floor Z 4.0 / rear wall Y 283.0, X 144.7..160.0, centered at Y 269.6, Z 17.4. It runs from (Y 269.6, Z 4.0) to (Y 283.0, Z 17.4). Added 539.74 mm3, removed nothing.
 - Limiting feature: the R 11 rear pulley flanges, X 146.5..149.0 and X 151.0..153.5. Closest point on the fillet Y 281.28, Z 10.83; on the pulley Y 280.79, Z 11.11. Minimum clearance 0.564 mm, also against the full OD envelope. At X 150 the V-groove root is R 10, which is why that section showed more room. Maximum circular radius for 0.5 mm clearance is about R 13.57. Fillet to return wire 1.248 mm, to tank 3.425 mm. Existing whole-part minimum gaps unchanged: tank 0.925 mm, tank rim 0.300 mm. Captive-nut slots and the 45 deg taper unchanged.
 - r3_09_lower_underpass_arm_x1.stl MD5 408fb5d5db2da6be0ac43afee4a94cb1 (was 42cb34d5a14f30c12ffd1992ddcacea2), 36.789 cm3 (was 36.249). Watertight, consistent winding, 1 body, no overhangs needing support in xface.
-- r3_08c: the builder rejected the sharp notch and pocket in Rev 3.8v and drew a solid cheek outline. New solid slab X 138.0..147.6 (9.6 mm thick). Tangent S blend starts at the front of the F3 ear (Y 168.0, Z 175.0) and reaches the straight front edge Y 161.40 at Z 162.0; straight down to Z 142.0, R 4 corner into horizontal bottom Z 138.0, back to the column with a concave R 2 fillet following the curved column. Pocket filled. F3 axle bore preserved.
+- r3_08c: the designer rejected the sharp notch and pocket in Rev 3.8v and drew a solid cheek outline. New solid slab X 138.0..147.6 (9.6 mm thick). Tangent S blend starts at the front of the F3 ear (Y 168.0, Z 175.0) and reaches the straight front edge Y 161.40 at Z 162.0; straight down to Z 142.0, R 4 corner into horizontal bottom Z 138.0, back to the column with a concave R 2 fillet following the curved column. Pocket filled. F3 axle bore preserved.
 - Deviation from markup: a front edge at Y 168 cannot hold the requested slot. With Y 168, the slot at the nominal Y 170.40 would leave only 0.70 mm of wall, and Y 166.15 would break through the front. Front edge moved forward 6.60 mm to Y 161.40.
 - F4 slot: 3.4 mm wide, Z 145.0, rounded ends. Axle center range Y 166.15..174.00 (7.85 mm travel); slot cut extents Y 164.45..175.70. Minimum wall around slot 3.05 mm. Nozzle entry angle: 1.50 deg at Y 166.15, 8.01 deg at nominal Y 170.40, 13.45 deg at Y 174.00. Rear end is limited by wire clearance to the column (1.103 mm). At the rear end, pulley to column is 1.50 mm, bolt 5.00 mm and nut 4.08 mm.
 - Checked 18 slot positions and travel at both ends and nominal: only intended wire contacts overlap. Supply wire minimum clearance to the holder 1.103 mm across the range. Pulley to cheek axial gap 0.40 mm remains the existing arrangement, same as F3. Add one M3 flat washer (3.2 mm ID, 7 mm OD, 0.5 mm thick) under the F4 bolt head; both cheek faces are flat.
 - r3_08c_upper_nozzle_holder_x1.stl MD5 37f8805b21e0a2def835628d3a6cb194 (was 2d64b3d02f3f61dfb08f3db0d1fd7ca7), 28.008 cm3 (was 26.481). Print extents 46.1 x 90.0 x 24.0 (xface). Watertight, consistent winding, 1 body, no overhangs needing support.
-- r3_09b, r3_09d and r3_09e STLs were not regenerated this run and are byte-identical to their pre-run hashes. The snapshot archive does not contain these STLs. The current r3_09b, r3_09d and the first five r3_09e spacers are byte-identical to older copies elsewhere on the box; the remaining seven spacers have no earlier byte copy for comparison.
+- r3_09b, r3_09d and r3_09e STLs were not regenerated this run and are byte-identical to their pre-run hashes. The pre_ld137v archive does not contain these STLs. The current r3_09b, r3_09d and the first five r3_09e spacers are byte-identical to older copies elsewhere on the box; the remaining seven spacers have no earlier byte copy for comparison.
 - build_rev3.py MD5 d2a3e6d5d45acb7e19f2d9a9e6138c3d; scene_rev3.py MD5 de4d66ed0ede17ed14b8a15feb2bcbc8.
-- Viewers: viewer_scene.json MD5 351dc1de61f4d90f873376aa265800c7; offline wire_edm_rev35_x_gantry_viewer.html MD5 c6762205587a3cd8f2dc8ff6593a67cb. Only p08c and p09 meshes replaced. Pages db4a62e3, 7b344739, 61041f33 and dashboard 4f457a6c updated.
-- Drawings: docs/drawings/ r3_08c_F4_rev38w_side_before_after.png, r3_08c_F4_rev38w_iso.png.
-- Not sent to the slicer and not printed.
+- Viewers: viewer_scene.json MD5 351dc1de61f4d90f873376aa265800c7; offline wire_edm_rev35_x_gantry_viewer.html MD5 c6762205587a3cd8f2dc8ff6593a67cb. Only p08c and p09 meshes replaced. Pages page, page, 61041f33 and dashboard page updated.
+- Drawings: project files r3_08c_F4_rev38w_side_before_after.png, r3_08c_F4_rev38w_iso.png.
+- Not sent to the print coordinator and not printed.
 
-## Rev 3.8v (Dec 30 2026): r3_08c F4 moved toward the column for an 8.0 deg nozzle entry, rounded cheek bottom, r3_09 stem rib ledge taper, for review
-Snapshot before this change: _archive/snapshot.zip (build_rev3.py, scene_rev3.py, takeup34.py, r3_lib.py, MANIFEST.md, r3_08c and r3_09 STLs, viewer_scene.json, offline X-Gantry viewer), MD5 186dddda0133e7373769ac1dba4c1446.
-- the builder tested Rev 3.8u and found the 1.50 deg entry not aggressive enough. He asked to move the idler toward the column so the wire wraps the column side of F4, and to round the cheek bottom like the F3 ear.
+## Rev 3.8v (Dec 30 2026): r3_08c F4 moved toward the column for an 8.0 deg nozzle entry, rounded cheek bottom, r3_09 stem rib ledge taper, for review ()
+Snapshot before this change: _archive/pre_ld137v_f4_aggressive_20261230.zip (build_rev3.py, scene_rev3.py, takeup34.py, r3_lib.py, MANIFEST.md, r3_08c and r3_09 STLs, viewer_scene.json, offline X-Gantry viewer), MD5 186dddda0133e7373769ac1dba4c1446.
+- the designer tested Rev 3.8u and found the 1.50 deg entry not aggressive enough. He asked to move the idler toward the column so the wire wraps the column side of F4, and to round the cheek bottom like the F3 ear.
 - r3_08c: F4 axle moved from Y 166.15 to Y 170.40, Z 145.0 unchanged. Same 623 V-groove pulley, M3x16 cantilever axle and M3 nut as F3. Cheek now spans Y 163.40..190.0.
 - Wire path: leaves F3 front (Y 170.08, Z 174.09), reaches the column side of F4 (Y 175.32, Z 145.91), leaves at Y 175.36, Z 145.61, and enters the nozzle top (Y 170, Z 107.5) at 8.01 deg from vertical, leaning toward the front as it descends. Contact arc on F4 is 3.47 deg; the wire direction changes by 18.5 deg at F4 (incoming +10.5 deg, outgoing -8.0 deg). Bend at the nozzle entry lip 8.0 deg. Nozzle unmoved.
 - Cheek bottom: R 7.0 ear carried around the bottom and up the rear side to Z 152, then a concave R 4.1 blend tangent to the ear rear (Y 177.4) ending on the column front face Y 181.5 at Z 156.1. No square bottom corner.
 - Clearances: F4 pulley rear Y 175.4 to column front Y 180.5 is 5.1 mm; nut rear Y 173.0, gap 7.5 mm; pulley to cheek axial gap 0.4 mm, same as F3. Supply wire to p08c 1.40 mm, cut wire to p08c 2.60 mm.
 - r3_08c_upper_nozzle_holder_x1.stl MD5 2d64b3d02f3f61dfb08f3db0d1fd7ca7 (was 8371e7c95489b70ec01bf6c2ae0ab0fd), 26.481 cm3 (was 28.943). Print extents 44.1 x 90.0 x 24.0 (xface). Watertight, consistent winding, 1 body, no overhangs needing support.
-- r3_09: the builder asked for a taper at the square ledge under the right stem rib (underside Z 28.0, X 151..160, from the rib front back to the rear wall Y 283.0). Replaced by a 45 deg taper (from vertical) from (Y 283.0, Z 28.0) up and forward to (Y 279.0, Z 32.0), cut across X 150.9..160.1. Removed 51.09 mm3. Minimum distance from the taper to the rear pulley OD 3.26 mm. R 2.0 bottom corner fillet unchanged. Captive-nut slot region unchanged.
+- r3_09: the designer asked for a taper at the square ledge under the right stem rib (underside Z 28.0, X 151..160, from the rib front back to the rear wall Y 283.0). Replaced by a 45 deg taper (from vertical) from (Y 283.0, Z 28.0) up and forward to (Y 279.0, Z 32.0), cut across X 150.9..160.1. Removed 51.09 mm3. Minimum distance from the taper to the rear pulley OD 3.26 mm. R 2.0 bottom corner fillet unchanged. Captive-nut slot region unchanged.
 - r3_09_lower_underpass_arm_x1.stl MD5 42cb34d5a14f30c12ffd1992ddcacea2 (was b485195c7ac6025a3696e8be4e8f3dff), 36.249 cm3 (was 36.301). Watertight, consistent winding, 1 body, no overhangs needing support. p09 to rear pulley 0.80, to return wire 0.85, to tank 0.93, to tank rim 0.30.
 - build_rev3.py MD5 78b43182d7d1582f38486c12ffc66bbd; scene_rev3.py MD5 76eee761bb5c74531c3862d4dd0aa2b7.
 - No new overlaps. Travel check over X -70..70 and table Y -53.75..53.75 for p08c, p09, pul_F4, bolt_F4, nut_F4 found only the intended wire contact on F4 (1.31 mm3).
-- Viewers: viewer_scene.json MD5 38077d196acb36ab7cfab0b708d67ac4; offline wire_edm_rev35_x_gantry_viewer.html MD5 5347710004921b03a49f25e35c1554c4. Only p08c, p09, F4 pulley, bolt, nut and the wire meshes replaced. Pages db4a62e3, 7b344739, 61041f33 and dashboard 4f457a6c updated.
-- Drawings: docs/drawings/ wire_path_F4_rev38v_before_after.png, r3_09_taper_rev38v_before_after.png.
-- Not sent to the slicer and not printed.
+- Viewers: viewer_scene.json MD5 38077d196acb36ab7cfab0b708d67ac4; offline wire_edm_rev35_x_gantry_viewer.html MD5 5347710004921b03a49f25e35c1554c4. Only p08c, p09, F4 pulley, bolt, nut and the wire meshes replaced. Pages page, page, 61041f33 and dashboard page updated.
+- Drawings: project files wire_path_F4_rev38v_before_after.png, r3_09_taper_rev38v_before_after.png.
+- Not sent to the print coordinator and not printed.
 
-## Rev 3.8u (Dec 30 2026): r3_08c second upper pulley F4 for nozzle contact, r3_09 rear-pulley corner fillet, for review
-Snapshot before this change: _archive/snapshot.zip (build_rev3.py, scene_rev3.py, takeup34.py, r3_lib.py, MANIFEST.md, r3_08c and r3_09 STLs, viewer_scene.json, offline X-Gantry viewer), MD5 e8b165d919635d06747ff10106b5a1af. Taken before Rev 3.8t; it was only a backup, nothing was restored from it.
-- Problem: the brass wire only touched the MK8 nozzle when pushed sideways, because the bore is wider than the wire. the builder asked for a second bearing above the nozzle so the wire snakes between two bearings and enters the nozzle at a slight angle, without moving the nozzle.
+## Rev 3.8u (Dec 30 2026): r3_08c second upper pulley F4 for nozzle contact, r3_09 rear-pulley corner fillet, for review ()
+Snapshot before this change: _archive/pre_ld137_nozzle_contact_20261230.zip (build_rev3.py, scene_rev3.py, takeup34.py, r3_lib.py, MANIFEST.md, r3_08c and r3_09 STLs, viewer_scene.json, offline X-Gantry viewer), MD5 e8b165d919635d06747ff10106b5a1af. Taken before Rev 3.8t; it was only a backup, nothing was restored from it.
+- Problem: the brass wire only touched the MK8 nozzle when pushed sideways, because the bore is wider than the wire. the designer asked for a second bearing above the nozzle so the wire snakes between two bearings and enters the nozzle at a slight angle, without moving the nozzle.
 - r3_08c: left cheek (X 138.0..147.6, same as the F3 cheek) extended down and forward: Y 159.15..190.0, Z 138.0..170.0, with an R 7.0 ear around the F4 axle. F4 axle at Y 166.15, Z 145.0, dia 3.4 bore along X. Same 623 V-groove pulley (dia 10, 4 mm wide), M3x16 cantilever axle bolt and M3 nut as F3; pulley to cheek gap 0.4 mm. Threading is from the open +X side, as for F3.
 - Wire path: leaves the front of F3 (Y 170.00, Z 174.81), internal tangent to the rear of F4 (arrives Y 171.15, Z 145.19), wraps about 11.3 deg on the rear of F4, leaves at Y 171.01, Z 146.17, and reaches the nozzle top (Y 170, Z 107.5) at 1.50 deg from vertical, leaning toward the front as it descends. Lateral shift inside the bore = (bore - wire) / 2: 0.075 mm for 0.25 mm wire, 0.100 mm for 0.20 mm wire, assuming the 0.4 mm MK8 orifice. Nozzle unmoved, cutting wire below stays vertical.
 - r3_08c_upper_nozzle_holder_x1.stl MD5 8371e7c95489b70ec01bf6c2ae0ab0fd (was 6781e4deb842769cdb4b77ef5716712f), 28.943 cm3 (was 21.972). Print extents 48.35 x 90.0 x 24.0 (xface). Watertight, consistent winding, 1 body, no overhangs needing support.
@@ -242,14 +255,14 @@ Snapshot before this change: _archive/snapshot.zip (build_rev3.py, scene_rev3.py
 - r3_09_lower_underpass_arm_x1.stl MD5 b485195c7ac6025a3696e8be4e8f3dff (was b9bf01ba3f9d811288c3e7df583e4829), 36.301 cm3 (was 36.29). Watertight, consistent winding, 1 body, no overhangs needing support.
 - build_rev3.py MD5 16d0c27d669aa254d0afba53c0f2ea02; scene_rev3.py MD5 6d13a84a3e6f0a8284d89f83e9c054b6 (wire path rerouted through F4, scene items pul_F4, bolt_F4, nut_F4 added).
 - Clearances: pul_F4 to p08c 0.40, supply wire to p08c 1.40, cut wire to p08c 2.60, pul_F4 to p08d 40.3, pul_F4 to the black nozzle lead 8.6, pul_F4 to pul_F3 21.3. p09 to rear pulley 0.80, to return wire 0.85, to tank 0.93, to tank rim 0.30. No new overlaps; travel check over X -70..70 and Y table -53.75..53.75 found none.
-- Viewers: viewer_scene.json MD5 46cacf9e992e039b11eded8769037f82 and offline wire_edm_rev35_x_gantry_viewer.html MD5 9fb8c67259e0260b090a20e8bab7da52; only p08c, p09 and the two wire meshes replaced, F4 pulley, bolt and nut appended. Pages db4a62e3, 7b344739, 61041f33 and dashboard 4f457a6c updated. Wire Management dc5a5b0f shows electrical leads only and was not changed.
-- Drawings: docs/drawings/ wire_path_F3_F4_nozzle_rev38u.png, r3_09_rear_corner_rev38u_before_after.png.
+- Viewers: viewer_scene.json MD5 46cacf9e992e039b11eded8769037f82 and offline wire_edm_rev35_x_gantry_viewer.html MD5 9fb8c67259e0260b090a20e8bab7da52; only p08c, p09 and the two wire meshes replaced, F4 pulley, bolt and nut appended. Pages page, page, 61041f33 and dashboard page updated. Wire Management page shows electrical leads only and was not changed.
+- Drawings: project files wire_path_F3_F4_nozzle_rev38u.png, r3_09_rear_corner_rev38u_before_after.png.
 - Hardware: 1 more 623 V-groove pulley, 1 M3x16 bolt, 1 M3 nut.
-- Not sent to the slicer and not printed.
+- Not sent to the print coordinator and not printed.
 
-## Rev 3.8t (Dec 30 2026): r3_17a wire-routing slots in both bay dividers, for review
-Snapshot before this change: _archive/snapshot.zip (canonical and prototype scripts, canonical base and lid, four prototype STLs, MANIFEST.md, viewer_scene.json, offline X-Gantry viewer, and four page sources).
-- the builder requested grooves cut all the way to the back plate so wires can run behind the boards. DIVIDER_SLOTS in enclosure37_unified.py: slots open at the lid-side edge Y 369.4 and cut down to the back plate floor Y 343.2. Back plate itself is uncut.
+## Rev 3.8t (Dec 30 2026): r3_17a wire-routing slots in both bay dividers, for review ()
+Snapshot before this change: _archive/pre_ld138_divider_grooves_20261230.zip (canonical and prototype scripts, canonical base and lid, four prototype STLs, MANIFEST.md, viewer_scene.json, offline X-Gantry viewer, and four page sources).
+- the designer requested grooves cut all the way to the back plate so wires can run behind the boards. DIVIDER_SLOTS in enclosure37_unified.py: slots open at the lid-side edge Y 369.4 and cut down to the back plate floor Y 343.2. Back plate itself is uncut.
 - Divider A (Logic / Power, X 117.4..119.8), 5 slots: Z 88.0 (w 3.5), Z 99.0 (w 3.0), Z 110.5 (w 4.0), Z 129.5 (w 3.5), Z 139.0 (w 4.0). Solid lengths from -Z wall to +Z wall, including both ends: 21.45 / 7.75 / 8.00 / 15.25 / 5.75 / 4.20 mm.
 - Divider B (Power / Uno, X 174.4..176.8), 6 slots: Z 76.0 (w 3.5), Z 90.0 (w 3.0), Z 100.0 (w 4.0), Z 110.0 (w 3.5), Z 120.0 (w 4.0), Z 129.5 (w 3.0). Solid lengths from -Z wall to +Z wall, including both ends: 9.45 / 10.75 / 6.50 / 6.25 / 6.25 / 6.00 / 14.20 mm.
 - Widths are minimum clear widths: 3.0 for 22-26 AWG, 3.5 for 18 AWG, 4.0 for twisted pairs; wires can also stack through the 26.2 mm depth. Side entries R 0.6 on both faces and R 0.8 at the lid-side edge. At the divider faces the posts are up to 1.2 mm narrower.
@@ -257,37 +270,37 @@ Snapshot before this change: _archive/snapshot.zip (canonical and prototype scri
 - _rev37_enclosure/r3_17a_unified_enclosure_base_x1.stl MD5 3e575bf48b0af68901a4b121702ba274 (was f2d08556ab983144ae9c81e57ff5630f), 117.222 cm3 (was 119.797; removed 2.575 cm3). enclosure37_unified.py MD5 e2af1277f9ce0cb9ac11b5eda7f508d4. Lid r3_17b unchanged, MD5 ae2734068c303e188763c17aaf305ff3; gap between divider top and lid lip remains 10.0 mm.
 - Thin ABS prototype base regenerated from the canonical script, with R 0.25 entries added after thinning to retain rounded entries on the 0.8 mm dividers: _prototype_thin_abs/prototype_thin_abs_enclosure_base_x1.stl MD5 c82ee459c13e3812c23da1e078e1a0ac, world copy MD5 a772330fd2be6fcf40254877126deafe, 34.129 cm3 (was 34.973; 2.41% less). Prototype lid unchanged. Not sliced.
 - Checks: canonical and prototype bases watertight, consistent winding, 1 body. Only divider material removed. No additional downward-facing area in print orientation. Zero overlap with boards, PWM, busbar hardware and lid. Unchanged pre-existing overlaps remain between the Logic Pico USB and the base (10.72 mm3), and between the prototype and frame bolts (59.28 mm3, due to the prototype offset back plate).
-- Viewers: viewer_scene.json MD5 af132c963e5ad2540a0037fe1fe80440, only r3_17a replaced. Offline wire_edm_rev35_x_gantry_viewer.html does not contain the enclosure and is unchanged (MD5 29ff377aadd371e6db97a6c8bc009f21). Pages 90fc99ac, db4a62e3, dc5a5b0f and dashboard 4f457a6c updated.
-- Drawing: docs/drawings/ and .pdf (shaded with edges, dimensioned elevations of both dividers).
-- Not sent to the slicer and not printed.
+- Viewers: viewer_scene.json MD5 af132c963e5ad2540a0037fe1fe80440, only r3_17a replaced. Offline wire_edm_rev35_x_gantry_viewer.html does not contain the enclosure and is unchanged (MD5 29ff377aadd371e6db97a6c8bc009f21). Pages page, page, page and dashboard page updated.
+- Drawing: project files and .pdf (shaded with edges, dimensioned elevations of both dividers).
+- Not sent to the print coordinator and not printed.
 
-## Rev 3.8s (Dec 28 2026): r3_10 direct-drive take-up bracket shaft bore opened to dia 20.0
-Snapshot before this change: `_archive/snapshot.zip` (build_rev3.py, r3_10 STL, MANIFEST.md, viewer_scene.json).
-- the builder approved opening the shaft bore so the 18 mm r3_10d take-up spool can slide straight through the bracket without removing the spool from the motor shaft.
+## Rev 3.8s (Dec 28 2026): r3_10 direct-drive take-up bracket shaft bore opened to dia 20.0 ()
+Snapshot before this change: `_archive/pre_ld136_r3_10_bore20_20261228.zip` (build_rev3.py, r3_10 STL, MANIFEST.md, viewer_scene.json).
+- the designer approved opening the shaft bore so the 18 mm r3_10d take-up spool can slide straight through the bracket without removing the spool from the motor shaft.
 - Shaft bore opened from dia 18.0 to dia 20.0 (`TK_BORE_38S`, `tear_x(TK_BORE_38S, ..., ay=-1.0, az=0.0)`). Teardrop still points -Y (print up in yrear); apex at Y 253.06.
 - `r3_10_worm_takeup_bracket_x1.stl` MD5 `59060fa68b13e97e64e7ddc26da6fb56` (was `6a268b2810edc2304e811fdd57d1a9d7`). Canonical yrear orientation, bounds 44.0 x 69.5 x 46.0 unchanged. Watertight, consistent winding, 1 body. Volume 17.135 cm3 (was 17.492), 17.8 g solid ABS at 1.04 g/cm3. Only material removed: 0.357 cm3 around the bore.
 - Walls from the bore outline: 7.06 mm from the teardrop apex to the front edge (Y 246); 3.48 mm to the nearest dia 8.4 counterbores (the two lower M4 at Y 253.2 / 281.2, Z 125.0), 5.28 mm to those M4 holes themselves. The earlier 3.6 mm estimate was circle to circle; the teardrop lobes of the bore and counterbores reduce it to 3.48 mm, still a sound wall for ABS.
 - Spool pass-through: r3_10d max radius about the shaft axis 9.0 mm (18 mm flanges). Nominal radial clearance 1.0 mm; about 0.93 mm after 0.7% ABS shrinkage of the bore. Sliding the spool along X from -40 to +40 mm gives zero overlap with r3_10.
 - Clearances: zero overlap with all 214 other scene items, including r3_08, r3_09, r3_08d, r3_08c, r3_08f, r3_09b, r3_10d spool, motor, shaft and wires, and with the modeled M3x12 and M4x8 bolt envelopes. r3_08 and the motor touch at their mating faces as before. r3_09 gap 0.4 mm.
 - Kept from Rev 3.8r: M4 holes dia 4.8, M3 holes dia 3.6, rear-web tie-bolt notches filled, M4x8 button head recommended.
-- Viewers: `viewer_scene.json` MD5 `9c77dde2cd0aba6dfb0b3627f97b86eb`, only p10 replaced. Offline `wire_edm_rev35_x_gantry_viewer.html` MD5 `29ff377aadd371e6db97a6c8bc009f21`, p10 mesh, label and part notes updated. Master assembly page db4a62e3 (p10 mesh only) and X-Gantry page 7b344739 (p10 mesh, label and notes) updated. Dashboard 4f457a6c updated.
-- Drawing: `docs/drawings/` (shaded with edges).
-- Not sent to the slicer and not printed.
+- Viewers: `viewer_scene.json` MD5 `9c77dde2cd0aba6dfb0b3627f97b86eb`, only p10 replaced. Offline `wire_edm_rev35_x_gantry_viewer.html` MD5 `29ff377aadd371e6db97a6c8bc009f21`, p10 mesh, label and part notes updated. Master assembly page page (p10 mesh only) and X-Gantry page page (p10 mesh, label and notes) updated. Dashboard page updated.
+- Drawing: `project files (shaded with edges).
+- Not sent to the print coordinator and not printed.
 
-## Rev 3.8r (Dec 28 2026): r3_10 direct-drive take-up bracket updated for ABS printing
-Snapshot before this change: `_archive/snapshot.zip` (build_rev3.py, r3_10 STL, MANIFEST.md, viewer_scene.json, X-Gantry viewer HTML, scene_rev3.py, takeup34.py, r3_lib.py, and the master, X-Gantry and dashboard page sources).
-- the builder approved the ABS red-team changes and measured the gearbox tapped holes at 7.0 mm deep.
+## Rev 3.8r (Dec 28 2026): r3_10 direct-drive take-up bracket updated for ABS printing ()
+Snapshot before this change: `_archive/pre_ld136_r3_10_abs_20261228.zip` (build_rev3.py, r3_10 STL, MANIFEST.md, viewer_scene.json, X-Gantry viewer HTML, scene_rev3.py, takeup34.py, r3_lib.py, and the master, X-Gantry and dashboard page sources).
+- the designer approved the ABS red-team changes and measured the gearbox tapped holes at 7.0 mm deep.
 - 4 x M4 gearbox clearance holes opened from dia 4.3 to dia 4.8 (`TK_M4_BORE_38R`). Teardrops still point -Y (print up in yrear). Counterbores unchanged, dia 8.4 x 2.5 deep from the +X face (X 137.1 to 139.6).
 - 3 x M3 carriage mounting holes at (133, 182), (167, 182), (167, 144) opened from dia 3.3 to dia 3.6 (`TK_M3_BORE_38R`). Captive nuts stay in r3_08.
 - The two leftover 6.5 x 6.5 cradle tie-bolt notches in the 5.0 mm rear web (X 139.8..146.3 and 153.7..160.2, Z 167.6..174.1, with 45 deg roofs) are filled.
 - `r3_10_worm_takeup_bracket_x1.stl` MD5 `6a268b2810edc2304e811fdd57d1a9d7` (was `8b245412842d7638d147e9a090349456`). Canonical yrear orientation, bounds 44.0 x 69.5 x 46.0 unchanged. Watertight, consistent winding, 1 body. Volume 17.492 cm3 (was 17.184), 18.2 g solid ABS at 1.04 g/cm3.
 - M4 stack-up: plate X 134.0..139.6 (5.6 mm). The button head seats on the counterbore floor at X 137.1, and the gearbox face is at X 134.0, so the screw passes through 3.1 mm (not the 5.1 mm reported in the red-team). With 7.0 mm deep gearbox holes: M4x8 engages 4.9 mm with 2.1 mm to the bottom; M4x10 engages 6.9 mm with only 0.1 mm to the bottom; M4x12 would bottom out by 1.9 mm. Recommended: M4x8 button head.
 - Clearances: zero overlap with r3_08, r3_09, r3_08d, r3_08c, r3_08f, r3_09b, r3_10d spool, motor, shaft, wires, and modeled M3x12 and M4 bolt envelopes. r3_08 and the motor touch at their mating faces as before. r3_09 gap 0.4 mm, spool gap 1.0 mm.
-- Viewers: `viewer_scene.json` MD5 `b24edc98e9f984e65acb50182cc349b6`, only p10 replaced (a full export reordered p18 and re-tessellated a few unrelated items, so it was not used). Offline `wire_edm_rev35_x_gantry_viewer.html` MD5 `075d0c5688f64657466097b791f1c29d`, p10 mesh, label and part notes updated. Master assembly page db4a62e3 and X-Gantry page 7b344739 updated (p10 only; X-Gantry notes updated). Dashboard 4f457a6c updated.
-- Drawing: `docs/drawings/` (shaded with edges).
-- Not sent to the slicer and not printed.
+- Viewers: `viewer_scene.json` MD5 `b24edc98e9f984e65acb50182cc349b6`, only p10 replaced (a full export reordered p18 and re-tessellated a few unrelated items, so it was not used). Offline `wire_edm_rev35_x_gantry_viewer.html` MD5 `075d0c5688f64657466097b791f1c29d`, p10 mesh, label and part notes updated. Master assembly page page and X-Gantry page page updated (p10 only; X-Gantry notes updated). Dashboard page updated.
+- Drawing: `project files (shaded with edges).
+- Not sent to the print coordinator and not printed.
 
-## Prototype (Dec 28 2026): thin ABS concept enclosure, separate from Rev 3.8q
+## Prototype (Dec 28 2026): thin ABS concept enclosure, separate from Rev 3.8q ()
 Separate prototype for a print-time estimate. The canonical Rev 3.8q enclosure is unchanged: `enclosure37_unified.py` MD5 `12f4fc7d3fb9548cd4a5f2123887f0d3`, `_rev37_enclosure/r3_17a_unified_enclosure_base_x1.stl` MD5 `f2d08556ab983144ae9c81e57ff5630f`, `_rev37_enclosure/r3_17b_unified_enclosure_lid_x1.stl` MD5 `ae2734068c303e188763c17aaf305ff3`. Pages and viewers not changed. Manifest before this entry: `_prototype_thin_abs/_bk_MANIFEST.md.pre_prototype_thin_abs`.
 - Folder: `_prototype_thin_abs/`. Built by `build_prototype_thin_abs.py` from the Rev 3.8q solids (enclosure37_unified.build_base / build_lid) by boolean thinning, so every interior feature stays where it was.
 - Walls, back plate, both bay partitions, lid plate, lid lip, PWM anti-rotation tabs and lid insulating divider thinned to 0.8 mm (one 0.8 mm extrusion line). Outer faces moved inward: X 60..240 -> 62.0..238.0, Z 62..148 -> 64.0..146.0, back face Y 340 -> 342.4, lid outer face Y 384.2 -> 382.2. Interior unchanged: X 62.8..237.2, Z 64.8..145.2, floor Y 343.2, rim Y 381.4.
@@ -301,11 +314,11 @@ Separate prototype for a print-time estimate. The canonical Rev 3.8q enclosure i
 - Print-oriented STLs: `_prototype_thin_abs/prototype_thin_abs_enclosure_base_x1.stl` (back plate on bed, 176.0 x 82.0 x 39.0) MD5 `b0b411aadc02e87a39524b9b6f369cb1`; `_prototype_thin_abs/prototype_thin_abs_enclosure_lid_x1.stl` (outer face on bed, 176.0 x 82.0 x 16.2) MD5 `db12b7c782188906101899c3bddc88da`. World-frame copies: `prototype_thin_abs_enclosure_base_x1_world.stl` MD5 `3012b7d4edf6faf6a4687477060c46c3`, `prototype_thin_abs_enclosure_lid_x1_world.stl` MD5 `0d5a09eab9747d03ee4a00b65bc322c6`.
 - Checks: all four STLs watertight, consistent winding, 1 body, 1 connected piece. Volumes: base 34.973 cm3 (36.4 g solid ABS at 1.04 g/cm3), lid 12.299 cm3 (12.8 g), total 47.272 cm3 = 49.2 g (Rev 3.8q solid 119.80 + 44.96 cm3 = 171.4 g). Lid/base overlap 0. PWM board, components, yellow component, shaft and nut overlap 0 with base and lid. No interior material lost beyond the intended thinning and boss removal.
 - Drawing: `_prototype_thin_abs/prototype_thin_abs_enclosure_drawing.png` and `.pdf` (shaded with edges, `render_panels.py` + `compose_drawing.py`).
-- Print status: the builder approved printing only the thin ABS prototype lid. the slicer started it at 2:17 AM ET Dec 28, 2026; estimated 1 h 4 min, 14.4 g ABS. Gcode `/workspace/thin_abs_estimate/prototype_thin_abs_enclosure_lid_only_x1_abs.gcode`. Prototype base and full-thickness enclosure not printed.
+- Print status: the designer approved printing only the thin ABS prototype lid. the print coordinator started it at 2:17 AM ET Dec 28, 2026; estimated 1 h 4 min, 14.4 g ABS. Gcode `project files Prototype base and full-thickness enclosure not printed.
 
-## Rev 3.8q (Dec 28 2026): PWM controller wholly inside the Logic bay, partition A restored, potentiometer offset to the +X board edge
-Snapshot before this change: `_archive/snapshot.zip` (enclosure37_unified.py, scene_rev3.py, MANIFEST.md, viewer_scene.json, r3_17a, r3_17b, X-Gantry viewer, and the Rev 3.8p page sources).
-- Rev 3.8p problem: the PWM board spanned X 93.5 to 121.5 and crossed partition A; the base had partition A cut away from Y 363.8 to the rim over Z 99.2 to 145.2. Also the potentiometer was modeled at the centre of the board width, but the photo shows it about 8 mm from one edge of the ~28 mm wide board; with the pot pointing +Z and components facing the lid (+Y), that edge is the +X edge.
+## Rev 3.8q (Dec 28 2026): PWM controller wholly inside the Logic bay, partition A restored, potentiometer offset to the +X board edge ( fix)
+Snapshot before this change: `_archive/pre_ld132_pwm_partition_fix_20261227_2359.zip` (enclosure37_unified.py, scene_rev3.py, MANIFEST.md, viewer_scene.json, r3_17a, r3_17b, X-Gantry viewer, and the Rev 3.8p page sources).
+- Rev 3.8p problem: the PWM board spanned X 93.5 to 121.5 and crossed partition A; the base had partition A cut away from Y 363.8 to the rim over Z 99.2 to 145.2. Also the potentiometer was modeled at the centre of the board width, but the designer's photo shows it about 8 mm from one edge of the ~28 mm wide board; with the pot pointing +Z and components facing the lid (+Y), that edge is the +X edge.
 - Partition A (X 117.4..119.8) restored completely, solid up to its top Y 369.4 over its full length.
 - Logic-bay top lid screw and its dia 6.0 boss moved from X 90 to X 81, Z 141.4 (boss X 78.0..84.0; 2.5 mm to the cable slot end X 75.5, about 0.8 mm to the xstep_R zip-tie post ending X 77.2). Matching lid hole and lip relief moved with it. Other three lid screws unchanged (X 147, 180.6, 234.2).
 - PWM board X 86.5..114.5 (was 93.5..121.5), wholly inside the Logic bay (X 62.8..117.4). Pot axis X 106.5, Y 372.6, 8.0 mm from the +X board edge. Board +X edge 2.9 mm from partition A. Board -X edge 2.5 mm from the moved boss. Y 364.6..380.6 and Z unchanged (PCB Z 114.8..144.8, yellow component down to Z 100.24).
@@ -315,13 +328,13 @@ Snapshot before this change: `_archive/snapshot.zip` (enclosure37_unified.py, sc
 - Files: `_rev37_enclosure/r3_17a_unified_enclosure_base_x1.stl` MD5 `f2d08556ab983144ae9c81e57ff5630f`, watertight, 1 body, 119.80 cm3. `_rev37_enclosure/r3_17b_unified_enclosure_lid_x1.stl` MD5 `ae2734068c303e188763c17aaf305ff3`, watertight, 1 body, 44.96 cm3. `enclosure37_unified.py` MD5 `12f4fc7d3fb9548cd4a5f2123887f0d3`.
 - Checks: no overlap of PWM board, components, yellow component, shaft or nut with base, lid, Logic board parts or busbar hardware; base and lid do not overlap. Clearances: shaft to hole 0.19 mm radial; board to lid tabs 0.4 mm; components to lid 0.8 mm; board to moved boss 2.54 mm; +12V ring lugs to PWM components 4.7 mm; divider to yellow component 3.2 mm; Pico USB to board 3.8 mm.
 - Insertion: with the lid off, lower the controller about 15 mm so the shaft clears the top wall, slide it in from the open front (checked at 15, 16 and 18 mm down, no collision), then lift it straight up so the bushing enters the hole (lift checked every 0.5 mm, no collision). Closing the lid onto the seated controller has no collision.
-- Viewers: `viewer_scene.json` updated (only r3_17a, r3_17b and the five PWM items changed; all other items identical to the snapshot). Master assembly page db4a62e3, enclosure page 90fc99ac, wire management page dc5a5b0f and dashboard 4f457a6c updated. Offline X-Gantry viewer does not show the enclosure, unchanged.
-- Drawing: `docs/drawings/` and `.pdf` (copy in rev3/).
+- Viewers: `viewer_scene.json` updated (only r3_17a, r3_17b and the five PWM items changed; all other items identical to the snapshot). Master assembly page page, enclosure page page, wire management page page and dashboard page updated. Offline X-Gantry viewer does not show the enclosure, unchanged.
+- Drawing: `project files and `.pdf` (copy in rev3/).
 - Not sent to print.
 
-## Rev 3.8p (Dec 27 2026): PWM controller moved inside the Logic bay, busbar studs moved, X stepper slot widened
-Snapshot before this change: `_archive/snapshot.zip`. Previous base and lid also kept as `_archive/r3_17a_unified_enclosure_base_x1_rev38o_pre_pwm_inside.stl` and `_archive/r3_17b_unified_enclosure_lid_x1_rev38o_pre_pwm_inside.stl`. External housing archived as `_archive/r3_17c_pwm_housing_x1_rev38n_external_ld132.stl`.
-- the measurements: PWM 16 mm thick; Logic board components rise about 5 mm from the breadboard; potentiometer dia 6.8 with only 5 mm of thread; nut + washer 2.4 mm; washer dia 11.4.
+## Rev 3.8p (Dec 27 2026): PWM controller moved inside the Logic bay, busbar studs moved, X stepper slot widened ()
+Snapshot before this change: `_archive/pre_ld132_pwm_inside_20261227_2341.zip`. Previous base and lid also kept as `_archive/r3_17a_unified_enclosure_base_x1_rev38o_pre_pwm_inside.stl` and `_archive/r3_17b_unified_enclosure_lid_x1_rev38o_pre_pwm_inside.stl`. External housing archived as `_archive/r3_17c_pwm_housing_x1_rev38n_external_ld132.stl`.
+- the designer's measurements: PWM 16 mm thick; Logic board components rise about 5 mm from the breadboard; potentiometer dia 6.8 with only 5 mm of thread; nut + washer 2.4 mm; washer dia 11.4.
 - PWM controller inside the Logic bay, flat and parallel to the Logic board, near the lid, component side toward the lid (+Y) so the terminal screws are reachable with the lid off. Potentiometer points +Z through the top wall of the base.
 - Pot axis X 107.5, Y 372.6. X 107.5 instead of about X 100: the lid screw boss at X 90, Z 141.4 (dia 6) reaches the rim and would hit the 28 mm wide board if the pot were at X 100.
 - Board X 93.5..121.5 (0.5 mm from the boss, which ends at X 93.0), Y 364.6..380.6 (0.8 mm to the lid inner face Y 381.4), PCB Z 114.8..144.8, yellow component on the lower edge down to Z 100.24. Board 30 x 28 is a photo-scaled estimate.
@@ -332,13 +345,13 @@ Snapshot before this change: `_archive/snapshot.zip`. Previous base and lid also
 - Top wall X stepper slot at X 70 widened from 6.5 to 11.0 (X 64.5..75.5) for the 4-core X stepper cable plus the two take-up gearmotor wires; 1.7 mm to the left wall inner face X 62.8. Lid pinch tab widened to X 64.8..75.2. Label now "X stepper 4-core + take-up gearmotor 2 wires".
 - Files: `_rev37_enclosure/r3_17a_unified_enclosure_base_x1.stl` MD5 `c1ff072af2029ead715e64ac442e59fd`, watertight, 1 body, 119.18 cm3. `_rev37_enclosure/r3_17b_unified_enclosure_lid_x1.stl` MD5 `c3376c5f7d856bff34838caa31e189cb`, watertight, 1 body, 45.14 cm3. World orientation unchanged (same as before).
 - Clearances checked: no overlap of the PWM board, components, shaft or nut with the base, lid, Logic board parts or busbar hardware. Shaft to hole 0.19 mm radial; board to lid tabs 0.4 mm; components to lid 0.8 mm.
-- Viewers: `viewer_scene.json` updated (r3_17a, r3_17b, busbar hardware, PWM items; r3_17c, pwm_bolts, pwm_capnuts removed; all other items byte-identical). Master assembly page db4a62e3, enclosure page 90fc99ac, wire management page dc5a5b0f and dashboard 4f457a6c updated. X-Gantry page and offline X-Gantry viewer do not show the enclosure.
-- Drawing: `docs/drawings/` and `.pdf`.
+- Viewers: `viewer_scene.json` updated (r3_17a, r3_17b, busbar hardware, PWM items; r3_17c, pwm_bolts, pwm_capnuts removed; all other items byte-identical). Master assembly page page, enclosure page page, wire management page page and dashboard page updated. X-Gantry page and offline X-Gantry viewer do not show the enclosure.
+- Drawing: `project files and `.pdf`.
 - Not sent to print.
 
-## Rev 3.8o (Dec 27 2026): take-up spool r3_10d shrunk to 12 mm barrel, 18 mm flanges
-Snapshot: `_archive/snapshot.zip`.
-- the builder asked the diameter of the take-up wheel and to make it as small as possible. Previous r3_10d: 28 mm barrel, 32 mm flanges.
+## Rev 3.8o (Dec 27 2026): take-up spool r3_10d shrunk to 12 mm barrel, 18 mm flanges ()
+Snapshot: `_archive/pre_ld133_small_spool_20261227_2311.zip`.
+- the designer asked the diameter of the take-up wheel and to make it as small as possible. Previous r3_10d: 28 mm barrel, 32 mm flanges.
 - New `r3_10d_direct_drive_takeup_spool_x1.stl`, MD5 `4ecc9d000dd5e08e1a889de3778f1784`: barrel OD 12.0, flanges OD 18.0, axial X 140.6..151.4 unchanged (shaft tip 151.5). -X flange 1.6 thick, +X flange 0.9 thick, inner face X 150.5. D-bore dia 8.25, flat at 7.25, flat on +Z, unchanged.
 - Wall from the 8.25 bore to the 12 mm barrel is 1.875 mm. Radial winding depth is 3.0 mm (flange radius 9 minus barrel radius 6), was 2.0 mm.
 - Spool radius is now `SP_BARREL_D` / `SP_FLANGE_D` in `takeup34.py`, independent of `TK_R`. `TK_Y`, `TK_Z` and the motor position are unchanged. r3_10 unchanged, MD5 `8b245412842d7638d147e9a090349456`.
@@ -346,12 +359,12 @@ Snapshot: `_archive/snapshot.zip`.
 - Clearances: tangent to r3_09 1.50 mm, to r3_10 10.08 mm, to the rear bolt 5.68 mm. Spool to r3_10 1.0 mm, to r3_09 7.8 mm, to r3_08 15.8 mm, to the motor 4.1 mm. The wire tube overlaps the barrel by its own 0.32 mm radius at the contact point, same as the previous design.
 - Wire speed on the bare 12 mm barrel, 60 RPM at 100% PWM: 15.1 mm/s at 40%, 26.4 mm/s at 70%, 37.7 mm/s at 100%. Full to the 18 mm flanges: 22.6, 39.6, 56.5 mm/s.
 - STL orientation matches the previous file: assembly orientation shifted to the origin, axis along X, -X flange at X 0, D flat on +Z. Bounds 10.8 x 18.0 x 18.0. Watertight, one body, volume 1.04 cm3.
-- Viewers: `viewer_scene.json`, offline `wire_edm_rev35_x_gantry_viewer.html`, X-Gantry page 7b344739 and master assembly page db4a62e3: only `spool_take` and the return wire (`wire_return`, `wire_ret` on the X-Gantry views) changed. Mesh indices checked local. Enclosure page 90fc99ac and wire management page dc5a5b0f do not show this spool.
-- Render: `docs/drawings/`.
-- Print: the slicer started a combined print at 11:50 PM ET Dec 27: two hose kink relief sleeves, one M8 spacer, and one r3_10d 12 mm direct-drive take-up spool. Estimated 1 h 3 min, 25.75 g Hyper PLA, no supports or brim.
+- Viewers: `viewer_scene.json`, offline `wire_edm_rev35_x_gantry_viewer.html`, X-Gantry page page and master assembly page page: only `spool_take` and the return wire (`wire_return`, `wire_ret` on the X-Gantry views) changed. Mesh indices checked local. Enclosure page page and wire management page page do not show this spool.
+- Render: `project files
+- Print: the print coordinator started a combined print at 11:50 PM ET Dec 27: two hose kink relief sleeves, one M8 spacer, and one r3_10d 12 mm direct-drive take-up spool. Estimated 1 h 3 min, 25.75 g Hyper PLA, no supports or brim.
 
 ## Rev 3.8n corrected (Dec 27 2026): PWM controller in r3_17c shallow housing on the outside of the lid
-Snapshots: `_archive/snapshot.zip`; lid before this fix `_archive/r3_17b_unified_enclosure_lid_x1_rev38n_snapshot.stl`.
+Snapshots: `_archive/pre_ld132_pwm_fix_20261227_2200.zip`; lid before this fix `_archive/r3_17b_unified_enclosure_lid_x1_rev38n_pre_ld132.stl`.
 - Photo re-read: the potentiometer is the metal knurled shaft on the left. The yellow rectangle on the right is a two-lead component soldered to the opposite PCB edge, kept as built. There is no knob. The earlier model had this backwards.
 - 44.56 mm measured runs from the left edge of the PCB / pot body to the outer edge of the yellow component. PCB about 30.0 x 28.0 mm (photo-scaled estimate, 11.0 px/mm).
 - Hung perpendicular inside, 44.56 mm is longer than the 38.2 mm cavity (lid inner Y 381.4 to back inner Y 343.2), so the unchanged board lies flat inside new part r3_17c, a shallow cover on the outside of the lid over the Logic bay.
@@ -359,22 +372,22 @@ Snapshots: `_archive/snapshot.zip`; lid before this fix `_archive/r3_17b_unified
 - Fixing: 4 x M3x10 from inside through the lid into M3 captive nuts in four tabs (5.90 mm slots), bolts at X 76.2 and 114.5, Z 82.6 and 124.4. Tabs avoid the busbar stud heads at X 90, Z 83 and 124 (gap about 1.5 mm).
 - Lid r3_17b: old dia 7.5 hole at X 101.2, Z 91.6 and both ribs removed (matches the pre-PWM lid except new features). Added the 4 dia 3.4 holes and a wire slot X 88.4..100.4, Z 99.5..107.5.
 - Files: `_rev37_enclosure/r3_17c_pwm_housing_x1.stl`, lid `_rev37_enclosure/r3_17b_unified_enclosure_lid_x1.stl`. Base unchanged.
-- Drawing: `docs/drawings/` and `.pdf`.
+- Drawing: `project files and `.pdf`.
 
 ## Rev 3.8m corrected (Dec 27 2026): printable direct-drive take-up spool r3_10d
-Snapshot: `_archive/snapshot.zip`.
+Snapshot: `_archive/pre_ld131_takeup_spool_20261227_2230.zip`.
 - The restored `spool_take` was a placeholder tube with a 6.0 mm bore and no printable STL. No earlier printable direct-drive spool existed.
 - New `r3_10d_direct_drive_takeup_spool_x1.stl`: barrel OD 28.0, flanges OD 32.0, X 140.6..151.4 (shaft tip 151.5). -X flange 1.6 thick, +X flange 0.9 thick with inner face X 150.5, clear of the return wire which ends at X 150.32. D-bore dia 8.25, flat at 7.25, flat on +Z, same as pinion r3_10b.
 - Clearances: r3_10 face 1.0, r3_09 0.8, r3_08 8.8, motor 4.1 mm. r3_10 unchanged. Prints -X flange on bed. Added to build_rev3.py PARTS as `build_10d()`.
-- Drawing: `docs/drawings/` and `.pdf`.
-- Nothing printed and the slicer was not contacted.
+- Drawing: `project files and `.pdf`.
+- Nothing printed and the print coordinator was not contacted.
 
-## Rev 3.8n (Dec 27 2026): PWM speed controller mounted on the r3_17b lid
-Snapshot before this change: `_archive/snapshot.zip`. Previous lid also kept as `_archive/r3_17b_unified_enclosure_lid_x1_pre_pwm_ld131.stl`.
-- the builder sent a photo of the red PWM motor controller with the side potentiometer and wrote that the lid should be updated so it can mount to the lid, placed wherever there is the best clearance.
+## Rev 3.8n (Dec 27 2026): PWM speed controller mounted on the r3_17b lid ()
+Snapshot before this change: `_archive/pre_ld131_pwm_lid_20261227_2140.zip`. Previous lid also kept as `_archive/r3_17b_unified_enclosure_lid_x1_pre_pwm_ld131.stl`.
+- the designer sent a photo of the red PWM motor controller with the side potentiometer and wrote that the lid should be updated so it can mount to the lid, placed wherever there is the best clearance.
 - Mount: the board hangs vertically under the r3_17b lid. The potentiometer threaded bushing passes through the lid and is clamped by its own nut on the outside, so the knob is accessible from the rear.
 - Location: Logic bay, +X of the busbar studs and below the insulating divider. Pot axis X 101.2, Z 91.6. Board plane parallel to YZ, component side facing +X so the terminal screws stay reachable when the lid is off. This spot is open from the lid inner face down to the low Logic components (about 31 mm), and it is clear of the vents, lid screws, pinch tabs and zip-tie posts. Outside the lid, nothing behind the lid crosses the knob; the moving X carriage stays in front of the enclosure (its rearmost parts reach about Y 360, lid outer face Y 384.2).
-- Measured: 44.56 mm overall, from the tip of the potentiometer shaft to the outer edge of the yellow knob (the caliper).
+- Measured: 44.56 mm overall, from the tip of the potentiometer shaft to the outer edge of the yellow knob (the designer's caliper).
 - Estimated, photo-scaled against that 44.56 mm: board about 21.3 mm from the pot edge to the opposite edge and 19.2 mm along the pot edge. A published 30 x 24 x 15 mm size found for a similar 5 A PWM module was not confirmed as this HiLetgo board and is larger than the photo scale, so it was not used as the model size. The dia 7.5 mm bushing hole is an estimate for an M7 bushing; confirm the bushing diameter before printing.
 - Lid changes: one dia 7.5 mm hole, plus two ribs on the solder side (-X) of the PCB, one on each side of the pot axis, 2.2 mm thick, projecting 6.0 mm inward from the lid inner face, 0.35 mm clearance to the PCB. They stop the board rotating about the bushing. The component side is left open for the terminals.
 - Existing lid features preserved. Boolean check against the previous lid: removed material is only the hole (123.35 mm3, bounds X 97.45..104.95, Y 381.4..384.2, Z 87.85..95.35); added material is only the two ribs (92.4 mm3).
@@ -382,11 +395,11 @@ Snapshot before this change: `_archive/snapshot.zip`. Previous lid also kept as 
 - `enclosure37_unified.py` adds `pwm_lid_features()` and `pwm_hardware()` (pwm_pcb, pwm_parts, pwm_shaft, pwm_nut, pwm_knob). `scene_rev3.py` adds those hardware items.
 - Clearances of the modeled controller: 0.94 mm to the Logic sense terminal, 1.64 mm to the GND ring lugs, 3.55 mm to the TC4420, 5.4 mm to the base. No overlaps.
 - Viewers: `viewer_scene.json` lid replaced and PWM items added. The offline X-Gantry viewer and the X-Gantry page do not include the enclosure, so they are unchanged. Master assembly, Unified 3-Board Enclosure page, wire management page (box model of the lid) and dashboard updated.
-- Nothing printed and the slicer was not contacted.
+- Nothing printed and the print coordinator was not contacted.
 
-## Rev 3.8m (Dec 27 2026): take-up restored to direct drive, Rev 3.7 spur gears removed
-Snapshot before this change: `_archive/snapshot.zip` (r3_10, r3_10b, r3_10c, r3_08, r3_08f, r3_18 STLs, build_rev3.py, scene_rev3.py, takeup34.py, gears37.py, r3_lib.py, MANIFEST.md, viewer_scene.json, offline X-Gantry HTML, export_viewer_scene.py, audit_wire.py, master / X-Gantry / wire management / dashboard page sources).
-- the builder (9:17 PM ET): "revert the gear motor mount to no spur gear style we had ealier". The last actual direct-drive design before the Rev 3.7 4:1 spur stage is Rev 3.6g: the take-up spool (28 mm OD barrel) sits directly on the +X shaft of the upright 5840-31ZY. No file, manifest entry or memory record shows a later built direct-drive design or a the builder decision for a 16 mm OD spool, so the Rev 3.6g geometry was restored.
+## Rev 3.8m (Dec 27 2026): take-up restored to direct drive, Rev 3.7 spur gears removed ()
+Snapshot before this change: `_archive/pre_ld131_direct_drive_20261227_2123.zip` (r3_10, r3_10b, r3_10c, r3_08, r3_08f, r3_18 STLs, build_rev3.py, scene_rev3.py, takeup34.py, gears37.py, r3_lib.py, MANIFEST.md, viewer_scene.json, offline X-Gantry HTML, export_viewer_scene.py, audit_wire.py, master / X-Gantry / wire management / dashboard page sources).
+- the designer (9:17 PM ET): "revert the gear motor mount to no spur gear style we had ealier". The last actual direct-drive design before the Rev 3.7 4:1 spur stage is Rev 3.6g: the take-up spool (28 mm OD barrel) sits directly on the +X shaft of the upright 5840-31ZY. No file, manifest entry or memory record shows a later built direct-drive design or a the designer decision for a 16 mm OD spool, so the Rev 3.6g geometry was restored.
 - `r3_10_worm_takeup_bracket_x1.stl`: Rev 3.7 forward/down axle arm, printed dia 6.0 journal and axle captive-nut slot removed. `build_10()` no longer calls `gears37.axle_features`. The rebuilt STL is byte-identical to `_archive/r3_10_worm_takeup_bracket_x1_pre_rev37.stl` (Rev 3.6g). Engineering bounds X 128.0..172.0, Y 246.0..292.0, Z 117.5..187.0. Volume 17.184 cm3. Print extents 44.0 x 69.5 x 46.0, `yrear`, watertight, single body, `check_overhangs == []`. MD5 `8b245412842d7638d147e9a090349456` (was `b646da16faf10bed96322a259eea5945`).
 - Removed from the active parts: `r3_10b_takeup_pinion_x1.stl` (MD5 `e21878136b4dc867de68c6734cbd42af`) and `r3_10c_takeup_geared_spool_x1.stl` (MD5 `6dc83a9cf973478b7140d84b5a90b84d`), moved to `_archive/r3_10b_takeup_pinion_x1_rev37_superseded_ld131.stl` and `_archive/r3_10c_takeup_geared_spool_x1_rev37_superseded_ld131.stl`, and dropped from `PARTS`. `gears37.py` is kept in place but no longer used by the build or scene.
 - `takeup34.py` restored to its pre-Rev 3.7 content: `spool_take` (28 mm OD, X 140.6..151.2) on the +X shaft replaces `pinion_take`, `gspool_take`, `axle_bolt`, `axle_nut`. Motor position unchanged (shaft axis Y 267.2, Z 136.0).
@@ -395,11 +408,11 @@ Snapshot before this change: `_archive/snapshot.zip` (r3_10, r3_10b, r3_10c, r3_
 - Speeds on the 28 mm barrel, direct drive, motor RPM proportional to PWM: 40% PWM (24 RPM) 35.2 mm/s (2.11 m/min); 70% (42 RPM) 61.6 mm/s (3.69 m/min); 100% (60 RPM) 88.0 mm/s (5.28 m/min). Rev 3.7 geared: 8.8 / 15.4 / 22.0 mm/s.
 - Checks: collisions involving p10, spool_take, motor_take, shaft_take: 0 on plate and small variants across X travel -70..+70 mm. Remaining overlaps are intended contact: return wire into the spool it winds onto (0.252 mm3), and the wire inside the rear pulley and sleeve it wraps. Clearances: spool to p09 2.8 mm, spool to r3_10 1.0 mm, spool to r3_08 10.8 mm.
 - Unchanged: r3_08 `d2d4883d1fcc78909575062933761f4a`, r3_08c `6781e4deb842769cdb4b77ef5716712f`, r3_08d `897a60ca3170170e1120adf23447934b`, r3_08e `3c3ead78a35a882a20e435fbbb201778`, r3_08f `973766b87b4be9f02bbd711a3b7754a7`, r3_09 `b9bf01ba3f9d811288c3e7df583e4829`, r3_18 `9430d091ab090c54d05c5c479ee29e0d`. The restored bracket uses the same 3-bolt triangle as the Rev 3.7 bracket, so the current carriage needs no change.
-- Viewers: `viewer_scene.json`, offline `wire_edm_rev35_x_gantry_viewer.html`, X-Gantry page 7b344739 and master assembly page db4a62e3: p10 and the return wire replaced, `spool_take` put back, pinion, geared spool, axle bolt and axle nut removed, Rev 3.7 notes on the X-Gantry views replaced. All other items unchanged. On the master page and `viewer_scene.json`, the corner bracket p18 had stale global indices left over from the Rev 3.8l update (shifted by 116 and 1 vertices), so it was drawn from the wrong vertices; its indices were reset to local so p18 displays correctly again. Wire management page dc5a5b0f shows only wiring and has no take-up geometry or gear text, unchanged.
-- Drawing: `docs/drawings/` and `.pdf`.
+- Viewers: `viewer_scene.json`, offline `wire_edm_rev35_x_gantry_viewer.html`, X-Gantry page page and master assembly page page: p10 and the return wire replaced, `spool_take` put back, pinion, geared spool, axle bolt and axle nut removed, Rev 3.7 notes on the X-Gantry views replaced. All other items unchanged. On the master page and `viewer_scene.json`, the corner bracket p18 had stale global indices left over from the Rev 3.8l update (shifted by 116 and 1 vertices), so it was drawn from the wrong vertices; its indices were reset to local so p18 displays correctly again. Wire management page page shows only wiring and has no take-up geometry or gear text, unchanged.
+- Drawing: `project files and `.pdf`.
 
 ## Rev 3.7 (Dec 26 2026): 4:1 printed gear reducer for the wire take-up
-the builder asked for more granular, stall-free wire-feed control from the 12V 60 RPM 5840-31ZY and the HiLetgo 5A PWM. A parallel printed spur stage now sits between the motor shaft and the take-up spool.
+the designer asked for more granular, stall-free wire-feed control from the 12V 60 RPM 5840-31ZY and the HiLetgo 5A PWM. A parallel printed spur stage now sits between the motor shaft and the take-up spool.
 
 ### Gear stage
 - Ratio 4:1: 12T pinion `r3_10b` driving 48T geared spool `r3_10c`. Module 1.5 mm, 20 deg pressure angle, true involute flanks. Total circumferential backlash 0.28 mm (tooth thinning shared by both gears). Minimum mesh gap 0.12 mm, zero overlap.
@@ -429,7 +442,7 @@ the builder asked for more granular, stall-free wire-feed control from the 12V 6
 - Archived before this change with suffix `_pre_rev37`: `r3_10_worm_takeup_bracket_x1.stl`, `build_rev3.py`, `scene_rev3.py`, `takeup34.py`, `MANIFEST.md`, `wire_edm_rev35_x_gantry_viewer.html`, and both Canvas TSX snapshots.
 
 ## Rev 3.6j (Dec 25 2026): r3_08c nozzle holder rebuilt solid, no pinched neck
-the builder noted the Rev 3.6i nozzle holder was held by about a layer of filament. The Rev 3.6i nose trim had cut the lower nozzle boss and the pulley cheek back to the R 12 nose semicircle, leaving a thin sliver just behind the tip (at Y 180.6 the boss spanned only X 148.42..151.58). The previous STL is archived as `_archive/r3_08c_upper_nozzle_holder_x1_rev36i_pre_rev36j.stl`.
+the designer noted the Rev 3.6i nozzle holder was held by about a layer of filament. The Rev 3.6i nose trim had cut the lower nozzle boss and the pulley cheek back to the R 12 nose semicircle, leaving a thin sliver just behind the tip (at Y 180.6 the boss spanned only X 148.42..151.58). The previous STL is archived as `_archive/r3_08c_upper_nozzle_holder_x1_rev36i_pre_rev36j.stl`.
 
 - `r3_08c` is rebuilt additively: solid D-column (R 12.0 semicircle centred at Y 192.5, Z 98..188), top mating shelf X 138..162, Y 192.5..207.5, Z 180..188 matching the r3_08d nose, full-width lower nozzle boss (X 138..162, Y 164..192.5, Z 98..103.5, rounded front), and left pulley cheek (X 138..147.6) running from the R 7.0 pulley nose back to Y 192.5. No plan trim at Y 180.5.
 - Kept: MK8 press-fit hex pocket 6.18 mm AF x 3.0 mm deep in the 5.5 mm boss, 6.0 mm bore, convex top arc from (Y 180.5, Z 188) into the R 7 pulley ear, concave R 2.5 underside fillet, 4 top bolt holes, F3 axle bore, supply-wire slot and fan.
@@ -535,7 +548,7 @@ Archived before this change (suffix `_rev35f_pre_rev36`): `build_rev3.py`, `scen
 3. **`r3_09` (Lower Underpass Arm) <-> `r3_08`:**
    - Added 2 x `5.80 mm` M3 captive-nut slots in `r3_09` flange (Y 286.2..289.0, open on `+X` print-up face -> zero overhang) for 2 x M3x16 entering from `r3_08` rear Y=300 (stackup 8+3+2.4 = 13.4 mm, flush at Y=284, 2.8 mm clear of return wire at Y=281.2).
    - Eliminated all floating hard-90 printing shelves in `xface` orientation: replaced bottom rail with 45 deg chamfered stiffening rail (X 157..160, Z 4..7), added 45 deg ramp to right vertical stem rib (X 151..155, 2.8 mm clear of wire), and added 45 deg ramp on fairlead `-X` side.
-4. **`r3_10` (Worm Take-Up Motor Bracket — clean redesign from scratch):**
+4. **`r3_10` (Worm Take-Up Motor Bracket ,  clean redesign from scratch):**
    - Compact rounded-corner silhouette (R6 corners, Y 246..292, Z 131.5..186.5, X 134..139.6) bearing flush full-height against `r3_08` hanger (Y=292).
    - Integrated rear mounting flange (X 134..159.5, Y 284..292, Z 173.8..182.2) with R4 concave plate-to-flange fillet and R3.5 corner rounding; removed awkward floating sharp gusset.
    - 2 x M3x16 through-bolts into 5.80 mm AF x 2.80 mm deep recessed hex captive-nut pockets on `r3_08` rear face (Y 297.2..300.0; stackup 8+5.2+2.4 = 15.6 mm). Round 8.4 x 2.5 mm M4 button-head counterbores preserved. Prints `xface`, 100% support-free.
@@ -546,11 +559,11 @@ Archived before this change (suffix `_rev35f_pre_rev36`): `build_rev3.py`, `scen
    - Removed the 2 x M3x14 vertical screws and holes from both `r3_08f` and `r3_08` completely.
    - Calibrated dowel bores for measured `4.99 x 16 mm` steel dowels: `5.08 mm` press/glue fit (blind 5.0 mm deep) in `r3_08`, `5.18 mm` snug slip fit (11.0 mm through tab+boss) in `r3_08f`.
    - Converted the 2 horizontal cradle tie bolts (`X = 143.0, 157.0, Z = 170.8`) to top-drop `5.80 mm` M3 captive-nut slots in `r3_08f` front tabs (Y 307.2..310.0) using 2 x M3x20 from `r3_08` hanger front (stackup 8+7.2+2.4 = 17.6 mm, reaches Y=312 inside tab ending at Y=313).
-7. **Viewers Updated:** Standalone X-Gantry Page (`7b344739-a6ff-4a23-82a3-2ff0b63b1ee5`), Offline HTML (`wire_edm_rev35_x_gantry_viewer.html`), and Master 3D Assembly Page (`db4a62e3-81bc-478e-9dff-d8b3eeda4a30`, also removing stale `nozzle_guide`, `cscrew_f0`, `cscrew_f1` and preserving `META.wires = []`).
+7. **Viewers Updated:** Standalone X-Gantry Page (`internal page`), Offline HTML (`wire_edm_rev35_x_gantry_viewer.html`), and Master 3D Assembly Page (`internal page`, also removing stale `nozzle_guide`, `cscrew_f0`, `cscrew_f1` and preserving `META.wires = []`).
 
 # Desktop Wire EDM Rev 3.3 manifest (integrated box T-brackets, Dec 23 2026)
 
-Rev 3.2 is backed up in _prev_rev32/. Frame: X right, Y rear, Z up, all mm. Printed in ABS, support-free. HOLD: nothing has been sent to the slicer; all STLs wait for the approval.
+Rev 3.2 is backed up in _prev_rev32/. Frame: X right, Y rear, Z up, all mm. Printed in ABS, support-free. HOLD: nothing has been sent to the print coordinator; all STLs wait for the designer's approval.
 
 ## What changed from Rev 3.2
 1. **Rear gusset slabs (r3_02a/b) removed, and only 6 T-plates are needed.** Four front 60 x 60 x 5 T-plates plus the two lower rear T-plates (tplr_bot_L/R). The two upper rear T-plates are gone: the Logic and Power boxes now sit low on the rear face and act as the upper rear T-brackets. All 6 T-plates are already printed.
@@ -651,7 +664,7 @@ Rev 3.2 is backed up in _prev_rev32/. Frame: X right, Y rear, Z up, all mm. Prin
 - audit_wire.py (105 poses x spool fill and axial cases): 0 overlaps of the supply wire with any part, plumb 0.000 deg, carriage wire X and Y error 0.000 mm. Entry onto F3: vertical descent 9.1 deg (empty) to 5.3 deg (full 48 mm spool), 3.5 deg (full 60 mm spool); horizontal fleet 5.6 deg worst case over +-16 mm of spool width. Wire gaps (48 mm / 60 mm spool): lead screw 16.9 / 12.2 mm, nut flange 10.3 / 5.9 mm, nut tower 7.6 / 3.3 mm, cradle 1.6 mm, channel walls 0.8 mm, r3_10 3.0 / 2.6 mm.
 
 ## Notes
-- Wago nut size follows the figure of about 30 x 18 x 8.5 mm. Check against the real nuts before gluing.
+- Wago nut size follows the designer's figure of about 30 x 18 x 8.5 mm. Check against the real nuts before gluing.
 - The single M5 on the spool riser relies on the flat slab pressed on the beam rear face for torque; add a second screw into the beam top if the spool feels loose.
 
 ## Rev 3.3g update (open-air anti-backlash nuts)
@@ -675,7 +688,7 @@ Rev 3.2 is backed up in _prev_rev32/. Frame: X right, Y rear, Z up, all mm. Prin
 
 ## Rev 3.4 (Dec 24 2026): Y axis Option 2, square resistor, 5840-31ZY take-up, 12 V post bay, 2.75 PCB pilots
 Backups of Rev 3.3h: _prev_rev33h/ and _prev_rev33h_pre_takeup/.
-- Y axis moved to bar_R (railY X 284..296), Y motor rear-right (motY Y 352..400), passive 608 roller leg r3_06 on bar_L. r3_03y, r3_04y, r3_06, r3_07 reused as-is. r3_05 and r3_05b mirrored left-right (new STLs). the slicer's r3_05b Rev 3.3i STLs in ../rev3_plate1 were left intact (byte-identical to a regeneration); mirrored 3.3i copies are ../rev3_plate1/r3_05b_rev34_mirrored_y_nut_bracket_x1.stl and _xy1006.stl (print xface).
+- Y axis moved to bar_R (railY X 284..296), Y motor rear-right (motY Y 352..400), passive 608 roller leg r3_06 on bar_L. r3_03y, r3_04y, r3_06, r3_07 reused as-is. r3_05 and r3_05b mirrored left-right (new STLs). the print coordinator's r3_05b Rev 3.3i STLs in ../rev3_plate1 were left intact (byte-identical to a regeneration); mirrored 3.3i copies are ../rev3_plate1/r3_05b_rev34_mirrored_y_nut_bracket_x1.stl and _xy1006.stl (print xface).
 - 50 W RX24 resistor square (0 deg) at the rear-left corner of bar_Rr, X -35..37; new r3_16_resistor_clip_x1.stl holds it with one M3 screw + T-nut at (45, 330) in the bar top slot.
 - r3_10 redesigned for the 5840-31ZY dual-shaft worm gearmotor (4 x M4 on 40 x 28 pattern, hex nut pockets on +X face), prints xface_r. Wire-fan relief added.
 - r3_15a / r3_15b extended on the -X side (to X -80) with a 12 V dual-post bay: two M3x20 studs 24 mm apart (dia 3.3 holes, hex nut traps AF 5.7 recessed under the floor), full-height divider, raised +12V / GND labels.
@@ -716,7 +729,7 @@ Backups: _archive/r3_05_y_left_riser_bridge_x1_rev35_pre_captive_nut.stl, _archi
 
 ## Rev 3.5c (Dec 24 2026): stepper exit moved to the far +Y wall
 Archived Rev 3.5b: _archive/r3_15a_uno_enclosure_base_x1_rev35b_plusx.stl, _archive/r3_15b_uno_enclosure_lid_x1_rev35b_plusx.stl, _archive/rev33_parts_rev35b_plusx.py, _archive/MANIFEST_rev35b_plusx.md.
-- the photo shows the X and Y drivers and their 4-pin motor headers along the far +Y edge of the shield, so the stepper exit belongs on the +Y wall, not +X.
+- the designer's photo shows the X and Y drivers and their 4-pin motor headers along the far +Y edge of the shield, so the stepper exit belongs on the +Y wall, not +X.
 - +X (end-stop side) wall: stepper U-slot and both zip-tie holes removed; wall solid.
 - +Y (far) wall: one open-top U-slot, X -0.5..11.5 (12.0 wide), centred X 5.5, floor Z 37.95 (8.0 below rim Z 46.0). Lid tooth bottom Z 43.05 (about 5.1 mm open with lid on). Two dia 3.0 zip-tie holes through the +Y wall at X -3.0 and 14.0, Z 41.0.
 - Frame clearance: base to 12 V 2 A supply (s12) 4.84 mm, no overlap.
@@ -724,7 +737,7 @@ Archived Rev 3.5b: _archive/r3_15a_uno_enclosure_base_x1_rev35b_plusx.stl, _arch
 
 ## Rev 3.5d (Dec 24 2026): captive-nut slots tightened to 5.60 wide
 Backups of the 5.75 slot version: _archive/r3_05_y_left_riser_bridge_x1_rev35c_575slot.stl, _archive/r3_06_y_right_roller_yoke_riser_bridge_x1_rev35c_575slot.stl, _archive/build_rev3_rev35c_575slot.py, _archive/MANIFEST_rev35c_575slot.md, _archive/page_rev35c_575slot.tsx.
-- All four side-entry M3 captive-nut slots (2 in r3_05, 2 in r3_06) narrowed from 5.75 to 5.60 across flats (the M3 nut 5.43 AF, so 0.17 total side clearance). build_rev3.py CN_AF = 5.60.
+- All four side-entry M3 captive-nut slots (2 in r3_05, 2 in r3_06) narrowed from 5.75 to 5.60 across flats (the designer's M3 nut 5.43 AF, so 0.17 total side clearance). build_rev3.py CN_AF = 5.60.
 - Unchanged: slot height 2.80 (Z 44.0..46.8), 3.0 mm wall below the slot, dia 3.3 bore to Z 58.0, inboard entry, 2.5 mm closed-end pad on the tank side, M3 x 20 stack (8.6 mm past the nut, tip 3.0 below the bore top).
 - Check: both PASS (watertight, consistent winding, 1 body, 0 overhang flags). Modelled 5.43 nut fits centred in every slot with zero overlap; M3 x 20 bolt zero overlap with leg and table. No overlaps with table, tank, rim or blank. Difference from the 5.75 version is only the slot side walls (+5.9 mm3 per part).
 - Print size: r3_05 85.0 x 66.7 x 46.0, 78.021 cm3; r3_06 110.0 x 70.4 x 60.0, 121.451 cm3.
@@ -760,7 +773,7 @@ Archived before this change (suffix `_rev36_pre_rev36b`): `build_rev3.py`, `MANI
 
 - **r3_08d upper arm:** ellipsoidal dome nose cut by intersection only (material removed, nothing added). Ellipsoid centre (X 150, Y 189.0, Z 188.0), semi-axes X 12.0, Y 9.5, Z 17.15. Tip stays at Y 179.5. The dome leaves the bottom front edge vertically and blends tangent into the top taper near (Y 185.7, Z 204.1). Everything behind Y 189.0 is unchanged. Volume 128072.0 to 126668.6 mm3 (-1403.4 mm3, -1.10 %). Print size unchanged 48.0 x 40.0 x 112.5, yrear, support-free (dome is at the top of the print). Min wall ahead of the 4 nozzle-holder captive-nut slots (front edge Y 191.1) is 2.10 mm (was 3.20 mm at the side mouth); min wall around the 3.3 mm bolt bores 3.35 mm, unchanged.
 - **Bottom seat caveat:** the dome rounds the bottom front corners of r3_08d, so the r3_08c seating contact drops from 535.20 to 520.11 mm2 (-15.09 mm2, -2.8 %), all at the two front corners (left: fork cheek X 140..147.6, Y 179.5..183.75, 12.45 mm2; right: X 157.36..160, Y 181.5..183.75, 2.64 mm2). The remaining bottom face stays flat at Z 188.0. Keeping those corners would put square corners back into the top view, so the rounded outline was kept.
-- **r3_08c nozzle holder:** per the clarification, only the lower nozzle boss (Z 95.9..101.5) is rounded; stem, fork cheek and top plate are untouched (0 change above Z 101.5). Plan-only rounding by a vertical elliptic cylinder, centre (X 150, Y 172.0), semi-axes X 12.0, Y 8.0, tip stays at Y 164.0. Volume 22922.6 to 22803.7 mm3 (-118.9 mm3, -0.52 %). Print size unchanged 43.5 x 92.1 x 20.0, xface. rx 12.0 keeps the bed-side curve within 45 deg in the xface print; no new steep faces versus Rev 3.6. Front wall unchanged: 2.60 mm around the 6.8 mm M6 bore, 1.785 mm at the hex pocket front (same as Rev 3.6). Top and bottom boss faces stay flat; the front centre stays at Y 164.0, so the flat around the M6 shank is unchanged there (corner flats trimmed only).
+- **r3_08c nozzle holder:** per the designer's clarification, only the lower nozzle boss (Z 95.9..101.5) is rounded; stem, fork cheek and top plate are untouched (0 change above Z 101.5). Plan-only rounding by a vertical elliptic cylinder, centre (X 150, Y 172.0), semi-axes X 12.0, Y 8.0, tip stays at Y 164.0. Volume 22922.6 to 22803.7 mm3 (-118.9 mm3, -0.52 %). Print size unchanged 43.5 x 92.1 x 20.0, xface. rx 12.0 keeps the bed-side curve within 45 deg in the xface print; no new steep faces versus Rev 3.6. Front wall unchanged: 2.60 mm around the 6.8 mm M6 bore, 1.785 mm at the hex pocket front (same as Rev 3.6). Top and bottom boss faces stay flat; the front centre stays at Y 164.0, so the flat around the M6 shank is unchanged there (corner flats trimmed only).
 - Checks: both STLs watertight, consistent winding, single body, build overhang check clean. p08c and p08d have 0 overlaps with the 195-item scene; 34 fastener/nut/dowel solids, 0 collisions. No material added on either part.
 - Viewers: standalone X-Gantry page, offline HTML, and master assembly page updated with the new p08c and p08d meshes (META.wires = []).
 - Changed STLs: r3_08c, r3_08d only.
@@ -839,11 +852,11 @@ Archived before this check (suffix `_rev36e_pre_rev36f`) in `_archive/`: `build_
 - Watertight, consistent winding, 1 body, overhang flags none.
 - Preview: `_rev36f/rev36f_brackets_and_coupon.png`.
 
-## Rev 3.8a (Dec 27 2026): rev-update glued ceramic retainer rings + adjustable inner-race spacers
+## Rev 3.8a (Dec 27 2026):  glued ceramic retainer rings + adjustable inner-race spacers
 
 Archived before this change (suffix `_rev38a_pre_retainers`) in `_archive/`: `build_rev3.py`, `scene_rev3.py`, `MANIFEST.md`, `viewer_scene.json`, `wire_edm_rev35_x_gantry_viewer.html`, `r3_09d_ceramic_retainer_flange_x2_rev38a_pre_retainers.stl`, the lower-arm drawings PDF, and the X-Gantry and master assembly page sources. The superseded flange STL was then moved to `_archive/r3_09d_ceramic_retainer_flange_x2_superseded_rev38a.stl`. Nothing deleted.
 
-Why: the old r3_09d flanges had an integral inner-race spacer boss and a cheek over the outer race with clearance, so they were clamped and did not stay on the bearing. the builder wants retainers that glue to the ceramic bearing outer race and spin with it, separate inner-race spacers, and lateral adjustment by changing spacer size so the wire stays vertical under the upper nozzle. Both M8x25 and M8x35 bolts must work with a full nut. No tapped holes in plastic.
+Why: the old r3_09d flanges had an integral inner-race spacer boss and a cheek over the outer race with clearance, so they were clamped and did not stay on the bearing. the designer wants retainers that glue to the ceramic bearing outer race and spin with it, separate inner-race spacers, and lateral adjustment by changing spacer size so the wire stays vertical under the upper nozzle. Both M8x25 and M8x35 bolts must work with a full nut. No tapped holes in plastic.
 
 Bearing assumption: ceramic 608-2RS taken as 8 x 22 x 7 (r3_lib `BRG_D` 22.0, `BRG_W` 7.0). Inner race OD approx 12.0 (from `spacers_06.py`, marked approx). Race diameters were not measured.
 
@@ -856,11 +869,11 @@ Bearing assumption: ceramic 608-2RS taken as 8 x 22 x 7 (r3_lib `BRG_D` 22.0, `B
 - Fore/aft (Y): fixed by the round M8 bore in r3_09. Not adjustable without changing the arm; not changed.
 - Scene: `p09d_A`, `p09d_B` now the rings; new `sp09e_L`, `sp09e_R`; front bolt shank drawn to the M8x25 tip X 165.0 (rear bolt shank also drawn to X 165.0, visual only).
 - Checks: all new STLs watertight, 1 body, overhang flags none, flat print.
-- Drawings: `docs/drawings/` close-up, ring/spacer sheet, spacer options sheet, combined PDF.
+- Drawings: `project files close-up, ring/spacer sheet, spacer options sheet, combined PDF.
 
-## Rev 3.8b (Dec 27 2026): rev-update continuous V between the ceramic retainer rings
+## Rev 3.8b (Dec 27 2026):  continuous V between the ceramic retainer rings
 
-the builder: "we don't want to get between the retainers because the taper should be enough to center it in the retainers." Earlier (Dec 24): retainer flanges should taper for precise wire positioning.
+the designer: "we don't want to get between the retainers because the taper should be enough to center it in the retainers." Earlier (Dec 24): retainer flanges should taper for precise wire positioning.
 
 Archived before this change (suffix `_rev38b_pre_vgroove`) in `_archive/`: `build_rev3.py`, `scene_rev3.py`, `MANIFEST.md`, `viewer_scene.json`, `wire_edm_rev35_x_gantry_viewer.html`, `r3_09d_ceramic_retainer_ring_x2_rev38b_pre_vgroove.stl`, the Rev 3.8a drawings PDF, and the X-Gantry and master page sources. Nothing deleted.
 
@@ -872,11 +885,11 @@ Archived before this change (suffix `_rev38b_pre_vgroove`) in `_archive/`: `buil
 - Checks: watertight, 1 body, no overhang flags, print 26.0 x 26.0 x 3.15 flat. Lip gap measured 0.10. No solid overlaps across the spacer combinations the M8x35 can clamp.
 - Viewers: viewer_scene.json, offline X-Gantry HTML, X-Gantry page source and master assembly page source updated with the new ring mesh. Compiled page bundles not rebuilt.
 
-## Rev 3.8c (Dec 27 2026): rev-update one glued ceramic guide sleeve replaces the two retainer rings
+## Rev 3.8c (Dec 27 2026):  one glued ceramic guide sleeve replaces the two retainer rings
 
-the builder: "Or why not just make it a sleeve that we can adhere to?" One printed sleeve slides onto and is glued to the outer race of the ceramic 608 bearing, with a continuous V-groove centered on the bearing.
+the designer: "Or why not just make it a sleeve that we can adhere to?" One printed sleeve slides onto and is glued to the outer race of the ceramic 608 bearing, with a continuous V-groove centered on the bearing.
 
-Archived before this change (suffix `_rev38c_pre_sleeve`) in `_archive/`: `build_rev3.py`, `scene_rev3.py`, `MANIFEST.md`, `viewer_scene.json`, `wire_edm_rev35_x_gantry_viewer.html`, `r3_09d_ceramic_retainer_ring_x2_rev38c_pre_sleeve.stl`, and the X-Gantry and master assembly page sources. The superseded Rev 3.8b ring STL was then moved to `_archive/r3_09d_ceramic_retainer_ring_x2_superseded_rev38c.stl`. Rev 3.8a/3.8b drawings moved to `_archive/rev_item/`. Nothing deleted.
+Archived before this change (suffix `_rev38c_pre_sleeve`) in `_archive/`: `build_rev3.py`, `scene_rev3.py`, `MANIFEST.md`, `viewer_scene.json`, `wire_edm_rev35_x_gantry_viewer.html`, `r3_09d_ceramic_retainer_ring_x2_rev38c_pre_sleeve.stl`, and the X-Gantry and master assembly page sources. The superseded Rev 3.8b ring STL was then moved to `_archive/r3_09d_ceramic_retainer_ring_x2_superseded_rev38c.stl`. Rev 3.8a/3.8b drawings moved to `_archive/ld127_drawings_rev38b/`. Nothing deleted.
 
 - `r3_09` lower arm unchanged (md5 40a2fa300dc1b700cfaca1afbe59b6a0). `r3_09b` rear pulley unchanged. `r3_09e` spacers unchanged.
 - New `r3_09d_ceramic_guide_sleeve_x1.stl` (qty 1): OD 26.0, length 6.40 (ends 0.30 inboard of the bearing side faces, X 146.8..153.2 at nominal). Bore dia 22.30 (0.15 radial glue gap on the 22.0 outer race). 45 deg lead-in chamfers to dia 23.10 at both ends, 0.40 long. Continuous 90 deg V-groove (45 deg flanks) centered on the bearing mid-plane, root dia 24.30, groove width 1.70 at the OD, 1.00 radial wall at the root. No slot between parts, no lips. Glue stays in the bore, away from the outside V. Prints flat, one end on the bed, support-free. Watertight, 1 body, no overhang flags, 26.0 x 26.0 x 6.4.
@@ -884,24 +897,24 @@ Archived before this change (suffix `_rev38c_pre_sleeve`) in `_archive/`: `build
 - Lateral adjustment unchanged: shift = left spacer - 1.8. M8x25: -0.8 to +2.4 with at least 1.6 mm thread past the nut. M8x35: up to +3.6. Both bolts use a full M8 nut; no tapped holes.
 - Clearance checks: 144 spacer combinations reachable with the M8x35, zero solid overlaps between sleeve, spacers, bearing, nut and r3_09. Minimum sleeve-to-arm distance 0.49 mm (at +3.6, bottom rail chamfer). Sleeve-to-plate and sleeve-to-nut axial gap = spacer + 0.30 (minimum 1.30).
 - Scene: `p09d_A`/`p09d_B` replaced by one `p09d` sleeve; `wire_cut` and `wire_return` redrawn on the sleeve path.
-- Viewers: viewer_scene.json, offline X-Gantry HTML, and both Pages (master db4a62e3, X-Gantry 7b344739) republished with the sleeve and redrawn wire. Compiled bundles contain `p09d` and no `p09d_A`/`p09d_B`.
-- Drawings: `docs/drawings/` close-up `ceramic_bearing_closeup_assembled.png/.pdf`, `sheet_r3_09d_sleeve_r3_09e_spacers.png/.pdf`, `sheet_spacer_options_bolt_stacks.png/.pdf`, combined `wire_edm_lower_arm_r3_09_drawings_rev38c.pdf` (6 pages).
+- Viewers: viewer_scene.json, offline X-Gantry HTML, and both Pages (master page, X-Gantry page) republished with the sleeve and redrawn wire. Compiled bundles contain `p09d` and no `p09d_A`/`p09d_B`.
+- Drawings: `project files close-up `ceramic_bearing_closeup_assembled.png/.pdf`, `sheet_r3_09d_sleeve_r3_09e_spacers.png/.pdf`, `sheet_spacer_options_bolt_stacks.png/.pdf`, combined `wire_edm_lower_arm_r3_09_drawings_rev38c.pdf` (6 pages).
 
-## Rev 3.8d (Dec 27 2026): rev-update lower arm bearing bore moved rearward for a vertical cutting wire, captive-nut slots moved rearward
+## Rev 3.8d (Dec 27 2026):  lower arm bearing bore moved rearward for a vertical cutting wire, captive-nut slots moved rearward
 
-Archived before this change (suffix `_rev38d_pre_align`) in `_archive/`: `build_rev3.py`, `scene_rev3.py`, `MANIFEST.md`, `viewer_scene.json`, `wire_edm_rev35_x_gantry_viewer.html`, `r3_09_lower_underpass_arm_x1.stl`, and the X-Gantry and master assembly page sources. Rev 3.8c drawings archived in `_archive/rev_item/`. Nothing deleted.
+Archived before this change (suffix `_rev38d_pre_align`) in `_archive/`: `build_rev3.py`, `scene_rev3.py`, `MANIFEST.md`, `viewer_scene.json`, `wire_edm_rev35_x_gantry_viewer.html`, `r3_09_lower_underpass_arm_x1.stl`, and the X-Gantry and master assembly page sources. Rev 3.8c drawings archived in `_archive/ld127_drawings_rev38c/`. Nothing deleted.
 
 - `r3_09_lower_underpass_arm_x1.stl` (md5 b9bf01ba3f9d811288c3e7df583e4829): front M8 bearing bore (dia 8.2) moved rearward 1.327 mm, from Y 181.000 to Y 182.327 (= YW 170.0 + sleeve wire-centre radius 12.327). Only the bore moved; the dia 20 boss and plate outline are unchanged (boss stays centred at Y 181.0). Bearing, sleeve, spacers, M8 bolt and nut move with the bore.
 - Wire: 0.25 mm wire centre in the sleeve V is at R 12.15 + 0.125*sqrt(2) = 12.327. Front tangent is now at 180 deg, wire centre Y 170.000. Measured on the scene mesh: cutting wire centre X 150.000, Y 170.000 from Z 18 to Z 153, so 0.00 deg from vertical in both Y and X (was 0.98 deg, about 1.2 mm forward at the bearing). The upper guide is the F3 pulley drop at Y 170 (the upper nozzle holder r3_08c is unchanged).
 - Return wire: bottom run from the sleeve bottom to the rear pulley bottom rises about 0.77 deg. Return wire bottom surface about Z 5.06, about 1.07 above the bottom rib top Z 4.0. Nearest return-wire to r3_09 distance 0.87 mm.
 - Thin wall fix: both captive-nut slots moved 1.0 mm rearward, from Y 286.2..289.0 to Y 287.2..290.0. Rear wall 3.0 -> 2.0, front wall 2.2 -> 3.2. The dia 9.0 M4 gearbox bolt access scallop (axis Y 281.2, Z 125.0) is unchanged and reaches Y 285.7, so the wall to the lower slot (Z 115) is now 1.5 mm in Y (was 0.5). Nearest 3D distance from the scallop to the lower slot is about 4.8 mm. M4 access corridor along X unchanged; r3_09 does not intrude. M3 bolt axes unchanged at X 150, Z 115.0 and Z 146.0, aligned with the printed r3_08 hanger bores. M3x16 tip still ends at Y 284.0 and passes through the nut.
-- Captive-nut slot width: the builder decided (Dec 27 2026) to keep 5.80 mm across flats on the lower arm. Final, no longer pending the Plate 1b coupon test. Slot depth 2.80.
+- Captive-nut slot width: the designer decided (Dec 27 2026) to keep 5.80 mm across flats on the lower arm. Final, no longer pending the Plate 1b coupon test. Slot depth 2.80.
 - Sleeve `r3_09d_ceramic_guide_sleeve_x1.stl`, spacers `r3_09e_*`, rear pulley `r3_09b_rear_abs_pulley_x2.stl` unchanged.
 - Bolt stacks unchanged (moved in Y only): nominal grip 15.3; M8x25 has 3.2 mm past the nut, M8x35 has 13.2 mm. M8x25 shift -0.8 to +2.4, M8x35 up to +3.6, full M8 nut, no tapped holes.
 - Checks: r3_09 watertight, winding consistent, 1 body, no overhang flags, print xface 121.0 x 154.5 x 20.0. 144 spacer combinations reachable with M8x35: zero overlaps, minimum sleeve-to-arm distance 0.50 mm. No new overlaps of the moved bearing stack with neighbouring parts.
 - Scene: front bearing stack placed at Y_BRG_SLV; `wire_cut` vertical; return wrap updated.
 - Viewers: viewer_scene.json, offline X-Gantry HTML, and both Pages updated with the new r3_09, moved bearing stack and vertical cutting wire.
-- Drawings: `docs/drawings/` and `docs/drawings/`: close-up `ceramic_bearing_closeup_assembled.png/.pdf` (numbered balloons with a key), updated sheets 1 and 2, combined `wire_edm_lower_arm_r3_09_drawings_rev38d.pdf` (6 pages).
+- Drawings: `project files and `project files close-up `ceramic_bearing_closeup_assembled.png/.pdf` (numbered balloons with a key), updated sheets 1 and 2, combined `wire_edm_lower_arm_r3_09_drawings_rev38d.pdf` (6 pages).
 - Print set, lower arm sub-assembly, Hyper PLA: r3_09 x1 (xface), r3_09d sleeve x1 (flat, one end down), r3_09e 1.8 spacers x2 nominal plus the other spacer sizes as needed (flat), r3_09b rear pulley x2 (flat).
 
 ## Rev 3.8e (Dec 27 2026): Upper arm r3_08d support-free captive-nut slots
@@ -910,80 +923,80 @@ Archived before this change (suffix `_rev38d_pre_align`) in `_archive/`: `build_
   - Local M3 captive-nut sizing for FT-5 Hyper PLA (5.43 mm AF / 6.27 mm AC / 2.40 mm thick nuts): `ARM_CN_AF = 6.10 mm` (was 5.80; slip fit while 0.17 mm below 6.27 AC so nut cannot spin), `ARM_CN_H = 3.00 mm` (was 2.80), `ARM_CN_BORE = 3.50 mm` (was 3.30), `ARM_CN_DEPTH = 3.40 mm` past bolt center (was 3.20).
   - Rear flange thickened 1.0 mm forward (Y 283.5 -> 282.5; 9.5 mm total, 1.40 mm clear of take-up motor). All 4 rear slots keep the 2.40 mm rear bearing wall (Y 289.6..292.0) and add a 45-degree self-supporting gable roof (Y 286.6 -> apex Y 283.55, leaving 1.05 mm solid front wall). Rear bolt bores (dia 3.50) terminate into the nut slot (Y 286.5..292.5) with zero blind-bore ceiling; M3x14 tip (Y 286.0) sits inside the 4.90 mm wide gable.
   - All 4 nose slots keep the 2.40 mm floor (Z 188.0..190.4) and add a 45-degree self-supporting gable roof on the -Y (+z_p) side (+1.50 mm to y - 4.55, leaving 1.40 mm web between rear and front slots). Nose bores are dia 3.50 teardrops pointing -Y (+z_p) to blind top Z 195.0 (vertical wall in yrear).
-- STL: `r3_08d_upper_arm_x1.stl` MD5 `68d93d15d142f3ee49c254588394e7ee` (archived pre-change snapshot: `_archive/snapshot.zip`).
+- STL: `r3_08d_upper_arm_x1.stl` MD5 `68d93d15d142f3ee49c254588394e7ee` (archived pre-change snapshot: `_archive/pre_ld128_r3_08d_20261227.zip`).
 - Checks: watertight, consistent winding, 1 body, 70.35 cm3, print yrear 48.0 x 40.0 x 111.5 mm, zero steep overhangs in yrear (supports OFF), 0.0000 mm3 overlap with r3_08, r3_08c, and take-up motor.
-- Viewers updated: `viewer_scene.json`, `wire_edm_rev35_x_gantry_viewer.html`, Master Assembly Page (`db4a62e3-81bc-478e-9dff-d8b3eeda4a30`), and X-Gantry Page (`7b344739-a6ff-4a23-82a3-2ff0b63b1ee5`).
-- Section drawing: `docs/drawings/`.
+- Viewers updated: `viewer_scene.json`, `wire_edm_rev35_x_gantry_viewer.html`, Master Assembly Page (`internal page`), and X-Gantry Page (`internal page`).
+- Section drawing: `project files
 
 ## Rev 3.8h (Dec 27 2026): Upper arm r3_08d nose nut slots back to flat rectangular roofs; X-Gantry views show current nozzle holder
-Archived before this change (snapshot `_archive/snapshot.zip`): `build_rev3.py`, `r3_08d_upper_arm_x1.stl`, `r3_08c_upper_nozzle_holder_x1.stl`, `MANIFEST.md`, `viewer_scene.json`, `wire_edm_rev35_x_gantry_viewer.html`, `scene_rev3.py`, and the Rev 3.8g Master Assembly, X-Gantry and standalone nozzle holder page sources. Nothing deleted.
+Archived before this change (snapshot `_archive/pre_ld128_rev38h_r3_08d_08c_20261227.zip`): `build_rev3.py`, `r3_08d_upper_arm_x1.stl`, `r3_08c_upper_nozzle_holder_x1.stl`, `MANIFEST.md`, `viewer_scene.json`, `wire_edm_rev35_x_gantry_viewer.html`, `scene_rev3.py`, and the Rev 3.8g Master Assembly, X-Gantry and standalone nozzle holder page sources. Nothing deleted.
 
-- the builder (Dec 27 2026): the nose bolts do not need the triangular slot roof; the earlier arm printed fine without it. Also the nozzle holder was not updated on the X-Gantry page.
+- the designer (Dec 27 2026): the nose bolts do not need the triangular slot roof; the earlier arm printed fine without it. Also the nozzle holder was not updated on the X-Gantry page.
 - Change in `build_08d()`: the 45 deg gable roof is removed from the 4 nose captive-nut slots, restoring the original flat rectangular nose slot profile (slot Z 190.4..193.4, 3.00 mm thick). Nose teardrop bolt holes (dia 3.50, blind top Z 195.0) unchanged. The 4 rear slots keep their 45 deg gable roofs. Slot thickness 3.00, bore 3.50, depth 3.40, 9.5 mm rear flange and rear slot AF 5.90 unchanged.
 - Nose slot width: with the flat roof, the Rev 3.8g nose slots (model AF 5.80, Y 191.10..196.90 and 200.10..205.90) sliced at 5.60 mm printed AF, because the bridge layer at the flat roof closed one layer early. The -Y (print-up) side of each nose slot was extended 0.10 mm, floor (+Y side) unchanged: model Y 191.00..196.90 and 200.00..205.90, model AF 5.90, slot centre 0.05 mm toward -Y from the bolt axes Y 194.0 / 203.0. `ARM_CN_AF_NOSE = 5.80` plus `ARM_CN_NOSE_ROOF_EXT = 0.10`.
-- STL: `r3_08d_upper_arm_x1.stl` MD5 `897a60ca3170170e1120adf23447934b` (Rev 3.8g was `b5e71f470f91139d82c75b9f1a90b064`). The intermediate flat 5.80 model that printed 5.60 is kept at `docs/drawings/`.
+- STL: `r3_08d_upper_arm_x1.stl` MD5 `897a60ca3170170e1120adf23447934b` (Rev 3.8g was `b5e71f470f91139d82c75b9f1a90b064`). The intermediate flat 5.80 model that printed 5.60 is kept at `project files
 - Checks: watertight, consistent winding, 1 body, 70.50 cm3, print yrear 48.0 x 40.0 x 111.5 mm, zero steep overhangs (`check_overhangs == []`). Boolean diff vs Rev 3.8g: changes only in the 4 nose slots (gables filled, roof side extended 0.10 mm).
-- Verification slice (PrusaSlicer, the slicer's Rev 3.8f profile, 0.20 mm layers, yrear, supports off): no support extrusions; nose slots printed floor 86.20 / 95.20, last full-width layer top 92.00 / 101.00, printed AF 5.80 mm on all 4; rear slots printed 5.90 mm on all 4; no slot wider than 5.90 mm. Cavity check over 159 layers with slots or holes: no extrusion inside any slot or bolt hole. Estimate 2 h 41 min, 60.23 g.
-- Nozzle holder `r3_08c_upper_nozzle_holder_x1.stl` unchanged, MD5 `6781e4deb842769cdb4b77ef5716712f` (current, with the Dec 26 front bolt head relief). It was out of date on the X-Gantry page (`7b344739-a6ff-4a23-82a3-2ff0b63b1ee5`) and the offline `wire_edm_rev35_x_gantry_viewer.html`, which both still showed the pre-Dec 26 nozzle holder (volume 26.47 cm3, up to 2.10 mm off). Both now show the current nozzle holder in the same position (bounds X 138..162, Y 164..207.5, Z 98..188). `viewer_scene.json`, the Master Assembly page and the standalone nozzle holder page (`61041f33-f90f-45fe-8abb-9ea57694c0aa`) already had the current nozzle holder.
-- Viewers updated: `viewer_scene.json`, `wire_edm_rev35_x_gantry_viewer.html`, Master Assembly Page (`db4a62e3-81bc-478e-9dff-d8b3eeda4a30`) and X-Gantry Page (`7b344739-a6ff-4a23-82a3-2ff0b63b1ee5`) now show the Rev 3.8h upper arm. Live pages read back and checked.
-- Section drawing: `docs/drawings/`.
+- Verification slice (PrusaSlicer, the print coordinator's Rev 3.8f profile, 0.20 mm layers, yrear, supports off): no support extrusions; nose slots printed floor 86.20 / 95.20, last full-width layer top 92.00 / 101.00, printed AF 5.80 mm on all 4; rear slots printed 5.90 mm on all 4; no slot wider than 5.90 mm. Cavity check over 159 layers with slots or holes: no extrusion inside any slot or bolt hole. Estimate 2 h 41 min, 60.23 g.
+- Nozzle holder `r3_08c_upper_nozzle_holder_x1.stl` unchanged, MD5 `6781e4deb842769cdb4b77ef5716712f` (current, with the Dec 26 front bolt head relief). It was out of date on the X-Gantry page (`internal page`) and the offline `wire_edm_rev35_x_gantry_viewer.html`, which both still showed the pre-Dec 26 nozzle holder (volume 26.47 cm3, up to 2.10 mm off). Both now show the current nozzle holder in the same position (bounds X 138..162, Y 164..207.5, Z 98..188). `viewer_scene.json`, the Master Assembly page and the standalone nozzle holder page (`internal page`) already had the current nozzle holder.
+- Viewers updated: `viewer_scene.json`, `wire_edm_rev35_x_gantry_viewer.html`, Master Assembly Page (`internal page`) and X-Gantry Page (`internal page`) now show the Rev 3.8h upper arm. Live pages read back and checked.
+- Section drawing: `project files
 
 ## Rev 3.8g (Dec 27 2026): Upper arm r3_08d nose nut slots print at 5.80 mm AF (were 6.00 mm printed)
-Archived before this change (snapshot `_archive/snapshot.zip`): `build_rev3.py`, `r3_08d_upper_arm_x1.stl`, `MANIFEST.md`, `viewer_scene.json`, `wire_edm_rev35_x_gantry_viewer.html`, `scene_rev3.py`, and the Rev 3.8f Master Assembly and X-Gantry page sources. Nothing deleted.
+Archived before this change (snapshot `_archive/pre_ld128_rev38g_r3_08d_20261227.zip`): `build_rev3.py`, `r3_08d_upper_arm_x1.stl`, `MANIFEST.md`, `viewer_scene.json`, `wire_edm_rev35_x_gantry_viewer.html`, `scene_rev3.py`, and the Rev 3.8f Master Assembly and X-Gantry page sources. Nothing deleted.
 
-- Finding (Rev 3.8f G-code, PrusaSlicer 2.8.1, 0.20 mm layers, yrear, supports off): the 4 nose nut slots have their across-flats direction vertical in print. Model floor print Z 86.05 / 95.05 and roof start 91.95 / 100.95 (5.90 mm). Printed floor 86.00 / 95.00 and last full-width layer top 92.00 / 101.00, so the printed full-width opening was 6.00 mm, over the 5.90 mm maximum. The 4 rear slots printed 5.90 mm.
+- Finding (Rev 3.8f G-code, PrusaSlicer 2.8.1, 0.20 mm layers, yrear, supports off): the 4 nose nut slots have their across-flats direction vertical in print. Model floor print Z 86.05 / 95.05 and roof start 91.95 / 100.95 (5.90 mm). Printed floor 86.00 / 95.00 and last full-width layer top 92.00 / 101.00, so the printed full-width opening was 6.00 mm, over the designer's 5.90 mm maximum. The 4 rear slots printed 5.90 mm.
 - Change: new `ARM_CN_AF_NOSE = 5.80` used only by the 4 nose slots in `build_08d()`. Nose slots stay centred on the bolt holes (Y 194.0 and 203.0): model floor/roof-start now Y 191.10/196.90 and 200.10/205.90. Nose gable apex moves to y - 4.40; 45 deg roof kept. Rear slots stay `ARM_CN_AF = 5.90`. Slot height 3.00, bore 3.50, depth 3.40 unchanged.
 - Why 5.80: test slices of nose AF 5.82, 5.84, 5.86 and 5.90 all printed 6.00 mm; 5.80 printed 5.80 mm. With 0.20 mm layers a centred nose slot prints 6.00 or 5.80 mm, never 5.90 mm, so 5.80 is the closest printed width at or under 5.90 mm.
 - STL: `r3_08d_upper_arm_x1.stl` MD5 `b5e71f470f91139d82c75b9f1a90b064` (Rev 3.8f was `5e8e4e29ec52e75bb9d02423a2d3fc3e`).
-- Checks: watertight, consistent winding, 1 body, 70.43 cm3, print yrear 48.0 x 40.0 x 111.5 mm, zero steep overhangs (`check_overhangs == []`). Verification slice with the slicer's Rev 3.8f profile: no support extrusions; nose slots printed floor 86.20 / 95.20, last full-width layer top 92.00 / 101.00, printed AF 5.80 mm on all 4; rear slots printed 5.90 mm on all 4. Estimate 2 h 41 min, 60.20 g.
-- Viewers updated: `viewer_scene.json`, `wire_edm_rev35_x_gantry_viewer.html`, Master Assembly Page (`db4a62e3-81bc-478e-9dff-d8b3eeda4a30`), and X-Gantry Page (`7b344739-a6ff-4a23-82a3-2ff0b63b1ee5`). Only p08d changed in each.
+- Checks: watertight, consistent winding, 1 body, 70.43 cm3, print yrear 48.0 x 40.0 x 111.5 mm, zero steep overhangs (`check_overhangs == []`). Verification slice with the print coordinator's Rev 3.8f profile: no support extrusions; nose slots printed floor 86.20 / 95.20, last full-width layer top 92.00 / 101.00, printed AF 5.80 mm on all 4; rear slots printed 5.90 mm on all 4. Estimate 2 h 41 min, 60.20 g.
+- Viewers updated: `viewer_scene.json`, `wire_edm_rev35_x_gantry_viewer.html`, Master Assembly Page (`internal page`), and X-Gantry Page (`internal page`). Only p08d changed in each.
 
 ## Rev 3.8f (Dec 27 2026): Upper arm r3_08d nut slots tightened 6.10 -> 5.90 mm AF
-- Change: per the coupon feedback ("5.9 at most"), tightened `ARM_CN_AF` in `build_08d()` from `6.10 mm` to `5.90 mm` across flats on all 8 captive-nut slots (4 rear flange, 4 nose).
+- Change: per the designer's coupon feedback ("5.9 at most"), tightened `ARM_CN_AF` in `build_08d()` from `6.10 mm` to `5.90 mm` across flats on all 8 captive-nut slots (4 rear flange, 4 nose).
 - Preserved: 45-degree self-supporting gable roofs on all 8 slots, `ARM_CN_H = 3.00 mm`, `ARM_CN_BORE = 3.50 mm`, `ARM_CN_DEPTH = 3.40 mm`, and 9.5 mm rear flange (Y 282.5..292.0). Rear gable apex shifts to Y 283.65 (1.15 mm solid front wall; M3x14 tip at Y 286.0 sees 4.70 mm width); nose web between rear gable apex and front slot rises to 1.60 mm.
-- STL: `r3_08d_upper_arm_x1.stl` MD5 `5e8e4e29ec52e75bb9d02423a2d3fc3e` (archived Rev 3.8e snapshot: `_archive/snapshot.zip`).
+- STL: `r3_08d_upper_arm_x1.stl` MD5 `5e8e4e29ec52e75bb9d02423a2d3fc3e` (archived Rev 3.8e snapshot: `_archive/pre_ld128_rev38f_r3_08d_20261227.zip`).
 - Checks: watertight, consistent winding, 1 body, zero steep overhangs in yrear (supports OFF), 0.0000 mm3 overlap with r3_08, r3_08c, and take-up motor.
-- Viewers updated: `viewer_scene.json`, `wire_edm_rev35_x_gantry_viewer.html`, Master Assembly Page (`db4a62e3-81bc-478e-9dff-d8b3eeda4a30`), and X-Gantry Page (`7b344739-a6ff-4a23-82a3-2ff0b63b1ee5`).
-- Section drawing: `docs/drawings/`.
+- Viewers updated: `viewer_scene.json`, `wire_edm_rev35_x_gantry_viewer.html`, Master Assembly Page (`internal page`), and X-Gantry Page (`internal page`).
+- Section drawing: `project files
 
-## Rev 3.8i (Dec 27 2026): r3_08f spool holder dowel holes opened into slots
-Snapshot before this change: `_archive/snapshot.zip` (r3_08f STL, build_rev3.py, scene_rev3.py, r3_lib.py, MANIFEST.md, viewer_scene.json, offline X-Gantry HTML, master / X-Gantry / wire management page sources).
-- the builder: the X carriage holds the dowels too close to the vertical riser (the r3_08 hanger plate, Y 292..300) to put geometry in between. The closed dia 5.30 dowel bores in r3_08f left only a 0.85 mm front wall (bore front Y 300.85, tab front face Y 300.0).
+## Rev 3.8i (Dec 27 2026): r3_08f spool holder dowel holes opened into slots ()
+Snapshot before this change: `_archive/pre_ld130_spool_slots_20261227_1947.zip` (r3_08f STL, build_rev3.py, scene_rev3.py, r3_lib.py, MANIFEST.md, viewer_scene.json, offline X-Gantry HTML, master / X-Gantry / wire management page sources).
+- the designer: the X carriage holds the dowels too close to the vertical riser (the r3_08 hanger plate, Y 292..300) to put geometry in between. The closed dia 5.30 dowel bores in r3_08f left only a 0.85 mm front wall (bore front Y 300.85, tab front face Y 300.0).
 - Change: both dowel bores of `r3_08f` are opened into slots toward -Y (front, toward the hanger plate). Each slot is 5.30 mm wide (same as the bore, DOWEL_D_08F), runs from the bore centre Y 303.5 out through the front face Y 300.0, and is open through the full height Z 167.0..178.0 (tab plus dia 9.5 boss). Dowel positions unchanged at (X 137, Y 303.5) and (X 163, Y 303.5). r3_08 dowel bores unchanged.
 - Installation: set the holder on the saddle shifted about 12 mm rearward (+Y), then slide it forward (-Y) so the dowels enter the open slot mouths; the closed rear of each slot seats the dowel. In use the holder is held by the existing rear-center vertical M3x12 at (X 150, Y 349).
 - `r3_08f_spool_cradle_x1.stl`: volume 26.177 -> 26.012 cm3 (165.6 mm3 removed, nothing added). Engineering bounds unchanged X 126..174, Y 300..352, Z 167..231.5. Prints `flat`, watertight, single body, `check_overhangs == []`. MD5 `5a930e667342737f3ad687c06f89202d` (was `b3dd317311937f6b49693c717777944f`). Not sent to print.
-- Viewers: `viewer_scene.json`, offline `wire_edm_rev35_x_gantry_viewer.html`, X-Gantry page 7b344739 and master assembly page db4a62e3 updated with the new p08f mesh only (other items byte-identical). Wire management page dc5a5b0f has no cradle mesh (text mention of the rear face only), unchanged.
-- Drawing: `docs/drawings/` and `.pdf`.
+- Viewers: `viewer_scene.json`, offline `wire_edm_rev35_x_gantry_viewer.html`, X-Gantry page page and master assembly page page updated with the new p08f mesh only (other items byte-identical). Wire management page page has no cradle mesh (text mention of the rear face only), unchanged.
+- Drawing: `project files and `.pdf`.
 
-## Rev 3.8j (Dec 27 2026): r3_08f spool holder dowel slots widened to 5.60 mm with lead-in chamfers
-Snapshot before this change: `_archive/snapshot.zip` (r3_08f STL, r3_08 STL, build_rev3.py, scene_rev3.py, r3_lib.py, MANIFEST.md, viewer_scene.json, offline X-Gantry HTML, master / X-Gantry / wire management page sources).
-- the builder agreed to widen the open dowel slots to 5.60 mm and add a small chamfer at each opening, since the dowels only constrain the holder.
+## Rev 3.8j (Dec 27 2026): r3_08f spool holder dowel slots widened to 5.60 mm with lead-in chamfers ()
+Snapshot before this change: `_archive/pre_ld130_slot560_20261227_1956.zip` (r3_08f STL, r3_08 STL, build_rev3.py, scene_rev3.py, r3_lib.py, MANIFEST.md, viewer_scene.json, offline X-Gantry HTML, master / X-Gantry / wire management page sources).
+- the designer agreed to widen the open dowel slots to 5.60 mm and add a small chamfer at each opening, since the dowels only constrain the holder.
 - Change in `build_08f()`: new `DOWEL_SLOT_W_08F = 5.60` sets both the round seat and the open channel of both slots (was 5.30). New `DOWEL_SLOT_CHAMFER_08F = 0.8`: a 45 deg lead-in on both sides of each front mouth, from 7.20 mm wide at the front face Y 300.0 to 5.60 mm at Y 300.8, through the full height Z 167.0..178.0. Slots still open toward -Y (front, toward the hanger plate).
 - Unchanged: dowel positions (X 137 and X 163, Y 303.5), slot direction, rear-center M3x12 retention, and the X carriage `r3_08` (MD5 `d2d4883d1fcc78909575062933761f4a`).
 - Clearance to the dia 4.99 mm dowel: 0.305 mm per side (was 0.155 mm). Seat back moves from Y 306.15 to Y 306.30.
 - `r3_08f_spool_cradle_x1.stl`: volume 26.012 -> 25.947 cm3 (64.7 mm3 removed, nothing added; removed material lies only in the two slot regions, X 133.4..140.6 and X 159.4..166.6). Engineering bounds unchanged X 126..174, Y 300..352, Z 167..231.5. Prints `flat`, watertight, single body, `check_overhangs == []`. MD5 `96c6e33de7a03b34214679d71cd184ce` (was `5a930e667342737f3ad687c06f89202d`). Not sent to print.
-- Viewers: `viewer_scene.json`, offline `wire_edm_rev35_x_gantry_viewer.html`, X-Gantry page 7b344739 and master assembly page db4a62e3 updated with the new p08f mesh only. Wire management page dc5a5b0f has no cradle mesh, unchanged.
-- Drawing: `docs/drawings/` and `.pdf`.
+- Viewers: `viewer_scene.json`, offline `wire_edm_rev35_x_gantry_viewer.html`, X-Gantry page page and master assembly page page updated with the new p08f mesh only. Wire management page page has no cradle mesh, unchanged.
+- Drawing: `project files and `.pdf`.
 
-## Rev 3.8k (Dec 27 2026): new r3_18 outside corner bracket, rear-left base corner
-Snapshot before this change: `_archive/snapshot.zip` (MANIFEST.md, build_rev3.py, scene_rev3.py, r3_lib.py, viewer_scene.json, offline X-Gantry HTML, r3_08f / r3_08d / r3_16 STLs, master / X-Gantry / T-nut map / dashboard page sources).
-- the builder asked for an outside corner bracket on the base corner where the X motor sits, for more vertical frame rigidity, not an inside corner bracket because the resistor sits on top. He approved the v3 plain full L by asking to print it with the r3_08f spool holder at 8:05 PM ET.
-- New part `r3_18_outside_corner_bracket_x1.stl` (r3_18 was unused; r3_17 / r3_17a / r3_17b / r3_17c are the unified enclosure). Byte-identical copy of the approved print STL `docs/drawings/`, MD5 `9430d091ab090c54d05c5c479ee29e0d`. Approved installed-position source `DRAFT_v3_full_L_outside_corner_bracket_rear_left_x1.stl` MD5 `398a0c5fa69470aa2683f8aa5aba26b7`.
+## Rev 3.8k (Dec 27 2026): new r3_18 outside corner bracket, rear-left base corner ()
+Snapshot before this change: `_archive/pre_ld129_corner_bracket_20261227_2006.zip` (MANIFEST.md, build_rev3.py, scene_rev3.py, r3_lib.py, viewer_scene.json, offline X-Gantry HTML, r3_08f / r3_08d / r3_16 STLs, master / X-Gantry / T-nut map / dashboard page sources).
+- the designer asked for an outside corner bracket on the base corner where the X motor sits, for more vertical frame rigidity, not an inside corner bracket because the resistor sits on top. He approved the v3 plain full L by asking to print it with the r3_08f spool holder at 8:05 PM ET.
+- New part `r3_18_outside_corner_bracket_x1.stl` (r3_18 was unused; r3_17 / r3_17a / r3_17b / r3_17c are the unified enclosure). Byte-identical copy of the approved print STL `project files MD5 `9430d091ab090c54d05c5c479ee29e0d`. Approved installed-position source `DRAFT_v3_full_L_outside_corner_bracket_rear_left_x1.stl` MD5 `398a0c5fa69470aa2683f8aa5aba26b7`.
 - Geometry (installed, frame coords X right, Y rear, Z up): 6 mm thick plain L. Left leg on the bar_L outside face, X -6..0, Y 250..346. Rear leg straight uniform 6 mm wall on the bar_Rr rear face, Y 340..346, X 0..52. Height Z 0..19.5 (0.5 mm below the bar tops, so the resistor still sits on top). 1.5 mm corner relief notch at the inside corner so it seats flat on a slightly rounded or burred extrusion corner. 4 x dia 3.4 holes at Z 10: left Y 272, 302 and rear X 32, 48. Fasteners: 4 x M3x12 with sliding T-nuts. Volume 16.967 cm3. Print orientation flat, extents 58 x 96 x 19.5 mm, watertight, single body, `check_overhangs == []`.
-- Builder: `build_18()` added to `build_rev3.py` (same construction as `docs/drawings/`, hole cylinders at 64 segments) and listed in `PARTS` with orientation `flat`. Its output matches the approved installed STL vertex for vertex. Scene: `scene_rev3.py` adds `p18` (static, Frame group).
-- Known overlap, accepted: the straight rear leg overlaps the modeled rear hook of the r3_16 resistor hold-down clip (286.65 mm3). the builder was told about this overlap and approved the plain bracket. Geometry not changed.
-- Viewers: `viewer_scene.json` (local, simplified like the other printed parts) and the master assembly page db4a62e3 (full resolution) each gained the p18 mesh appended at the end; all 218 existing items unchanged. X-Gantry standalone page 7b344739 and offline `wire_edm_rev35_x_gantry_viewer.html` show only the X carriage assembly (X 85.8..197, no base bars), so they do not show this corner and were left unchanged. T-nut map 37baf1ab is a Dec 24 fastener schedule without printed bracket geometry, left unchanged.
-- Drawings: `docs/drawings/`.
+- Builder: `build_18()` added to `build_rev3.py` (same construction as `project files hole cylinders at 64 segments) and listed in `PARTS` with orientation `flat`. Its output matches the approved installed STL vertex for vertex. Scene: `scene_rev3.py` adds `p18` (static, Frame group).
+- Known overlap, accepted: the straight rear leg overlaps the modeled rear hook of the r3_16 resistor hold-down clip (286.65 mm3). the designer was told about this overlap and approved the plain bracket. Geometry not changed.
+- Viewers: `viewer_scene.json` (local, simplified like the other printed parts) and the master assembly page page (full resolution) each gained the p18 mesh appended at the end; all 218 existing items unchanged. X-Gantry standalone page page and offline `wire_edm_rev35_x_gantry_viewer.html` show only the X carriage assembly (X 85.8..197, no base bars), so they do not show this corner and were left unchanged. T-nut map 37baf1ab is a Dec 24 fastener schedule without printed bracket geometry, left unchanged.
+- Drawings: `project files
 
-## Rev 3.8l (Dec 27 2026): r3_08f spool holder widened to a 51 mm inner gap for the 45 mm spool
-Snapshot before this change: `_archive/snapshot.zip` (r3_08f STL, r3_08 STL, r3_18 STL, build_rev3.py, scene_rev3.py, r3_lib.py, MANIFEST.md, viewer_scene.json, offline X-Gantry HTML, master / X-Gantry / wire management page sources).
-- the builder: his wire spool is 45 mm wide. The Rev 3.8j holder had only 36 mm between its 6 mm arms (inner faces X 132 and 168). the builder approved widening it ("ok update it").
+## Rev 3.8l (Dec 27 2026): r3_08f spool holder widened to a 51 mm inner gap for the designer's 45 mm spool ()
+Snapshot before this change: `_archive/pre_ld130_spool51_20261227_2010.zip` (r3_08f STL, r3_08 STL, r3_18 STL, build_rev3.py, scene_rev3.py, r3_lib.py, MANIFEST.md, viewer_scene.json, offline X-Gantry HTML, master / X-Gantry / wire management page sources).
+- the designer: his wire spool is 45 mm wide. The Rev 3.8j holder had only 36 mm between its 6 mm arms (inner faces X 132 and 168). the designer approved widening it ("ok update it").
 - Change in `build_08f()`: new `CRADLE_HALF_W_130C = 31.5` replaces the half width 24, so the arms are centred on XC 150 with a 51 mm inner gap. Inner faces X 124.5 and 175.5, outer faces X 118.5 and 181.5, arms still 6.0 mm thick, overall width 63 mm (was 48).
 - Stack across the 51 mm gap: 1.0 running clearance + 2.0 felt drag washer + 45.0 spool + 2.0 plain washer + 1.0 running clearance. Modeled: felt X 125.5..127.5, spool X 127.5..172.5, plain washer X 172.5..174.5.
 - Unchanged: 5.60 mm open dowel slots with 0.8 mm 45 deg chamfers, dowel positions (X 137 and X 163, Y 303.5), rear-center M3x12 at (X 150, Y 349), and the printed X carriage `r3_08` (MD5 `d2d4883d1fcc78909575062933761f4a`). Boolean comparison of the dowel region against the Rev 3.8j STL: difference volume 0.
 - Axle: M8x75 replaces M8x60. Grip through both arms 63 mm; with the modeled 6.5 mm nylon-lock nut about 5.5 mm of thread remains past the nut. M8x70 would leave only about 0.5 mm. Records show M8x25, M8x35 and the current M8x60; no M8x75 is recorded on hand.
 - Clearances: holder to r3_08e X nut tower 2.0 mm; to the brass nut flange 4.013 mm; to the brass nut body 9.0 mm; lead screw about 3.0 mm through the tunnel. Zero solid overlap between holder, spool, washers, axle, nut and r3_08e. X travel checked at +/-60 and +/-70 mm: no stationary part closer than the lead screw.
-- `r3_08f_spool_cradle_x1.stl`: volume 25.947 -> 27.657 cm3. Print extents 63.0 x 52.0 x 64.5 mm. Engineering bounds X 118.5..181.5, Y 300..352, Z 167..231.5. Prints `flat`, watertight, single body, overhang check PASS. MD5 `973766b87b4be9f02bbd711a3b7754a7` (was `96c6e33de7a03b34214679d71cd184ce`). Not sent to print; the combined print with r3_18 stays on hold with the slicer.
+- `r3_08f_spool_cradle_x1.stl`: volume 25.947 -> 27.657 cm3. Print extents 63.0 x 52.0 x 64.5 mm. Engineering bounds X 118.5..181.5, Y 300..352, Z 167..231.5. Prints `flat`, watertight, single body, overhang check PASS. MD5 `973766b87b4be9f02bbd711a3b7754a7` (was `96c6e33de7a03b34214679d71cd184ce`). Not sent to print; the combined print with r3_18 stays on hold with the print coordinator.
 - Scene `scene_rev3.py`: spool modeled 45 mm wide, washers moved out to the new inner faces, axle drawn as M8x75 (shank X 113.2..193.5, hex head on the left), nut X 181.5..188.0.
-- Viewers: `viewer_scene.json`, offline `wire_edm_rev35_x_gantry_viewer.html`, X-Gantry page 7b344739 and master assembly page db4a62e3 updated for p08f, spool_supply, bolt_spool, nut_adjust, felt_spool and washer_spool only. The r3_18 corner bracket (p18) from Rev 3.8k is preserved. Wire management page dc5a5b0f has no cradle mesh, unchanged.
-- Drawing: `docs/drawings/` and `.pdf`.
+- Viewers: `viewer_scene.json`, offline `wire_edm_rev35_x_gantry_viewer.html`, X-Gantry page page and master assembly page page updated for p08f, spool_supply, bolt_spool, nut_adjust, felt_spool and washer_spool only. The r3_18 corner bracket (p18) from Rev 3.8k is preserved. Wire management page page has no cradle mesh, unchanged.
+- Drawing: `project files and `.pdf`.

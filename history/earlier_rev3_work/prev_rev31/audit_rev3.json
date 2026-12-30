@@ -1,0 +1,245 @@
+{
+ "cable_audits": {
+  "nominal": {
+   "poses": 1,
+   "overlap_pairs": 0,
+   "taut_poses": 0
+  },
+  "extremes": {
+   "poses": 5,
+   "overlap_pairs": 0,
+   "taut_poses": 0
+  },
+  "grid": {
+   "poses": 101,
+   "overlap_pairs": 0,
+   "taut_poses": 0
+  }
+ },
+ "cable_lengths_mm": {
+  "gate_gnd": [
+   119.15894018301691,
+   119.15894018301691
+  ],
+  "psu_pos": [
+   181.6553178881116,
+   181.6553178881116
+  ],
+  "psu_neg": [
+   182.41814908091882,
+   182.41814908091882
+  ],
+  "spark_trunk": [
+   77.86774600859135,
+   77.86774600859135
+  ],
+  "spark_red": [
+   318.6899784113574,
+   320.184996146296
+  ],
+  "spark_black": [
+   258.8073846917592,
+   259.9148189314652
+  ]
+ },
+ "cable_tightest_gaps_mm": [
+  [
+   "psu_pos|psu_post_pos",
+   0.0
+  ],
+  [
+   "psu_neg|psu_post_neg",
+   0.0
+  ],
+  [
+   "gate_gnd|p13",
+   0.2
+  ],
+  [
+   "gate_gnd|p11",
+   0.2
+  ],
+  [
+   "spark_trunk|p11",
+   0.2
+  ],
+  [
+   "spark_red|cscrew1",
+   2.0
+  ],
+  [
+   "spark_black|p08b",
+   2.56
+  ],
+  [
+   "spark_red|p06",
+   2.6
+  ],
+  [
+   "spark_red|spool_supply",
+   2.98
+  ],
+  [
+   "spark_red|p08c",
+   3.13
+  ],
+  [
+   "spark_trunk|post_R",
+   3.2
+  ],
+  [
+   "spark_black|p08c",
+   3.28
+  ],
+  [
+   "spark_red|clamp1",
+   4.01
+  ],
+  [
+   "spark_red|tank_rim",
+   5.52
+  ]
+ ],
+ "envelope": {
+  "wire_X_travel": [
+   74.0,
+   223.0
+  ],
+  "table_Y_travel": [
+   45.0,
+   152.5
+  ],
+  "part_depth_Y": 107.5,
+  "cut_Z": [
+   41,
+   95
+  ]
+ },
+ "overlap_audits": {
+  "audit_plate_extremes.json": {
+   "real_overlap_pairs": 0,
+   "real_overlap_mm3": 0.0,
+   "kerf_only_pairs": 1
+  },
+  "audit_plate_grid.json": {
+   "real_overlap_pairs": 0,
+   "real_overlap_mm3": 0.0,
+   "kerf_only_pairs": 1
+  },
+  "audit_plate_nominal.json": {
+   "real_overlap_pairs": 0,
+   "real_overlap_mm3": 0.0,
+   "kerf_only_pairs": 1
+  },
+  "audit_small_extremes.json": {
+   "real_overlap_pairs": 0,
+   "real_overlap_mm3": 0.0,
+   "kerf_only_pairs": 0
+  },
+  "audit_small_grid.json": {
+   "real_overlap_pairs": 0,
+   "real_overlap_mm3": 0.0,
+   "kerf_only_pairs": 1
+  },
+  "audit_small_nominal.json": {
+   "real_overlap_pairs": 0,
+   "real_overlap_mm3": 0.0,
+   "kerf_only_pairs": 0
+  }
+ },
+ "plumb_max_tilt_deg": 0.0,
+ "plumb_max_axis_offset_mm": 0.0,
+ "plumb_poses": 106,
+ "tightest_clearances_mm": [
+  {
+   "pair": "bar_R|rollR0",
+   "gap": 0.0,
+   "xw": 150.0,
+   "yt": 98.8
+  },
+  {
+   "pair": "bar_R|rollR1",
+   "gap": 0.0,
+   "xw": 150.0,
+   "yt": 98.8
+  },
+  {
+   "pair": "railY|carY",
+   "gap": 0.0,
+   "xw": 150.0,
+   "yt": 98.8
+  },
+  {
+   "pair": "railX|carX",
+   "gap": 0.0,
+   "xw": 150.0,
+   "yt": 98.8
+  },
+  {
+   "pair": "screwY|nutY_flange",
+   "gap": 0.19,
+   "xw": 150.0,
+   "yt": 98.8
+  },
+  {
+   "pair": "screwY|nutY_body",
+   "gap": 0.19,
+   "xw": 150.0,
+   "yt": 98.8
+  },
+  {
+   "pair": "screwX|nutX_flange",
+   "gap": 0.19,
+   "xw": 150.0,
+   "yt": 98.8
+  },
+  {
+   "pair": "screwX|nutX_body",
+   "gap": 0.19,
+   "xw": 150.0,
+   "yt": 98.8
+  },
+  {
+   "pair": "tank_rim|p09",
+   "gap": 0.3,
+   "xw": 150.0,
+   "yt": 98.8
+  },
+  {
+   "pair": "bar_R|p06",
+   "gap": 0.6,
+   "xw": 150.0,
+   "yt": 98.8
+  },
+  {
+   "pair": "tank_rim|p05",
+   "gap": 0.7,
+   "xw": 150.0,
+   "yt": 98.8
+  },
+  {
+   "pair": "tank_rim|p06",
+   "gap": 0.7,
+   "xw": 223.0,
+   "yt": 152.5
+  },
+  {
+   "pair": "p05|p08c",
+   "gap": 0.8,
+   "xw": 74.0,
+   "yt": 152.5
+  },
+  {
+   "pair": "tank|p09",
+   "gap": 0.93,
+   "xw": 223.0,
+   "yt": 152.5
+  },
+  {
+   "pair": "p13|p08",
+   "gap": 1.0,
+   "xw": 150.0,
+   "yt": 98.8
+  }
+ ]
+}

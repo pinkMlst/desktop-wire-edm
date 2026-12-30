@@ -1,0 +1,266 @@
+[
+  {
+    "file": "03_nema17_end_mount_x2.stl",
+    "qty": 2,
+    "watertight": true,
+    "winding": true,
+    "bodies": 1,
+    "zmin": 0.0,
+    "extents": [
+      44.0,
+      67.0,
+      52.0
+    ],
+    "vol_cm3": 23.96,
+    "est_abs_g": 13.7,
+    "drop_shift": [
+      -22.0,
+      0.0,
+      0.0
+    ],
+    "overhangs_gt8mm": [],
+    "ok": true
+  },
+  {
+    "file": "04_608zz_end_block_x2.stl",
+    "qty": 2,
+    "watertight": true,
+    "winding": true,
+    "bodies": 1,
+    "zmin": 0.0,
+    "extents": [
+      34.0,
+      62.0,
+      53.0
+    ],
+    "vol_cm3": 17.3,
+    "est_abs_g": 9.9,
+    "drop_shift": [
+      -17.0,
+      0.0,
+      0.0
+    ],
+    "overhangs_gt8mm": [],
+    "ok": true
+  },
+  {
+    "file": "05_y_riser_integrated_nut_x1.stl",
+    "qty": 1,
+    "watertight": true,
+    "winding": true,
+    "bodies": 1,
+    "zmin": 0.0,
+    "extents": [
+      72.0,
+      95.0,
+      34.0
+    ],
+    "vol_cm3": 72.94,
+    "est_abs_g": 41.7,
+    "drop_shift": [
+      -18.0,
+      33.0,
+      0.0
+    ],
+    "overhangs_gt8mm": [],
+    "ok": true
+  },
+  {
+    "file": "06_x_beam_right_roller_leg_x1.stl",
+    "qty": 1,
+    "watertight": true,
+    "winding": true,
+    "bodies": 1,
+    "zmin": 0.0,
+    "extents": [
+      64.0,
+      20.0,
+      105.0
+    ],
+    "vol_cm3": 41.07,
+    "est_abs_g": 23.5,
+    "drop_shift": [
+      275.0,
+      -10.0,
+      0.0
+    ],
+    "overhangs_gt8mm": [],
+    "ok": true
+  },
+  {
+    "file": "07_x_workpiece_dipper_arm_x1.stl",
+    "qty": 1,
+    "watertight": true,
+    "winding": true,
+    "bodies": 1,
+    "zmin": 0.0,
+    "extents": [
+      86.0,
+      129.0,
+      36.0
+    ],
+    "vol_cm3": 62.25,
+    "est_abs_g": 35.6,
+    "drop_shift": [
+      -72.0,
+      56.0,
+      0.0
+    ],
+    "overhangs_gt8mm": [],
+    "ok": true
+  },
+  {
+    "file": "08_upper_mk8_nozzle_holder_x1.stl",
+    "qty": 1,
+    "watertight": true,
+    "winding": true,
+    "bodies": 1,
+    "zmin": 0.0,
+    "extents": [
+      61.0,
+      205.0,
+      20.0
+    ],
+    "vol_cm3": 56.34,
+    "est_abs_g": 32.2,
+    "drop_shift": [
+      142.0,
+      95.0,
+      0.0
+    ],
+    "overhangs_gt8mm": [],
+    "ok": true
+  },
+  {
+    "file": "09_lower_j_arm_ceramic_guide_x1.stl",
+    "qty": 1,
+    "watertight": true,
+    "winding": true,
+    "bodies": 1,
+    "zmin": 0.0,
+    "extents": [
+      20.0,
+      51.0,
+      108.0
+    ],
+    "vol_cm3": 43.98,
+    "est_abs_g": 25.2,
+    "drop_shift": [
+      -10.0,
+      -280.0,
+      0.0
+    ],
+    "overhangs_gt8mm": [],
+    "ok": true
+  },
+  {
+    "file": "10_worm_motor_2020_mount_x1.stl",
+    "qty": 1,
+    "watertight": true,
+    "winding": true,
+    "bodies": 1,
+    "zmin": 0.0,
+    "extents": [
+      55.0,
+      45.0,
+      5.0
+    ],
+    "vol_cm3": 11.47,
+    "est_abs_g": 6.6,
+    "drop_shift": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "overhangs_gt8mm": [],
+    "ok": true
+  },
+  {
+    "file": "11_power_board_vertical_box_base_x1.stl",
+    "qty": 1,
+    "watertight": true,
+    "winding": true,
+    "bodies": 1,
+    "zmin": 0.0,
+    "extents": [
+      100.1,
+      83.6,
+      47.0
+    ],
+    "vol_cm3": 78.46,
+    "est_abs_g": 44.9,
+    "drop_shift": [
+      -55.3,
+      -41.8,
+      0.0
+    ],
+    "overhangs_gt8mm": [],
+    "ok": true
+  },
+  {
+    "file": "12_power_board_vertical_box_lid_x1.stl",
+    "qty": 1,
+    "watertight": true,
+    "winding": true,
+    "bodies": 1,
+    "zmin": 0.0,
+    "extents": [
+      89.6,
+      69.6,
+      9.0
+    ],
+    "vol_cm3": 18.75,
+    "est_abs_g": 10.7,
+    "drop_shift": [
+      -44.8,
+      -34.8,
+      0.0
+    ],
+    "overhangs_gt8mm": [],
+    "ok": true
+  },
+  {
+    "file": "13_logic_board_tjoint_box_base_x1.stl",
+    "qty": 1,
+    "watertight": true,
+    "winding": true,
+    "bodies": 1,
+    "zmin": 0.0,
+    "extents": [
+      89.6,
+      94.1,
+      33.0
+    ],
+    "vol_cm3": 72.17,
+    "est_abs_g": 41.3,
+    "drop_shift": [
+      -44.8,
+      -48.8,
+      0.0
+    ],
+    "overhangs_gt8mm": [],
+    "ok": true
+  },
+  {
+    "file": "14_logic_board_tjoint_box_lid_x1.stl",
+    "qty": 1,
+    "watertight": true,
+    "winding": true,
+    "bodies": 1,
+    "zmin": 0.0,
+    "extents": [
+      89.6,
+      69.6,
+      9.0
+    ],
+    "vol_cm3": 18.42,
+    "est_abs_g": 10.5,
+    "drop_shift": [
+      -44.8,
+      -34.8,
+      0.0
+    ],
+    "overhangs_gt8mm": [],
+    "ok": true
+  }
+]

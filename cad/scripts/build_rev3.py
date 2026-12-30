@@ -1,13 +1,13 @@
 import math
 """Rev 3 (portrait tank) printable parts (engineering frame, nominal pose) + export with support-free print orientations."""
 import sys, json
-sys.path.insert(0, ".")
+sys.path.insert(0, "project files")
 from r3_lib import *
 from r3_lib import _ccw
 
 # ================= 04y Y rear end block (Rev 2 04 block, trimmed for the butt-jointed bar_L) =================
 def build_04y():
-    sys.path.insert(0, ".")
+    sys.path.insert(0, "project files")
     import scene_rev2 as sr
     m04 = sr.unprint("04_608zz_end_block_x2.stl", [[0,-1,0],[0,0,1],[-1,0,0]], [0,0,313])
     p04 = from_tm(sr.place(m04, sr.Rz(90), (10.0, 0, 0)))
@@ -57,7 +57,7 @@ def build_05():
             m -= cyl_z(M3, 32, 40, xx, cy + dy)
     m -= box(-3.6, 63.3, cy - 24.1, cy - 22.0, 32.9, 118.1)     # Rev 3.3g: whole front (saddle, riser, leg) trimmed to cy-22 so the front face is the print bed and r3_05b is flush; brass nut hangs in open air; no flange pocket
     m = captive_leg(m, cy, TB_X0, lx1, -1.0, cy - 22.0, cy + 24.0)   # Rev 3.5c captive nuts (outboard = -X before the export mirror)
-    # rev-update Option 2: stiffen the drop leg where most of the flexion happens. Built on y0..y1 (front face cy-22) so no sliver is left.
+    #  () Option 2: stiffen the drop leg where most of the flexion happens. Built on y0..y1 (front face cy-22) so no sliver is left.
     # 3.0 mm uniform thickening on the upper drop leg, pre X lx1..lx1+3 (63.2..66.2, post-mirror X 233.8..236.8): 7 -> 10 mm thick, Z 59..118,
     # 45 deg taper Z 56..59 so the bottom stays 15 mm above the U-table top Z 41 (side T-slot bolts and clamps)
     y0, y1 = cy - 22.0, cy + 24.0
@@ -94,51 +94,8 @@ def build_05b():
         m -= cyl_z(NB_PILOT, 38, 43, xx, cy - 10)             # foot bolts into the front MGN12H holes
     return m
 
-# ================= 06 Y right roller yoke + riser + bridge (608-ZZ rollers on bar_R, centre X 290) =================
-XR = 290.0
-M8_06 = 8.35          # rev-update r3_06 axle bores opened from dia 8.20 (global M8) to dia 8.35 slip fit (local only)
-CHEEK_Z0_06 = 22.0     # rev-update both clevis cheeks trimmed up from Z 8.0 to Z 22.0 (2.0 mm clear above bar top Z 20.0)
-AX_Z_06 = 29.88        # rev-update V-slot drop: centered 7.07 wide 608ZZ drops 1.12 into the 9.32 mm V taper, axle 31.0 -> 29.88
-BR_TOP_06 = 118.0     # rev-update top bridge kept at Z 118 (12 mm); raising it to 120 deepened the pre-existing r3_10 / r3_08c overlap at the extreme rear + left corner
-def build_06():
-    """rev-update redesign (built in pre-mirror coords; scene mirrors X -> 300 - X onto bar_L). Prints yfront, support-free:
-    every added feature is an X-Z profile extruded uniformly along Y.
-    - clevis cheeks Z 22.0..49 (no contact with bar_L sides); M8 axle bores at Z 29.88 (bearing seated 1.12 into the V-slot); clevis inner gap unchanged (inner faces pre X 279.4 / 300.6)
-    - outer riser moved outboard onto the inner clevis cheek, pre X 271.4..279.4 (post X 20.6..28.6, 8.0 thick):
-      removes the S-bend shelf, opens the tank-rim slot to 27.6 mm (post X 28.6..56.2)
-    - 45 deg outboard gusset from the clevis roof (Z 49) up the riser outboard face to Z 70.2, pre X 279.4..300.6
-    - 45 deg haunches (3.0 mm) at both top inside corners of the inverted-U arch, Z 103..106 (above rim top 102.8)
-    - 45 deg lead-in chamfers at the slot entry: riser bottom (2.5 mm) and captive-pad bottom (1.5 mm, below nut slots Z 44)
-    - top bridge Z 106..118 (unchanged); M8 bores dia 8.35; captive-nut slots and U-table leg seat unchanged"""
-    cy = CY0
-    o = XR - 330.0                                            # Rev 2/3L yoke was built around bar_R centre X 330
-    rl0 = TB_X1 - LEG_W                                       # 236.8
-    RS0, RS1 = 271.4, 279.4                                   # new outer riser (post X 20.6..28.6)
-    y0, y1 = cy - 30.0, cy + 30.0
-    m = box(RS0, 347.2 + o, y0, y1, 43, 49)                    # clevis roof (no inboard shelf any more)
-    m += box(312.8 + o, 319.4 + o, y0, y1, CHEEK_Z0_06, 49)    # inner clevis cheek
-    m += box(340.6 + o, 347.2 + o, y0, y1, CHEEK_Z0_06, 49)    # outer clevis cheek
-    m += box(RS0, RS1, y0, y1, 43, BR_TOP_06)                  # outer riser on the inner clevis cheek
-    m += box(rl0, RS1, y0, y1, 106, BR_TOP_06)                 # top bridge, 12 mm thick
-    m += box(rl0, TB_X1, y0, y1, 41, BR_TOP_06)                # U-table leg (unchanged footprint)
-    # outboard 45 deg gusset: roof top Z 49 across the clevis up to Z 70.2 on the riser outboard face
-    m += prism_xz([(RS1, 49.0), (300.6, 49.0), (RS1, 49.0 + (300.6 - RS1))], y0, y1)
-    # top inside corner haunches, 3.0 mm, Z 103..106
-    m += prism_xz([(RS0, 106.0), (RS0, 103.0), (RS0 - 3.0, 106.0)], y0, y1)
-    m += prism_xz([(TB_X1, 106.0), (TB_X1, 103.0), (TB_X1 + 3.0, 106.0)], y0, y1)
-    # rev-update Option 1: front bore (dy -20) round dia 8.35; rear bore (dy +20) 1.0 mm vertical stadium slot,
-    # 8.35 wide in Y x 9.35 tall in Z (cylinders at Z 29.38 / 30.38), so the rear axle can float vertically while the front locates it
-    m -= cyl_x(M8_06, 311 + o, 349 + o, cy - 20.0, AX_Z_06)
-    yr = cy + 20.0
-    m -= cyl_x(M8_06, 311 + o, 349 + o, yr, AX_Z_06 - 0.5)
-    m -= cyl_x(M8_06, 311 + o, 349 + o, yr, AX_Z_06 + 0.5)
-    m -= box(311 + o, 349 + o, yr - M8_06 / 2, yr + M8_06 / 2, AX_Z_06 - 0.5, AX_Z_06 + 0.5)
-    m = captive_leg(m, cy, TB_X1, rl0, +1.0, y0, y1)   # Rev 3.5c captive nuts (outboard = +X before the scene mirror), 5.80 mm slots unchanged
-    # lead-in chamfers at the slot entry (after captive_leg so the pad is included)
-    m -= prism_xz([(RS0 - 0.1, 42.9), (RS0 - 0.1, 45.5), (RS0 + 2.5, 42.9)], y0 - 1, y1 + 1)          # riser bottom, 2.5 mm
-    pad_out = TB_X1 + CN_PAD                                                                          # 246.3, slot-facing pad face
-    m -= prism_xz([(pad_out + 0.1, 40.9), (pad_out + 0.1, 42.5), (pad_out - 1.5, 40.9)], y0 - 1, y1 + 1)  # pad bottom, 1.5 mm
-    return m
+# ================= 06 retired (Rev 3.8z7) =================
+# Definition archived in _archive/removed_y_idler_r3_06_20261230/retired_build_r3_06.py.txt.
 
 # ================= 07 stationary 3-sided U table =================
 # ---- Rev 3.6d: true 2020 M3 T-nut slots (slide-in T-nuts) replace the narrow hex-nut slots (3.4 mouth / 6.0 channel, open bottom) ----
@@ -214,13 +171,13 @@ TK_BOLTS_36G = ((133.0, 182.0), (167.0, 182.0), (167.0, 144.0))  # Rev 3.6g: 3 x
 # Rev 3.6: vertical CRADLE_SCREWS removed completely (r3_08f locates on 2 x 4.99x16 steel dowels + clamps via 2 x M3x20 horizontal tie bolts into 5.80 mm captive nuts in r3_08f)
 DOWEL_D_08 = 5.30                                                   # Rev 3.8: +0.30 mm over 5.0 mm dowel for FT-5 Hyper PLA glue fit
 DOWEL_D_08F = 5.30                                                  # Rev 3.8: +0.30 mm over 5.0 mm dowel for FT-5 Hyper PLA slip fit
-DOWEL_SLOT_W_08F = 5.60                                             # rev-update open dowel slots widened from 5.30 (dowels only constrain)
-DOWEL_SLOT_CHAMFER_08F = 0.8                                        # rev-update 45 deg lead-in chamfer at each slot mouth
-CRADLE_HALF_W_130C = 31.5                                           # rev-update r3_08f outer half-width (was 24.0); inner gap 51.0 mm for the 45 mm spool
+DOWEL_SLOT_W_08F = 5.60                                             # : open dowel slots widened from 5.30 (dowels only constrain)
+DOWEL_SLOT_CHAMFER_08F = 0.8                                        # : 45 deg lead-in chamfer at each slot mouth
+CRADLE_HALF_W_130C = 31.5                                           # : r3_08f outer half-width (was 24.0); inner gap 51.0 mm for the 45 mm spool
 DOWEL_Y = 303.5
 CRADLE_TIE_X = ()                                 # Rev 3.6: horizontal M3x20 from hanger front into 5.80 mm captive nuts in r3_08f (clears r3_10 plate X=139.6)
 CRADLE_TIE_Z = 170.8
-# Rev 3.8: r3_08f held by 2 dowels + 1 rear-center vertical M3x12 into a rear-entry captive nut in the r3_08 saddle tail
+# Rev 3.8 (): r3_08f held by 2 dowels + 1 rear-center vertical M3x12 into a rear-entry captive nut in the r3_08 saddle tail
 TAIL_Y1_116 = 354.0            # r3_08 rear saddle tail extended from Y 349 to Y 354
 CRADLE_RB_Y_116 = 349.0        # rear-center bolt axis Y (centre of r3_08f rear crossbar Y 346..352)
 CRADLE_RB_SLOT_Y0_116 = 345.4  # closed front end of the captive-nut slot
@@ -233,7 +190,7 @@ def hexprism_y(af, y0, y1, x=0.0, z=0.0):
     R = af / math.sqrt(3.0)
     pts = [(x + R * math.cos(math.radians(60 * i)), z + R * math.sin(math.radians(60 * i))) for i in range(6)]
     return prism_xz(pts, y0, y1)
-# Rev 3.8 rev-update r3_08 gussets + stadium wire window
+# Rev 3.8 : r3_08 gussets + stadium wire window
 WIN_Z0_118 = 183.5             # flat bottom = top of r3_10 rear flange (TK_FL_Z1)
 WIN_Z1_118 = 200.6            # flat top = underside of r3_08d rear flange (z_bot_rear)
 UG_X_118 = (XC + 24.0 - 0.01, XC + 24.0 + 12.0)   # upper gusset X 173.99..179: outboard of the +X face, the only printable (xface, +X up) spot clear of r3_08f
@@ -252,13 +209,13 @@ def build_08():
     m -= box(XC + 22.0, XC + 24.1, YB - 16.0, YB + 16.0, 149.4, PL_Z1 + 0.1)   # Rev 3.3f: right edge notched to XC+22 so the flipped r3_08e is flush and the brass nut hangs in open air; no flange pocket
     for z in P09_BOLT_Z:
         m -= tear_y(CN_BORE, H_Y0 - 1, H_Y1 + 1, XC, z)                 # Rev 3.6g: 3.3 mm through-bores; 2 x M3x14/16 enter from hanger rear (Y 300) into 5.80 mm captive nuts in r3_09
-    m -= cyl_y(WIRE_HOLE_D_116, H_Y0 - 1, H_Y1 + 1, XC, WIRE_HOLE_Z_116, 96) ^ box(XC - 20.0, XC + 20.0, H_Y0 - 1, H_Y1 + 1, WIN_Z0_118, WIN_Z1_118)   # Rev 3.8 rev-update stadium window, dia 32.5 round sides, flat top Z 200.6 (r3_08d rear underside) and flat bottom Z 183.5 (r3_10 flange top)
+    m -= cyl_y(WIRE_HOLE_D_116, H_Y0 - 1, H_Y1 + 1, XC, WIRE_HOLE_Z_116, 96) ^ box(XC - 20.0, XC + 20.0, H_Y0 - 1, H_Y1 + 1, WIN_Z0_118, WIN_Z1_118)   # Rev 3.8 : stadium window, dia 32.5 round sides, flat top Z 200.6 (r3_08d rear underside) and flat bottom Z 183.5 (r3_10 flange top)
     for dx, z in HANGER_ROWS:
         for xx in (XC - dx, XC + dx):
             m -= tear_y(CN_BORE, H_Y0 - 1, H_Y1 + 1, xx, z)             # Rev 3.6: 3.3 mm through-bores; 6 x M3x16 enter from hanger rear (Y 300) into 5.80 mm captive nuts in r3_08d
     for xx in (XC - 13.0, XC + 13.0):
         m -= tear_z(DOWEL_D_08, PL_Z1 - 5.0, PL_Z1 + 0.1, xx, DOWEL_Y)  # Rev 3.6: 4.99 x 16 steel dowel, press/glue fit 5.08 mm, blind 5.0 deep (1.0 floor over MGN12H)
-    # Rev 3.8: 2 front horizontal cradle tie bores removed (the builder markup). Rear-center vertical M3x12 from r3_08f rear crossbar into a rear-entry captive nut:
+    # Rev 3.8: 2 front horizontal cradle tie bores removed (the designer markup). Rear-center vertical M3x12 from r3_08f rear crossbar into a rear-entry captive nut:
     m -= tear_z(M3, 149.0, PL_Z1 + 0.1, XC, CRADLE_RB_Y_116)                                   # dia 3.4 vertical bore, teardrop toward +X (print-up in xface), open through skirt bottom
     m -= box(XC - CN_AF / 2, XC + CN_AF / 2, CRADLE_RB_SLOT_Y0_116, TAIL_Y1_116 + 0.2, CRADLE_RB_SLOT_Z0_116, CRADLE_RB_SLOT_Z0_116 + CN_H)  # 5.80 AF x 2.80 slot, open on rear +Y face
     # Rev 3.6g: r3_10 lowered 14 mm and bolts with 3 x M3x12 at (133,182), (167,182), (167,144) into side-entry 5.80 mm captive-nut slots
@@ -268,7 +225,7 @@ def build_08():
             m -= box(XC - 24.2, xx + 3.2, TK_SLOT_Y0_36D, TK_SLOT_Y0_36D + CN_H, zz - CN_AF / 2, zz + CN_AF / 2)  # open on -X edge X 126
         else:
             m -= box(xx - 3.2, XC + 24.2, TK_SLOT_Y0_36D, TK_SLOT_Y0_36D + CN_H, zz - CN_AF / 2, zz + CN_AF / 2)  # open on +X edge X 174
-    # Rev 3.8b (the builder): no top rib; full-width (48 mm) straight 45 deg lower gusset under the saddle-to-hanger block,
+    # Rev 3.8b (the designer): no top rib; full-width (48 mm) straight 45 deg lower gusset under the saddle-to-hanger block,
     # with a 7.5 mm teardrop bolt-head/wrench counterbore at (XC, Z 146) so the r3_09 rear M3 bolt still seats on Y 300.
     m += prism_yz([(H_Y1 - 0.01, 149.5 + 0.01), (311.0, 149.5 + 0.01), (H_Y1 - 0.01, 149.5 - (311.0 - H_Y1))], x0, x1)
     m -= tear_y(7.5, H_Y1, YB - 10.0, XC, max(P09_BOLT_Z))
@@ -295,7 +252,7 @@ def build_08e():
     return m
 
 TK_BOLTS = ((XC - 21.0, H_Y0 - 4.0), (XC - 16.0, H_Y0 - 4.0))      # take-up bracket screws (from the top of the arm into inserts in r3_10), left of the wire fan
-NH_HEAD_RELIEF_Y_125 = 190.4                                              # rev-update column rear face below the shelf set back from Y 192.5 for M3 socket heads on the front bolts
+NH_HEAD_RELIEF_Y_125 = 190.4                                              # : column rear face below the shelf set back from Y 192.5 for M3 socket heads on the front bolts
 NH_Y_36 = (YW + 24.0, YW + 33.0)                                    # Rev 3.6: (194.0, 203.0), behind r3_08c stem (Y 180..190) for unobstructed M3x16 entry from below
 def round_08d_top_36c(m):
     """Rev 3.6c: continuous rounded top on r3_08d, material removed only.
@@ -602,9 +559,9 @@ def build_08d():
 
     # Rev 3.6h: left-side motor notch removed; the straight left taper (X 138 -> 136) clears the motor cylinder.
 
-    # Rev 3.8f: support-free M3 captive-nut slots in yrear (-Y is print-up), tightened to 5.90 mm AF per the coupon check.
+    # Rev 3.8f (): support-free M3 captive-nut slots in yrear (-Y is print-up), tightened to 5.90 mm AF per the designer's coupon check.
     # Local sizing for FT-5 Hyper PLA (5.43 mm AF / 6.27 mm AC / 2.40 mm thick M3 nuts):
-    #   ARM_CN_AF = 5.90 mm (+0.10 over 5.80; snug fit per the coupon, 0.37 mm under 6.27 AC so nut locks firmly)
+    #   ARM_CN_AF = 5.90 mm (+0.10 over 5.80; snug fit per the designer's coupon, 0.37 mm under 6.27 AC so nut locks firmly)
     #   ARM_CN_H  = 3.00 mm (+0.20 over 2.80 for clean slide-in)
     #   ARM_CN_BORE = 3.50 mm (+0.20 over 3.30 so M3 bolts pass straight without drilling)
     # 45 deg gable roofs on all 8 nut slots remove every flat ceiling in yrear so the part prints 100% support-free.
@@ -612,7 +569,7 @@ def build_08d():
     ARM_CN_H = 3.00
     ARM_CN_BORE = 3.50
     ARM_CN_DEPTH = 3.40  # past bolt centre (+0.265 mm behind 6.27 mm AC nut corner)
-    # Rev 3.8g: nose slots only. Their across-flats direction is vertical in the yrear print, and with 0.20 mm layers
+    # Rev 3.8g (): nose slots only. Their across-flats direction is vertical in the yrear print, and with 0.20 mm layers
     # the 5.90 mm nose slots printed 6.00 mm (floor 0.05 lower, roof start 0.05 higher). Nose slots modelled at 5.80 mm AF,
     # centred on the bolt holes, print 5.80 mm (verified in G-code); 5.82..5.90 mm still print 6.00 mm. Rear slots unchanged.
     ARM_CN_AF_NOSE = 5.80
@@ -641,8 +598,8 @@ def build_08d():
             m -= prism_yz(rear_prof, x0_s, x1_s)
 
     # Nose (Z 188.0..197.4): 2.4 mm floor (Z 188.0..190.4), 3.0 mm nut slot (Z 190.4..193.4).
-    # Rev 3.8h: the builder said the nose slots printed fine without the triangular roof, so the 4 nose slots are flat
-    # rectangles again, AF 5.80. The 3.0 mm flat -Y ceiling bridges in yrear with supports off.
+    # Rev 3.8h (): the designer said the nose slots printed fine without the triangular roof, so the 4 nose slots are flat
+    # rectangles again (original pre- shape), AF 5.80. The 3.0 mm flat -Y ceiling bridges in yrear with supports off.
     # The 4 rear slots keep their 45 deg gable roofs.
     # M3x14 from r3_08c bottom Z=180 reaches Z=194.0 (blind teardrop bore top Z=195.0, vertical wall in yrear).
     z_n0 = 190.4
@@ -763,38 +720,38 @@ def build_08c():
         for xx in (XC - 7.0, XC + 7.0):
             m -= tear_z(M3, ARM_Z0 - 9, ARM_Z0 + 1, xx, y)
     m -= wire_fan(True)
-    # rev-update front nozzle-holder bolts (Y 194) sit 1.5 mm behind the column rear face (Y 192.5); an M3 socket head (dia 5.5)
+    # : front nozzle-holder bolts (Y 194) sit 1.5 mm behind the column rear face (Y 192.5); an M3 socket head (dia 5.5)
     # needs 2.75 mm. Set the column rear face back to Y 190.4 below the shelf (Z < 180), full width, so the head and a
     # straight 2.5 mm hex key have clearance. Shelf (Z 180..188), bolt holes and the printed r3_08d upper arm are unchanged.
     m -= box(XC - 13.0, XC + 13.0, NH_HEAD_RELIEF_Y_125, yc + 0.01, 90.0, ARM_Z0 - 8.0)   # only below the shelf underside Z 180
-    # rev-update (Rev 3.8w): solid lower cheek and Y adjustment slot for F4.
-    m += cheek_f4_rev()
-    m -= f4_slot_rev()
+    #  (Rev 3.8w): solid lower cheek and Y adjustment slot for F4.
+    m += cheek_f4_ld137()
+    m -= f4_slot_ld137()
     m -= cyl_x(M3, XC - 13.0, XC - 2.0, F3_Y, F3_Z)   # restore the existing F3 axle bore
     return m
 
-# rev-update (Rev 3.8u): F4 second upper pulley, same 623 V-groove pulley, M3x16 cantilever axle and M3 nut as F3.
-F4_Y_rev = 170.40           # nominal position, 8.0 deg nozzle entry
-F4_Z_rev = 145.0
-F4_SLOT_Y0_rev = 166.15     # axle centre range: front end = Rev 3.8u position
-F4_SLOT_Y1_rev = 174.00     # rear end limited by wire clearance to the column
-F4_CHEEK_FRONT_rev = 161.40 # 3.05 mm in front of the slot at its front end
-F4_CHEEK_BOT_rev = 138.0
-F4_CHEEK_BACK_rev = 190.0
-F4_CHEEK_BOT_R_rev = 4.0
-F4_CHEEK_ROOT_R_rev = 2.0
+#  (Rev 3.8u): F4 second upper pulley, same 623 V-groove pulley, M3x16 cantilever axle and M3 nut as F3.
+F4_Y_LD137 = 170.40           # nominal position, 8.0 deg nozzle entry
+F4_Z_LD137 = 145.0
+F4_SLOT_Y0_LD137 = 170.40     # Rev 3.8w2: axle centre range starts at the nominal position
+F4_SLOT_Y1_LD137 = 174.00     # rear end limited by wire clearance to the column
+F4_CHEEK_FRONT_LD137 = 166.00 # Rev 3.8w2: 2.70 mm in front of the slot at its front end
+F4_CHEEK_BOT_LD137 = 138.0
+F4_CHEEK_BACK_LD137 = 190.0
+F4_CHEEK_BOT_R_LD137 = 4.0
+F4_CHEEK_ROOT_R_LD137 = 2.0
 
-def f4_slot_rev():
-    y0, y1, z = F4_SLOT_Y0_rev, F4_SLOT_Y1_rev, F4_Z_rev
+def f4_slot_ld137():
+    y0, y1, z = F4_SLOT_Y0_LD137, F4_SLOT_Y1_LD137, F4_Z_LD137
     h = M3 / 2.0
     a, b = XC - 13.0, XC - 2.0
     return Manifold.batch_hull([cyl_x(M3, a, b, y0, z), cyl_x(M3, a, b, y1, z)])
 
-def cheek_f4_rev():
-    """Rev 3.8w solid slab. The drawn Y 168 front edge cannot contain the adjustment slot with 3 mm walls,
-    so the front edge is at Y 161.40. A tangent S blend joins it to the front of the F3 ear at (Y 168, Z 175)."""
-    yf, zb, yk = F4_CHEEK_FRONT_rev, F4_CHEEK_BOT_rev, F4_CHEEK_BACK_rev
-    rb = F4_CHEEK_BOT_R_rev
+def cheek_f4_ld137():
+    """Rev 3.8w2 solid slab with front edge Y 166.00, matching the shortened F4 slot near the designer's drawn outline.
+    A tangent S blend joins it to the front of the F3 ear at (Y 168, Z 175)."""
+    yf, zb, yk = F4_CHEEK_FRONT_LD137, F4_CHEEK_BOT_LD137, F4_CHEEK_BACK_LD137
+    rb = F4_CHEEK_BOT_R_LD137
     y3, z3 = F3_Y - 7.0, F3_Z
     p0 = np.array([y3, z3]); p1 = np.array([y3, z3 - 6.0])
     p2 = np.array([yf, z3 - 7.0]); p3 = np.array([yf, z3 - 13.0])
@@ -806,7 +763,7 @@ def cheek_f4_rev():
 
     # Concave fillet beneath the cheek where its horizontal bottom meets the curved column front.
     # Each X section follows the local front of the D column.
-    rr = F4_CHEEK_ROOT_R_rev
+    rr = F4_CHEEK_ROOT_R_LD137
     xs = list(np.linspace(XC - 12.0, XC - 2.4, 49))
     rings = []
     for x in xs:
@@ -847,14 +804,14 @@ def cheek_f4_rev():
     return slab + root
 
 def build_08f():
-    """Carriage spool cradle (Rev 3.6): locates on r3_08 saddle via 2 x 4.99x16 steel dowels
+    """Carriage spool cradle (Rev 3.6): locates on r3_08 saddle via 2 x 4.99x16 steel dowels (5.60 mm slots open toward -Y with 0.8 mm lead-in chamfers, ; old M3x14 screws removed)
     and clamps to r3_08 hanger via 2 x M3x20 horizontal tie bolts into top-drop 5.80 mm M3 captive-nut slots in the front tabs. Prints flat, no supports."""
     import shapely.geometry as sg
     yc, zc = SPOOL_YC, SPOOL_ZC
     foot = sg.Polygon([(H_Y1, PL_Z1), (352.0, PL_Z1), (352.0, PL_Z1 + 6.0), (H_Y1, PL_Z1 + 6.0)])
     web = sg.Point(yc, zc).buffer(13.5, 48).union(foot).convex_hull
     web_pts = list(web.exterior.coords)[:-1]
-    # rev-update (the builder, Dec 27): his supply spool is 45 mm wide. Inner gap widened 36 -> 51 mm (2 mm felt + 45 mm spool + 2 mm plain washer, 1 mm running clearance each side).
+    #  (the designer, Dec 27): his supply spool is 45 mm wide. Inner gap widened 36 -> 51 mm (2 mm felt + 45 mm spool + 2 mm plain washer, 1 mm running clearance each side).
     # Arms stay 6.0 thick and centred on XC: inner faces X 124.5 / 175.5, outer faces X 118.5 / 181.5. Dowels, dowel slots and rear M3x12 unchanged.
     xl0, xr1 = XC - CRADLE_HALF_W_130C, XC + CRADLE_HALF_W_130C
     m = prism_yz(web_pts, xl0, xl0 + 6.0) + prism_yz(web_pts, xr1 - 6.0, xr1)
@@ -868,28 +825,28 @@ def build_08f():
     # Rev 3.6: 4.99 x 16 mm steel dowels at (XC +-13, DOWEL_Y 303.5); 5.18 mm snug slip fit through 11.0 mm boss+tab (+ 5.0 blind in r3_08 = 16.0 mm)
     for xx in (XC - 13.0, XC + 13.0):
         m += cyl_z(9.5, PL_Z1 + 5.9, PL_Z1 + 11.0, xx, DOWEL_Y) ^ box(xx - 6.0, xx + 6.0, H_Y1, DOWEL_Y + 3.1, PL_Z1 + 5.9, PL_Z1 + 11.0)
-        # rev-update (the builder, Dec 27): slots widened to 5.60 mm (dowels only constrain) with 0.8 mm x 45 deg lead-in chamfers at the front mouths.
+        #  (the designer, Dec 27): slots widened to 5.60 mm (dowels only constrain) with 0.8 mm x 45 deg lead-in chamfers at the front mouths.
         w2 = DOWEL_SLOT_W_08F / 2
         ch = DOWEL_SLOT_CHAMFER_08F
         m -= cyl_z(DOWEL_SLOT_W_08F, PL_Z1 - 0.1, PL_Z1 + 11.1, xx, DOWEL_Y)
-        # rev-update (the builder, Dec 27): dowel bores opened into slots toward -Y (front, toward the vertical hanger plate Y 292..300).
+        #  (the designer, Dec 27): dowel bores opened into slots toward -Y (front, toward the vertical hanger plate Y 292..300).
         # The front wall was only 0.85 mm (bore front Y 300.85, tab front Y 300); the cradle now slides onto the dowels from the rear (+Y).
         m -= box(xx - w2, xx + w2, H_Y1 - 1.0, DOWEL_Y, PL_Z1 - 0.1, PL_Z1 + 11.1)
         lead = [(xx - w2 - ch, H_Y1 - 1.0), (xx + w2 + ch, H_Y1 - 1.0), (xx + w2 + ch, H_Y1), (xx + w2, H_Y1 + ch),
                 (xx - w2, H_Y1 + ch), (xx - w2 - ch, H_Y1)]
         m -= Manifold.extrude(CrossSection([_ccw(lead)]), 11.2).translate([0, 0, PL_Z1 - 0.1])
     # Rev 3.6: 2 x top-drop 5.80 mm M3 captive-nut slots (Y 307.2..310.0, open +Z) + 3.3 mm clearance bores for 2 x M3x20 from hanger front (Y 292 -> reaches Y 312.0)
-    # Rev 3.8: front tie-bolt bores and captive-nut pockets removed (the builder markup)
+    # Rev 3.8: front tie-bolt bores and captive-nut pockets removed (the designer markup)
     m -= cyl_z(M3, PL_Z1 - 0.1, PL_Z1 + CRADLE_RB_BAR_H_116 + 0.1, XC, CRADLE_RB_Y_116)   # Rev 3.8: rear-center vertical dia 3.4 clearance hole for M3x12
     m -= prism_yz([(315.0, PL_Z1 - 1.0), (345.0, PL_Z1 - 1.0), (345.0, 186.5), (330.0, 201.5), (315.0, 186.5)], XC + 17.5, xr1 + 1.0)   # pointed-arch portal over r3_08e
     return m
 
 # ================= 09 lower under-pass arm, 09b pulley, 09d flange =================
-# Rev 3.8d: the glued sleeve V puts the 0.25 mm wire centre at R 12.15 + 0.125*sqrt(2) = 12.327 from the bearing axis.
+# Rev 3.8d (): the glued sleeve V puts the 0.25 mm wire centre at R 12.15 + 0.125*sqrt(2) = 12.327 from the bearing axis.
 # Front bearing axis moved rearward so that wire centre sits on the upper nozzle line YW = 170.0 (cutting wire vertical).
 Y_BRG_SLV = YW + 12.15 + 0.125 * math.sqrt(2.0)   # 182.327 (was Y_BRG_F = 181.0)
 P09_SLOT_REAR_WALL = 2.0   # Rev 3.8d: both captive-nut slots moved 1.0 mm rearward (rear wall 3.0 -> 2.0) so the M4 scallop wall is 1.5 mm
-P09_CORNER_R_rev = 13.4   # rev-update rear-pulley channel corner fillet radius (Rev 3.8w; was R 2.0, limited by the R 11 pulley flanges)
+P09_CORNER_R_LD137 = 13.4   # : rear-pulley channel corner fillet radius (Rev 3.8w; was R 2.0, limited by the R 11 pulley flanges)
 def build_09():
     """Lower under-pass arm (Rev 3.6: 2 x 5.80 mm M3 captive-nut slots in hanger flange for 2 x M3x16 entering from r3_08 rear Y=300;
     floating hard-90 printing shelves on bottom rail, right stem rib, and fairlead replaced with 45 deg support-free transitions; prints xface)."""
@@ -929,15 +886,15 @@ def build_09():
     # Clearance scallop dia 9.0 along X through the flange (X 140..160): reaches Y 285.7, leaving 0.5 mm to the captive-nut slot (Y 286.2);
     # Z 134.5..143.5, 0.85 mm below the Z 146 slot band. Hole axis along X = vertical in the xface print, support-free.
     m -= cyl_x(9.0, xl(-10.0) - 1.0, xl(10.0) + 1.0, TK_Y + 14.0, TK_Z - 11.0)
-    # rev-update (Rev 3.8w): concave R 13.4 fillet in the rear-pulley channel corner where the channel floor (Z 4.0) meets the stem
+    #  (Rev 3.8w): concave R 13.4 fillet in the rear-pulley channel corner where the channel floor (Z 4.0) meets the stem
     # front face (Y 283.0), across the full channel X 144.7..160.0. Runs from Y 269.6 on the floor to Z 17.4 on the rear wall.
     # The earlier Rev 3.8u R 2.0 limit was a calculation error. Guides the pushed wire up around the rear pulley and fills the corner.
-    Rf = P09_CORNER_R_rev
+    Rf = P09_CORNER_R_LD137
     cy_, cz_ = STEM_Y0 - Rf, 4.0 + Rf
     arc = [(cy_ + Rf * math.cos(a), cz_ + Rf * math.sin(a)) for a in np.linspace(1.5 * math.pi, 2.0 * math.pi, 129)]
     prof = [(STEM_Y0, 4.0)] + arc
     m += prism_yz(prof, xl(-5.3), xl(10.0))
-    # rev-update (Rev 3.8v): taper the square underside ledge of the right stem rib (Z 28.0, X 151..160, from the rib front back to
+    #  (Rev 3.8v): taper the square underside ledge of the right stem rib (Z 28.0, X 151..160, from the rib front back to
     # the rear wall Y 283.0). 45 deg from vertical: from (Y 283.0, Z 28.0) on the rear wall up and forward to (Y 279.0, Z 32.0),
     # cut across X 150.9..160.1 so a wire pushed up the rear wall is guided forward and up instead of catching on the ledge.
     tc = [(STEM_Y0 + 0.01, 28.0), (STEM_Y0 - 4.0, 32.0), (STEM_Y0 - 6.0, 32.0), (STEM_Y0 - 6.0, 25.0), (STEM_Y0 + 0.01, 25.0)]
@@ -949,7 +906,7 @@ def build_09b():
     pts = [(4.2, 0), (11, 0), (11, zc - PUL_GROOVE), (10.0, zc), (11, zc + PUL_GROOVE), (11, PUL_W), (4.2, PUL_W)]
     return Manifold.revolve(CrossSection([pts]), SEG)
 
-# ---- Rev 3.8a: separate inner-race spacers; Rev 3.8c: one glued outer-race guide sleeve replaces the two retainer rings ----
+# ---- Rev 3.8a (): separate inner-race spacers; Rev 3.8c: one glued outer-race guide sleeve replaces the two retainer rings ----
 # Ceramic 608-2RS assumed 8 x 22 x 7 (r3_lib BRG_D 22.0, BRG_W 7.0); inner race OD approx 12.0 (spacers_06.py IR_OD).
 RET_RECESS = 0.30        # sleeve ends sit 0.30 mm inboard of the bearing side faces (glue squeeze-out stays off the side seals)
 SLV_LEN = 6.40           # 7.00 - 2 x 0.30
@@ -1010,11 +967,11 @@ TK_FL_Y0 = 287.0                    # flange front face: 5.8 mm behind the top-r
 TK_FL_X0, TK_FL_X1 = 162.0, 172.0   # right flange (p09 ends at X 160)
 TK_FL_Z0, TK_FL_Z1 = 138.0, 183.5   # below the supply-wire fan (Z >= 183.9)
 TK_WEB_Z0 = 158.0                   # connecting web bottom, 2.0 above r3_09 top (Z 156)
-TK_M4_BORE_38R = 4.8                # Rev 3.8r: 4 x M4 gearbox clearance holes, was 4.3
-TK_M3_BORE_38R = 3.6                # Rev 3.8r: 3 x M3 carriage mounting holes, was 3.3
-TK_BORE_38S = 20.0                 # Rev 3.8s: shaft bore, was 18.0; lets the 18 mm r3_10d spool pass through the bracket
+TK_M4_BORE_38R = 4.8                # Rev 3.8r (): 4 x M4 gearbox clearance holes, was 4.3
+TK_M3_BORE_38R = 3.6                # Rev 3.8r (): 3 x M3 carriage mounting holes, was 3.3
+TK_BORE_38S = 20.0                 # Rev 3.8s (): shaft bore, was 18.0; lets the 18 mm r3_10d spool pass through the bracket
 def build_10d():
-    """r3_10d: printable direct-drive take-up spool, 12 mm barrel, 18 mm flanges, D-bore 8.25 / flat 7.25. Prints with the -X flange on the bed."""
+    """r3_10d: printable direct-drive take-up spool, 12 mm barrel, 18 mm flanges (, was 28 / 32), D-bore 8.25 / flat 7.25. Prints with the -X flange on the bed."""
     import takeup34 as TK
     return TK.build_takeup_spool()
 
@@ -1024,8 +981,8 @@ def build_10():
     - 3 x M3x12 mounting bolts at (133, 182), (167, 182), (167, 144) into side-entry 5.80 mm captive-nut slots in r3_08 (Y 294.6..297.4).
     - All 4 M4 gearbox bolts (Y 253.2/281.2, Z 125.0/165.0) clear cleanly from +X; cradle tie-bolt notches have 45 deg roofs.
     - Prints yrear (Y 292 rear mounting flange flat on bed, -Y print-up), support-free.
-    Rev 3.8r: M4 holes dia 4.8, M3 holes dia 3.6, rear-web tie-bolt notches filled.
-    Rev 3.8s: shaft bore opened from dia 18.0 to dia 20.0 so the 18 mm r3_10d take-up spool slides straight through the bracket without removing the spool from the motor shaft. Teardrop still points -Y (print up in yrear)."""
+    Rev 3.8r (, ABS): M4 holes dia 4.8, M3 holes dia 3.6, rear-web tie-bolt notches filled.
+    Rev 3.8s (): shaft bore opened from dia 18.0 to dia 20.0 so the 18 mm r3_10d take-up spool slides straight through the bracket without removing the spool from the motor shaft. Teardrop still points -Y (print up in yrear)."""
     import shapely.geometry as sg
     r_c = 6.0
     dz_tk = TK_Z - 150.0                                              # -14.0 mm drop
@@ -1039,7 +996,7 @@ def build_10():
     m += box(TKM_XF, TKM_XP1, TK_FL_Y0, 292.0, 165.0, 175.1)         # neck joining left ear to motor plate
     m += box(TKM_XF, TK_FL_X1, TK_FL_Y0, 292.0, TK_WEB_Z0, TK_FL_Z1) # rear web (Z 158..183.5, clears r3_09 Z<=156 and wire_fan Z>=185.1)
     m += box(TK_FL_X0, TK_FL_X1, TK_FL_Y0, 292.0, TK_FL_Z0, 187.0)   # right flange (Z 138..187)
-    # Rev 3.8r: the two 6.5 x 6.5 cradle tie-bolt notches (X 139.8..146.3 and 153.7..160.2, Z 167.6..174.1, with 45 deg roofs)
+    # Rev 3.8r (): the two 6.5 x 6.5 cradle tie-bolt notches (X 139.8..146.3 and 153.7..160.2, Z 167.6..174.1, with 45 deg roofs)
     # are filled; the Rev 3.7 cradle tie bolts were removed in Rev 3.8.
     # 3 x M3 mounting holes (vertical in yrear -> clean cyl_y). Rev 3.8r: dia 3.6 (was CN_BORE 3.3) for ABS shrinkage.
     for xx, zz in TK_BOLTS_36G:
@@ -1051,7 +1008,7 @@ def build_10():
             m -= tear_x(TK_M4_BORE_38R, TKM_XF - 1, TKM_XP1 + 1, TK_Y + dy, TK_Z + dz, ay=-1.0, az=0.0)   # Rev 3.8r: dia 4.8 (was 4.3) for ABS shrinkage
             m -= tear_x(8.4, TKM_XP1 - 2.5, TKM_XP1 + 1, TK_Y + dy, TK_Z + dz, ay=-1.0, az=0.0)
     m -= wire_fan(True, mx=3.0, mz=3.0)
-    # Rev 3.8m: Rev 3.7 forward/down axle arm + printed journal removed; direct-drive take-up spool back on the +X motor shaft (Rev 3.6g r3_10).
+    # Rev 3.8m (): Rev 3.7 forward/down axle arm + printed journal removed; direct-drive take-up spool back on the +X motor shaft (Rev 3.6g r3_10).
     return m
 
 def build_15():
@@ -1130,12 +1087,12 @@ def build_16():
     m += box(21.0, 26.0, 316.3, 330.0, 35.0, 38.0)
     return m
 
-# ================= 18 outside corner bracket, rear-left base corner =================
+# ================= 18 outside corner bracket, rear-left base corner (, approved Dec 27 2026) =================
 # Frame coords: X right, Y rear, Z up, mm. Base bars Z 0..20, bar_L X 0..20, bar_Rr Y 320..340.
 # Plain full L: left leg on the bar_L outside face (X -6..0, Y 250..346), rear leg a straight uniform 6 mm wall
 # on the bar_Rr rear face (Y 340..346, X 0..52). Height 19.5 (0.5 below the bar tops). Left bolts Y 272, 302.
 # Rear bolts X 32, 48. 1.5 mm corner relief notch at the inside corner. 4 x M3x12 + sliding T-nuts.
-# Geometry is the approved v3 draft (/workspace/rev_corner_bracket/build_outside_corner_bracket_v3.py), unchanged.
+# Geometry is the approved v3 draft (project files), unchanged.
 def build_18():
     T = 6.0; H = 19.5; HOLE_D = 3.4; ZC = 10.0; r = 1.5
     m = box(-T, 0.0, 250.0, 340.0 + T, 0.0, H) + box(0.0, 52.0, 340.0, 340.0 + T, 0.0, H)
@@ -1154,7 +1111,7 @@ PARTS = [
     ("r3_04y_y_rear_end_block_trimmed_x1.stl",       build_04y, "auto", 1),
     ("r3_05_y_left_riser_bridge_x1.stl",             build_05, "yfront", 1),
     ("r3_05b_y_nut_tower_x1.stl",                    build_05b, "xface", 1),
-    ("r3_06_y_right_roller_yoke_riser_bridge_x1.stl", build_06, "yfront", 1),
+    # Rev 3.8z7: r3_06 Y idler retired; excluded from active builds.
     ("r3_07_stationary_u_table_x1.stl",              build_07, "flat", 1),
     LOCAL07B, LOCAL07C,
     ("r3_08_moving_c_frame_carriage_x1.stl",         build_08, "xface", 1),

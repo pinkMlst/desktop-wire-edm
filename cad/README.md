@@ -1,6 +1,6 @@
 # CAD Files and 3D Printing Guide
 
-All mechanical parts are generated parametrically in Python using `manifold3d`, `trimesh`, and `numpy`. The `stl/` directory contains the current, watertight, support-free print-ready meshes for Rev 3.8 (with the unified 3-board enclosure at Rev 3.8z6).
+All mechanical parts are generated parametrically in Python using `manifold3d`, `trimesh`, and `numpy`. The `stl/` directory contains the current, watertight, support-free print-ready meshes for Rev 3.8z7 assembly, r3_08c Rev 3.8w2, lower arm r3_09 Rev 3.8w, and the unified enclosure Rev 3.8z6.
 
 ## Print Material and Fastener Rules
 
@@ -22,7 +22,7 @@ All mechanical parts are generated parametrically in Python using `manifold3d`, 
 | `r3_07b_edge_clamp_bar_x2.stl` | 2 | Workpiece edge clamp bars |
 | `r3_07c_small_part_crossbar_x1.stl` | 1 | Optional crossbar for clamping small workpieces |
 | `r3_08_moving_c_frame_carriage_x1.stl` | 1 | X-axis moving C-frame carriage (MGN12H) |
-| `r3_08c_upper_nozzle_holder_x1.stl` | 1 | Upper MK8 nozzle holder with F3/F4 F693ZZ guide bearings (Rev 3.8w) |
+| `r3_08c_upper_nozzle_holder_x1.stl` | 1 | Upper MK8 nozzle holder with F3/F4 guide bearings (Rev 3.8w2, shortened F4 slot) |
 | `r3_08d_upper_arm_x1.stl` | 1 | Upper C-frame arm |
 | `r3_08e_x_nut_tower_x1.stl` | 1 | X-axis Tr8x2 anti-backlash nut tower |
 | `r3_08f_spool_cradle_x1.stl` | 1 | Supply wire spool cradle (51 mm inner gap, 5.6 mm dowel slots) |
@@ -37,9 +37,19 @@ All mechanical parts are generated parametrically in Python using `manifold3d`, 
 | `r3_17b_unified_enclosure_lid_x1.stl` | 1 | Unified 3-board ABS enclosure lid (Rev 3.8z6: PWM tabs, +12 V busbar holes) |
 | `r3_18_outside_corner_bracket_x1.stl` | 1 | Rear-left outside 2020 corner bracket |
 
-## Known-Issue Parts (`stl/known-issues/`)
+## Removed Y idler (not current CAD)
 
-- `r3_06_y_right_roller_yoke_riser_bridge_x1.stl` and `r3_06d_roller_spacer_centered_x4.stl`: Idler-side Y carriage and centered 608ZZ roller spacers. **Currently not installed** due to frame binding that twists the drive side (`r3_05`). Kept here for reference while being redesigned.
+Rev 3.8z7 removed the Y idler r3_06 from the current assembly. Its STL files, spacers, and spacer script are archived in [history/removed_y_idler_r3_06/](../history/removed_y_idler_r3_06/). The idler hardware was 2 rollers, 2 bolts, 2 nuts and 4 spacers. The rollers ran directly on the left 2020 extrusion, with no separate rail.
+
+Without the idler, the U-table is supported only by the drive side r3_05. That is a one-sided cantilever, so the table is somewhat flimsy and cutting and flushing forces twist it. See issue #1.
+
+## Other CAD folders
+
+- `prototype_thin_abs/`: thin prototype enclosure.
+- `print_plates/`: current enclosure print plates.
+- `analysis/`: clearance, stiffness, and build-check results.
+- `scripts/`: current generators plus helper and check scripts.
+- `../history/`: superseded revisions.
 
 ## Interactive 3D Viewer
 

@@ -1,0 +1,147 @@
+[
+  {
+    "file": "08_upper_mk8_nozzle_holder_x1.stl",
+    "qty": 1,
+    "orient": "side",
+    "watertight": true,
+    "winding": true,
+    "bodies": 1,
+    "extents": [
+      63.0,
+      204.1,
+      20.0
+    ],
+    "vol_cm3": 41.59,
+    "est_abs_g": 23.8,
+    "overhangs_gt8mm": [],
+    "ok": true,
+    "eng_bounds_local": [
+      [
+        -10.0,
+        142.0,
+        95.9
+      ],
+      [
+        10.0,
+        205.0,
+        300.0
+      ]
+    ]
+  },
+  {
+    "file": "08b_upper_supply_spool_holder_x1.stl",
+    "qty": 1,
+    "orient": "upside",
+    "watertight": true,
+    "winding": true,
+    "bodies": 1,
+    "extents": [
+      56.0,
+      36.0,
+      51.0
+    ],
+    "vol_cm3": 23.43,
+    "est_abs_g": 13.4,
+    "overhangs_gt8mm": [],
+    "ok": true,
+    "eng_bounds_local": [
+      [
+        -24.75,
+        195.0,
+        249.0
+      ],
+      [
+        31.25,
+        231.0,
+        300.0
+      ]
+    ]
+  },
+  {
+    "file": "09_lower_j_arm_ceramic_guide_x1.stl",
+    "qty": 1,
+    "orient": "side",
+    "watertight": true,
+    "winding": true,
+    "bodies": 1,
+    "extents": [
+      84.0,
+      118.5,
+      20.0
+    ],
+    "vol_cm3": 32.01,
+    "est_abs_g": 18.3,
+    "overhangs_gt8mm": [],
+    "ok": true,
+    "eng_bounds_local": [
+      [
+        -10.0,
+        196.0,
+        1.5
+      ],
+      [
+        10.0,
+        280.0,
+        120.0
+      ]
+    ]
+  },
+  {
+    "file": "09b_rear_abs_return_pulley_x1.stl",
+    "qty": 2,
+    "orient": "axis",
+    "watertight": true,
+    "winding": true,
+    "bodies": 1,
+    "extents": [
+      22.0,
+      22.0,
+      7.0
+    ],
+    "vol_cm3": 2.2,
+    "est_abs_g": 1.3,
+    "overhangs_gt8mm": [],
+    "ok": true,
+    "eng_bounds_local": [
+      [
+        -11.0,
+        -11.0,
+        0.0
+      ],
+      [
+        11.0,
+        11.0,
+        7.0
+      ]
+    ]
+  },
+  {
+    "file": "09d_front_bearing_retainer_flange_x2.stl",
+    "qty": 2,
+    "orient": "axis",
+    "watertight": true,
+    "winding": true,
+    "bodies": 1,
+    "extents": [
+      26.0,
+      26.0,
+      1.8
+    ],
+    "vol_cm3": 0.72,
+    "est_abs_g": 0.4,
+    "overhangs_gt8mm": [],
+    "ok": true,
+    "eng_bounds_local": [
+      [
+        -13.0,
+        -13.0,
+        0.0
+      ],
+      [
+        13.0,
+        13.0,
+        1.8
+      ]
+    ]
+  }
+]

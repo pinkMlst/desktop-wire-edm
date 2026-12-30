@@ -1,24 +1,24 @@
 """Rev 3.7 unified 3-board vertical enclosure (standalone; does not touch build_rev3.py / MANIFEST.md).
 World frame: X right, Y rear, Z up. Mounted on the REAR (+Y) faces of both rear vertical 2020 columns.
-the measured column spacing: ~110 mm clear gap, ~76-77 mm from the frame edges.
+the designer's measured column spacing: ~110 mm clear gap, ~76-77 mm from the frame edges.
   col_L = [75.0, 95.0], col_R = [205.0, 225.0]  -> gap 110.0, edge distance 75.0 (used here)
   col_L = [76.0, 96.0], col_R = [204.0, 224.0]  -> gap 108.0, edge distance 76.0 (covered by the +-3 mm horizontal mount slots)
 Boards, all with long sides vertical, side by side along X, components facing +Y (rear, toward the lid):
   Logic perfboard 70 x 50      on the -X (X motor) side
   Power perfboard 70 x 50      in the middle
-  Arduino Uno + CNC Shield V3  68.6 x 53.3 on the +X (Y motor) side, USB-B end DOWN (-Z)
+  Arduino Uno + CNC Shield V3  68.6 x 53.3 on the +X (Y motor) side, USB-B end DOWN (-Z) (: flipped 180 deg)
 Print: base with the back plate on the bed (+Y up), lid outer face on the bed. All wall openings are notches open to the rim.
 """
 import sys, math, hashlib, json
-sys.path.insert(0, ".")
+sys.path.insert(0, "project files")
 import numpy as np, trimesh
 from manifold3d import Manifold, CrossSection, JoinType
 from r3_lib import *
 
-OUTD = "./_rev37_enclosure/"
+OUTD = "project files"
 import os; os.makedirs(OUTD, exist_ok=True)
 
-# ---------------- columns (the real spacing) ----------------
+# ---------------- columns (the designer's real spacing) ----------------
 COL_L = (75.0, 95.0); COL_R = (205.0, 225.0)
 COLC = (85.0, 215.0)                 # column centre X = rear T-slot centre
 FRAME_REAR_Y = 340.0                 # rear faces of columns / beam / bar_Rr
@@ -53,15 +53,15 @@ P_B = (174.4, 176.8)                                 # partition B
 UB = (179.0, 179.0 + UNO_W)                           # uno board X 179.0 .. 232.34
 # vertical placement
 LB_Z = (67.5, 137.5)                                 # logic / power boards 70 tall
-UB_Z = (68.0, 136.58)                                # uno 68.58 tall, USB-B shell reaches ~61.7
-UNO_FLIP = True                           # rev-update Uno + CNC Shield rotated 180 deg about the bay centre (205.67, 102.29)
+UB_Z = (68.0, 136.58)                                # uno 68.58 tall, USB-B shell reaches ~61.7 (: USB-B end DOWN)
+UNO_FLIP = True                           # : Uno + CNC Shield rotated 180 deg about the bay centre (205.67, 102.29)
 USB_CX = UB[0] + 38.1                                 # USB-B centre: board y 38.1 from the y=0 edge, y=0 edge now at -X (179.0) -> 217.1
-USB_SILL_Z = 66.58                        # rev-update bottom-wall USB notch sill, mirror of the old top sill Z 138.0 about Z 102.29
-USB_W = 20.0                              # rev-update 20.0 wide so a USB-B plug hood seats straight in
-USB_FLOOR_Y = BD_Y0 - 0.2                       # rev-update notch floor reaches the board back face (PCB front 350.8, USB-B Y 350.8..361.7)
-# Rev 3.8z2: Pico micro-USB exits through the top wall (+Z), aligned with the photo.
+USB_SILL_Z = 66.58                        # : bottom-wall USB notch sill, mirror of the old top sill Z 138.0 about Z 102.29
+USB_W = 20.0                              # : 20.0 wide so a USB-B plug hood seats straight in
+USB_FLOOR_Y = BD_Y0 - 0.2                       # : notch floor reaches the board back face (PCB front 350.8, USB-B Y 350.8..361.7)
+# Rev 3.8z2: Pico micro-USB exits through the top wall (+Z), aligned with the designer's photo.
 # Viewed from the lid, the column-03 / A-X edge is toward X 65. USB centre is 15.5 mm inward from that edge;
-# the 11 mm measurement is the near side of the plug. Connector Y 360.3..363.0 (centre 361.65).
+# the designer's 11 mm measurement is the near side of the plug. Connector Y 360.3..363.0 (centre 361.65).
 PICO_CY = PERF_Y0 + 12.45
 PICO_FLOOR_Y = PICO_CY - 9.0 / 2
 PICO_PERF_EDGE_X = LB[0]
@@ -99,28 +99,28 @@ def gable_notch_top(xc, w, z_sill, y_floor):
 # ---------------- ports ----------------
 PORTS = {
     # top wall (+Z), notches open to the rim
-    "xstep":  dict(wall="top", c=70.0, w=11.0, depth=9.0, label="X stepper 4-core + take-up gearmotor 2 wires"),    # rev-update 6.5 wide for the 4-core stepper cable; rev-update inside: widened to 11.0 for the 4-core cable + 2 take-up gearmotor wires
-    "xhar":   dict(wall="top", c=150.0, w=11.5, depth=9.0, label="X carriage + spark leads: workpiece (+), nozzle (-), take-up 12 V"),   # rev-update 11.5 wide for 4 wires side by side (~10.0)
+    "xstep":  dict(wall="top", c=70.0, w=11.0, depth=9.0, label="X stepper 4-core + take-up gearmotor 2 wires"),    # : 6.5 wide for the 4-core stepper cable;  inside: widened to 11.0 for the 4-core cable + 2 take-up gearmotor wires
+    "xhar":   dict(wall="top", c=150.0, w=11.5, depth=9.0, label="X carriage + spark leads: workpiece (+), nozzle (-), take-up 12 V"),   # : 11.5 wide for 4 wires side by side (~10.0)
     # bottom wall (-Z)
-    "pwr":    dict(wall="bot", c=118.6, w=22.0, depth=9.0, label="Power entry: 12 V + pump (left of P_A) & 60 V DROK (right of P_A)"),   # rev-update merged v12_pump (X 90) + hv (X 147), centred on divider P_A
+    "pwr":    dict(wall="bot", c=118.6, w=22.0, depth=9.0, label="Power entry: 12 V + pump (left of P_A) & 60 V DROK (right of P_A)"),   # : merged v12_pump (X 90) + hv (X 147), centred on divider P_A
     "usb":    dict(wall="bot", c=USB_CX, w=USB_W, depth=USB_SILL_Z - Z0, floor=USB_FLOOR_Y, label="USB-B (Uno), plug in from below"),
     # side walls
-    "ystep":  dict(wall="right", c=122.0, w=11.0, depth=9.0, floor=RIM - 9.0, label="Y stepper 4-core + 2 limit switch pairs"),   # rev-update aligned with the Y driver motor header (about Z 121.8); was Z 86.0, 6.5 wide. Widened for future limit switches. Floor Y 372.4, 3.4 pinch gap
+    "ystep":  dict(wall="right", c=122.0, w=11.0, depth=9.0, floor=RIM - 9.0, label="Y stepper 4-core + 2 limit switch pairs"),   # : aligned with the Y driver motor header (about Z 121.8); was Z 86.0, 6.5 wide. Widened for future limit switches. Floor Y 372.4, 3.4 pinch gap
     "pico":   dict(wall="top", c=PICO_CX, w=PICO_W, depth=WALL, floor=PICO_FLOOR_Y, label="Pico micro-USB (logic, troubleshooting), merged with X stepper slot"),   # Rev 3.8z2: left wall restored; a separate 12.0 notch would overlap xstep by 1.0
 }
-PART_TOP = RIM - 12.0                    # rev-update both dividers lowered 12.0 from the rim across their full height (Y 369.4)
+PART_TOP = RIM - 12.0                    # : both dividers lowered 12.0 from the rim across their full height (Y 369.4)
 
 MOUNT_Z = (76.0, 118.0)                  # 2 bolts per column into the column rear T-slot
 MOUNT_SLOT_L = 9.4                      # 3.4 wide x 9.4 long -> +-3.0 mm X adjustment
 
 def board_holes():
-    # Rev 3.8z4: the builder measured 70 x 50 perfboard holes at 64 x 40.5 centre to centre.
+    # Rev 3.8z4: the designer measured 70 x 50 perfboard holes at 64 x 40.5 centre to centre.
     lg = [(LB[0] + 4.75, LB_Z[0] + 3.0), (LB[0] + 45.25, LB_Z[0] + 3.0), (LB[0] + 4.75, LB_Z[0] + 67.0), (LB[0] + 45.25, LB_Z[0] + 67.0)]
     pw = [(PB[0] + 4.75, LB_Z[0] + 3.0), (PB[0] + 45.25, LB_Z[0] + 3.0), (PB[0] + 4.75, LB_Z[0] + 67.0), (PB[0] + 45.25, LB_Z[0] + 67.0)]
     # Uno holes, official: (13.97, 2.54), (15.24, 50.8), (66.04, 7.62), (66.04, 35.56); local x along 68.58 (USB end x=0 -> top), local y along 53.34
     un = []
     for (hx, hy) in ((13.97, 2.54), (15.24, 50.8), (66.04, 7.62), (66.04, 35.56)):
-        if UNO_FLIP:   # rev-update 180 deg about the bay centre
+        if UNO_FLIP:   # : 180 deg about the bay centre
             un.append((UB[0] + hy, UB_Z[0] + hx))
         else:
             un.append((UB[1] - hy, UB_Z[1] - hx))
@@ -128,9 +128,9 @@ def board_holes():
 
 # Lid screws: 4 x M3 into dia 6.0 bosses tucked into the band above the boards (top wall inner face Z 145.2).
 # Logic / Power board tops sit at Z 137.5, Uno top at 136.6, USB-B shell spans X 188.2..200.2 up to Z 142.9.
-# rev-update +X boss moved 226.0 -> 234.2 so it clears the Uno barrel jack (X 218.94..228.94) by 2.26 mm;
+# : +X boss moved 226.0 -> 234.2 so it clears the Uno barrel jack (X 218.94..228.94) by 2.26 mm;
 # 183.5 -> 180.6 so the widened 20 mm USB-B notch (X 184.24..204.24) does not cut that boss (1.4 mm left).
-# rev-update fix: Logic-bay top lid screw moved 90.0 -> 81.0 so the internal PWM board fits wholly in the Logic bay
+#  fix: Logic-bay top lid screw moved 90.0 -> 81.0 so the internal PWM board fits wholly in the Logic bay
 # Rev 3.8z2: 81.0 -> 124.0, nearest clear top-band position +X of Partition A and its Z139 divider slot.
 # Rev 3.8z3: 124.0 -> 132.0 to clear the reversed PWM controller and its right retaining tab.
 # Rev 3.8z3 final: two lid screws at the top and two at the bottom, carried by the divider T-junctions.
@@ -182,14 +182,14 @@ def lid_boss(x, z):
         upper = cyl_y(LID_BOSS_D, y0 + h - 0.01, RIM, x, z, 96)
         return lower + taper + upper
     return cyl_y(LID_BOSS_D, Y_IN - 0.01, RIM, x, z, 96)
-# rev-update Uno bay vents re-centred over the flipped A4988 heatsinks (X 210.5..219.5, Z 87.5..96.5 and 106.5..115.5)
+# : Uno bay vents re-centred over the flipped A4988 heatsinks (X 210.5..219.5, Z 87.5..96.5 and 106.5..115.5)
 UNO_VENT_X = (209.0, 215.0, 221.0)
 UNO_VENT_Z = (86.0, 117.0)
 
 def build_base():
     m = box(X0, X1, Y0, RIM, Z0, Z1)
     m -= box(IX0, IX1, Y_IN, RIM + 1.0, IZ0, IZ1)
-    # partitions: rev-update lowered 12.0 mm below the rim over their full height (replaces the 8 mm jumper notches)
+    # partitions:  lowered 12.0 mm below the rim over their full height (replaces the 8 mm jumper notches)
     for (a, b) in (P_A, P_B):
         m += box(a, b, Y_IN - 0.01, PART_TOP, IZ0 - 0.01, IZ1 + 0.01)
     # board standoffs
@@ -227,7 +227,7 @@ def build_lid():
     # locating lip inside the cavity, 2.0 mm deep, 1.2 mm clearance to walls
     lip = box(IX0 + 0.3, IX1 - 0.3, RIM - 2.0, RIM + 0.01, IZ0 + 0.3, IZ1 - 0.3)
     lip -= box(IX0 + 2.3, IX1 - 2.3, RIM - 2.1, RIM + 0.1, IZ0 + 2.3, IZ1 - 2.3)
-    # rev-update partitions now stop 12.0 below the rim, so the lip runs continuously across them (no partition reliefs)
+    # : partitions now stop 12.0 below the rim, so the lip runs continuously across them (no partition reliefs)
     # lip must not block port notches or jumper notches: cut notch footprints
     for k, p in PORTS.items():
         if p["wall"] == "top":
@@ -252,10 +252,10 @@ def build_lid():
     m = add_busbar(m)
     return m
 
-# ---------------- rev-update internal 12 V stud busbar on the Logic side (-X) of the lid ----------------
+# ---------------- : internal 12 V stud busbar on the Logic side (-X) of the lid ----------------
 # Two M3 studs (+12V top, GND bottom) on the inner (-Y) face of the lid, pointing inward (-Y).
 # M3 socket-cap bolts enter from the OUTER (+Y) face; the cap heads sit in recessed counterbores under electrical tape.
-BUS_X = 74.0                # rev-update inside: moved from 90.0 toward the -X left wall to clear the internal PWM controller
+BUS_X = 74.0                #  inside: moved from 90.0 toward the -X left wall to clear the internal PWM controller
 BUS_Z_GND = 83.0            # lower post (GND)
 BUS_Z_12V = 124.0           # upper post (+12V), 41.0 centre-to-centre
 BUS_POSTS = (("+12V", BUS_Z_12V), ("GND", BUS_Z_GND))
@@ -296,7 +296,7 @@ def stats(m, name):
 def md5(p):
     return hashlib.md5(open(p, "rb").read()).hexdigest()
 
-# ---------------- rev-update modeled busbar hardware (M3x10 socket-cap bolts, 4 x 0.88 ring lugs, M3 nut per post) ----------------
+# ---------------- : modeled busbar hardware (M3x10 socket-cap bolts, 4 x 0.88 ring lugs, M3 nut per post) ----------------
 def _hex_y(af, y0, y1, x, z):
     R = af / math.sqrt(3.0)
     pts = [(x + R * math.cos(math.radians(30 + 60 * i)), z + R * math.sin(math.radians(30 + 60 * i))) for i in range(6)]
@@ -336,7 +336,7 @@ def busbar_hardware(bolt_len=10.0, n_terms=4):
         out["bus_nut_" + tag] = (nut, "#adb5bd", "M3 nut (2.25 thick) on the %s stud" % nm)
     return out
 
-# ---------------- rev-update lid-clamped strain relief pinch tabs + internal zip-tie anchor posts ----------------
+# ---------------- : lid-clamped strain relief pinch tabs + internal zip-tie anchor posts ----------------
 # Lid prints outer face on the bed (-Y up in print): tabs grow straight up from the lid inner face (Y 381.4).
 # Base prints back plate on the bed (+Y up): posts grow straight up from the back plate inner face (Y 343.2).
 TAB_SIDE_CLR = 0.3        # tab side clearance inside the base notch
@@ -446,17 +446,17 @@ def build_base():
         m += p
     return m
 
-# ---------------- rev-update inside: PWM controller inside the Logic bay, pot shaft up through the top wall ----------------
-# the builder: PWM 16 mm thick; pot bushing dia 6.8, only 5 mm of thread; nut + washer 2.4 mm; washer dia 11.4.
+# ----------------  inside: PWM controller inside the Logic bay, pot shaft up through the top wall ----------------
+# the designer: PWM 16 mm thick; pot bushing dia 6.8, only 5 mm of thread; nut + washer 2.4 mm; washer dia 11.4.
 # Board flat and parallel to the Logic board, component side toward the lid (+Y) so the terminal screws are reachable with the lid off.
 # Potentiometer (side-entry, shaft in the board plane) points +Z through the top wall of the base.
 # Rev 3.8q fix: the whole board stays inside the Logic bay (X 62.8..117.4) and partition A is not cut.
-#   the photo: pot near one edge of the ~28 mm wide board, about 8 mm from that edge; with the pot pointing +Z and
+#   the designer's photo: pot near one edge of the ~28 mm wide board, about 8 mm from that edge; with the pot pointing +Z and
 #   components facing the lid (+Y) that edge is the +X edge. Board X 86.5..114.5, pot axis X 106.5 (8.0 from the +X edge).
 #   The Logic-bay top lid screw and its dia 6 boss moved from X 90 to X 81 (boss X 78.0..84.0), 2.5 mm from the board edge 86.5.
 # Pot axis Y 372.6: 16 mm envelope Y 364.6..380.6 (0.8 to lid inner face 381.4). Washer recess dia 12.4 reaches Y 378.8,
 #   leaving a 2.6 mm rim to the base rim Y 381.4.
-# Rev 3.8z3: the measurements, knob axis fixed. Board 27.0 across X, about 12.0 through Y.
+# Rev 3.8z3: the designer's measurements, knob axis fixed. Board 27.0 across X, about 12.0 through Y.
 # Normal orientation A: X 88.5..115.5; rotated 180 degrees about the knob axis, B: X 97.5..124.5.
 # PWM_X0/X1 and PWM_Y0/Y1 now describe the pocket including 0.5 clearance on every side.
 PWM_X = 106.5
@@ -526,7 +526,7 @@ def pwm_hardware(flipped=False):
     pcb_y0 = PWM_Y - PWM_BACK
     pcb_y1 = pcb_y0 + 1.6
     out["pwm_pcb"] = (box(x0, x1, pcb_y0, pcb_y1, PWM_PCB_Z0, PWM_TOP_Z), "#c92a2a",
-                      "PWM speed controller PCB, 27.0 mm wide from the measurements; length and PCB position estimated")
+                      "PWM speed controller PCB, 27.0 mm wide from the designer's measurements; length and PCB position estimated")
     out["pwm_solder"] = (box(x0 + 0.5, x1 - 0.5, pcb_y0 - PWM_SOLDER, pcb_y0, PWM_PCB_Z0 + 0.5, PWM_TOP_Z - 0.5),
                          "#a8adb2", "PWM underside solder and lead allowance, 2.5 mm")
     comps = box(PWM_X - 5.0, PWM_X + 5.0, pcb_y1, PWM_Y + 3.4, PWM_TOP_Z - 13.0, PWM_TOP_Z)
@@ -561,7 +561,7 @@ def build_lid():
     m = pwm_lid_features(m)
     return m
 
-# ---------------- rev-update wire-routing slots in both bay dividers ----------------
+# ---------------- : wire-routing slots in both bay dividers ----------------
 # Slots are open at the lid-side (+Y) edge and run down to the back plate floor (Y 343.2).
 # Each entry: (centre Z, minimum clear width). Several wires can also stack from the back plate upward.
 # 3.0 mm: 22-26 AWG signal wires; 3.5 mm: 18 AWG and small pairs; 4.0 mm: twisted pairs and larger bundles.
@@ -792,7 +792,7 @@ if __name__ == "__main__":
     pb_ = OUTD + "r3_17a_unified_enclosure_base_x1.stl"
     pl_ = OUTD + "r3_17b_unified_enclosure_lid_x1.stl"
     to_tm(base).export(pb_); to_tm(lid).export(pl_)
-    # rev-update inside: external r3_17c PWM housing removed (archived), no longer exported
+    #  inside: external r3_17c PWM housing removed (archived), no longer exported
     rep = dict(base=stats(base, "r3_17a"), lid=stats(lid, "r3_17b"))
     rep["base"]["md5"] = md5(pb_); rep["lid"]["md5"] = md5(pl_)
     rep["usb_cx"] = USB_CX; rep["uno_holes"] = board_holes()[2]

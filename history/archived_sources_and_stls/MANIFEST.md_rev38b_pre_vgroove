@@ -1,0 +1,459 @@
+## Rev 3.7 (Dec 26 2026): 4:1 printed gear reducer for the wire take-up
+the designer asked for more granular, stall-free wire-feed control from the 12V 60 RPM 5840-31ZY and the HiLetgo 5A PWM. A parallel printed spur stage now sits between the motor shaft and the take-up spool.
+
+### Gear stage
+- Ratio 4:1: 12T pinion `r3_10b` driving 48T geared spool `r3_10c`. Module 1.5 mm, 20 deg pressure angle, true involute flanks. Total circumferential backlash 0.28 mm (tooth thinning shared by both gears). Minimum mesh gap 0.12 mm, zero overlap.
+- Pitch diameters 18.0 / 72.0 mm, tip diameters 21.0 / 75.0 mm, root diameters 14.25 / 69.75 mm. Centre distance 45.0 mm.
+- Motor and r3_10 stay in place (pinion axis Y 267.2, Z 136.0). The driven axis is 225 deg from the pinion (down and forward) at Y 235.38, Z 104.18. A 48T gear straight forward would hit r3_08c; the down-forward position clears r3_09 by 4.97 mm and r3_08c by 5.43 mm.
+- `r3_10b_takeup_pinion_x1.stl`: 12T gear X 140.6..145.4 plus retention collar to X 150.6 (shaft tip 151.5). D-bore 8.25 mm with flat at 7.25 mm (0.25 mm print clearance on the 8 mm D-shaft, 7.0 mm across flat). Held by snug press fit on the D-flat; the hub is too small for a captive nut, so no set screw. Prints flat (axis along Z), support-free.
+- `r3_10c_takeup_geared_spool_x1.stl`: one piece. The 48T gear face is the -X flange (X 140.6..145.4), spool barrel 28.0 mm OD, groove X 145.4..153.9 (8.5 mm wide, centred at X 149.65, inside the return-wire plane X 146..150), then a 45 deg tapered +X lip to OD 32.4 at X 156.1. Bore 6.5 mm on the 6.0 mm printed journal (0.25 mm radial running clearance). Prints `xface` (gear -X face on bed), support-free.
+
+### Axle on r3_10
+- `r3_10_worm_takeup_bracket_x1.stl` gains a forward/down arm (from Y 222, down to Z 96.2) ending in an R 8.0 axle boss, plus a stationary printed journal dia 6.0 from X 139.6 to X 156.5.
+- Axle hardware, all already on hand: 1 x M3x20 bolt from +X through the journal, threaded into 1 x M3 captive nut (5.80 mm slot, side entry from -Y, slot X 135.6..138.4) in the arm. Bolt tip reaches X 136.5, about 1.9 mm into the nut. Nothing threads into plastic. No new purchases.
+- The 3-bolt triangle mount to r3_08 (133, 182), (167, 182), (167, 144) and the 4 x M4 motor holes are unchanged. Prints `yrear`, support-free.
+
+### Wire path and speeds
+- The return wire leaves the rear pulley (centre Y 271.2, Z 16.5) at about (Y 279.2, Z 22.5) and runs straight on the internal tangent to the 28 mm spool core, arriving near (Y 224.2, Z 95.8). Clearance to r3_09 on that straight run is over 3.5 mm; the minimum wire-to-r3_09 gap of 1.48 mm is on the unchanged lower under-pass (old vertical run was 1.18 mm).
+- Speeds on the 28 mm core, assuming motor RPM scales with PWM: 40% PWM (24 RPM motor, 6.0 RPM spool) 8.8 mm/s; 70% (42 / 10.5 RPM) 15.4 mm/s; 100% (60 / 15 RPM) 22.0 mm/s. As wire builds on the spool the speed rises, same as before.
+
+### Files
+- `r3_10_worm_takeup_bracket_x1.stl`: engineering bounds X 128.0..172.0, Y 222.0..292.0, Z 96.18..187.0. Volume 23.688 cm3. MD5 `b646da16faf10bed96322a259eea5945`. `yrear`, watertight, single body, `check_overhangs == []`. Print extents 44.0 x 90.8 x 70.0.
+- `r3_10b_takeup_pinion_x1.stl`: engineering bounds X 140.6..150.6, Y 256.97..277.43, Z 125.77..146.23. Volume 1.333 cm3. MD5 `e21878136b4dc867de68c6734cbd42af`. `flat`, watertight, single body, `check_overhangs == []`. Print extents 10.0 x 20.5 x 20.5.
+- `r3_10c_takeup_geared_spool_x1.stl`: engineering bounds X 140.6..156.1, Y 197.93..272.83, Z 66.73..141.63. Volume 25.595 cm3. MD5 `6dc83a9cf973478b7140d84b5a90b84d`. `xface`, watertight, single body, `check_overhangs == []`. Print extents 74.9 x 74.9 x 15.5.
+- New module `gears37.py` (involute generator, pinion, geared spool, axle arm, return-wire tangent). `build_rev3.py` builds r3_10 with the arm and exports r3_10b and r3_10c. `takeup34.py` replaces `spool_take` with `pinion_take`, `gspool_take`, `axle_bolt`, `axle_nut`. `scene_rev3.py` routes the return wire to the new spool.
+- Collisions involving r3_10, r3_10b, r3_10c, motor_take, shaft_take, the axle bolt/nut and the return wire: 0 on plate (198 items) and small (195 items), and 0 across X travel -70..+70 mm. The only overlaps are the return wire inside the pulley and bearing it wraps (p09b 6.28 mm3, brg_front 2.88 mm3), which is the intended wrap contact, plus the pinion on its own shaft.
+- Clearances: pinion to r3_10 plate 1.0 mm, spool to journal 0.25 mm radial, spool to p09 4.97 mm, spool to r3_08c 5.43 mm.
+- Preview: `_rev37/rev37_geared_takeup.png`.
+- Viewers: offline HTML, X-Gantry page and master assembly page updated with p10, the pinion, geared spool, axle bolt and nut, and the new return wire. Master `META.wires = []`.
+- Archived before this change with suffix `_pre_rev37`: `r3_10_worm_takeup_bracket_x1.stl`, `build_rev3.py`, `scene_rev3.py`, `takeup34.py`, `MANIFEST.md`, `wire_edm_rev35_x_gantry_viewer.html`, and both Canvas TSX snapshots.
+
+## Rev 3.6j (Dec 25 2026): r3_08c nozzle holder rebuilt solid, no pinched neck
+the designer noted the Rev 3.6i nozzle holder was held by about a layer of filament. The Rev 3.6i nose trim had cut the lower nozzle boss and the pulley cheek back to the R 12 nose semicircle, leaving a thin sliver just behind the tip (at Y 180.6 the boss spanned only X 148.42..151.58). The previous STL is archived as `_archive/r3_08c_upper_nozzle_holder_x1_rev36i_pre_rev36j.stl`.
+
+- `r3_08c` is rebuilt additively: solid D-column (R 12.0 semicircle centred at Y 192.5, Z 98..188), top mating shelf X 138..162, Y 192.5..207.5, Z 180..188 matching the r3_08d nose, full-width lower nozzle boss (X 138..162, Y 164..192.5, Z 98..103.5, rounded front), and left pulley cheek (X 138..147.6) running from the R 7.0 pulley nose back to Y 192.5. No plan trim at Y 180.5.
+- Kept: MK8 press-fit hex pocket 6.18 mm AF x 3.0 mm deep in the 5.5 mm boss, 6.0 mm bore, convex top arc from (Y 180.5, Z 188) into the R 7 pulley ear, concave R 2.5 underside fillet, 4 top bolt holes, F3 axle bore, supply-wire slot and fan.
+- Cross-section at Y 180.5: lower boss (Z 98..103.5) area 132.00 mm2, X 138.00..162.00 (24.00 mm wide). Pulley cheek (Z 168..185) area 163.20 mm2, X 138.00..147.60 (9.60 mm wide). Whole-part section at Y 180.5 is 356.2 mm2, the minimum between Y 180.5 and 192.5.
+- `r3_08c_upper_nozzle_holder_x1.stl`: engineering bounds X 138.0..162.0, Y 164.0..207.5, Z 98.0..188.0. Volume 26.471 cm3. MD5 `f1dad5bd8450ce59cc580397c8699381`. Prints `xface`, watertight, single body, `check_overhangs == []`. Print extents 43.5 x 90.0 x 24.0.
+- Clearances to r3_08c: F3 pulley 0.400 mm, supply wire 1.400 mm, cut wire 2.600 mm. Overlap with F3 bolt, F3 nut, F3 pulley, supply wire and cut wire: 0.
+- Collisions involving r3_08c or r3_08d: 0 on plate (195 items) and small (192 items).
+- r3_08d unchanged (MD5 `d74a3e1bc1746b763e9a543498f73b72`).
+- Preview: `_rev36j/rev36j_r3_08c_solid.png`.
+- Viewers: offline HTML, X-Gantry page and master assembly page updated with p08c. Master `META.wires = []`.
+
+## Rev 3.6i fix (Dec 25 2026): straight tangent arm nose, rooted pulley cheek
+Archived the rejected Rev 3.6i files in `_archive/` with suffix `_rev36i_pre_fix`. This fix replaces that rejected preview.
+
+- `r3_08d`: the top ramp is one straight line from the rear flange (Y 292, Z 228), slope 0.225055, until it is tangent to the front nose crown. The horizontal plateau and S-wave from the earlier C1 blend are gone. The 3-sided rounded nose and the Rev 3.6h plan taper are unchanged.
+- `r3_08c`: the R 12.0 mm nose trim stays on the top mating shelf and the exposed right corner. The left pulley cheek is restored up to Y 180.55 so the cheek root is not sliced at Y 180.5. The vertical stem and lower nozzle boss stay joined through the tip. The shelf gap between the cheek and the nose is bridged on the -X side of the supply wire.
+- `r3_08c`: the pulley-ear top is one convex arc from (Y 180.5, Z 188) to the front-top of the R 7.0 mm pulley circle. The concave R 2.5 mm underside fillet at Z 166 is kept.
+
+- `r3_08d_upper_arm_x1.stl`: engineering bounds X 126.0..174.0, Y 180.5..292.0, Z 188.0..228.0. Volume 70.652 cm3. MD5 `d74a3e1bc1746b763e9a543498f73b72`. Prints `yrear`, watertight, single body, `check_overhangs == []`. Print extents 48.0 x 40.0 x 111.5.
+- `r3_08c_upper_nozzle_holder_x1.stl`: engineering bounds X 138.0..162.0, Y 164.0..207.5, Z 98.0..188.0. Volume 21.109 cm3. MD5 `368383dffa765ce94ad32a24e6cd380c`. Prints `xface`, watertight, single body, `check_overhangs == []`. Print extents 43.5 x 90.0 x 24.0.
+- Clearances: F3 pulley to r3_08c 0.050 mm, supply wire to r3_08c 0.555 mm, cut wire to r3_08c 2.600 mm, take-up motor to r3_08d 2.219 mm. F3 bolt overlap with r3_08c 0. Supply wire overlap with r3_08c 0.
+- Collisions involving r3_08c or r3_08d: 0 on plate (195 items) and small (192 items).
+- Preview: `_rev36i/rev36i_r3_08d_08c.png`.
+- Viewers: offline HTML, X-Gantry page, and master assembly page updated with p08c and p08d. Master `META.wires = []`.
+
+## Rev 3.6i (Dec 25 2026): r3_08d nose blend and r3_08c rounded nose, pulley arc, underside fillet
+Archived before this change in `_archive/` (suffix `_rev36h_pre_rev36i`): `r3_08d_upper_arm_x1.stl`, `r3_08c_upper_nozzle_holder_x1.stl`, `build_rev3.py`, `MANIFEST.md`, and `wire_edm_rev35_x_gantry_viewer.html`.
+
+### Change
+- `r3_08d`: the straight top ramp now leaves the nose crown at Y 192.5 with zero slope and joins the straight ramp at Y 220.5 with matching slope, so the convex kink at the nose seam is gone. The 3-sided rounded nose and the Rev 3.6h straight plan taper are unchanged.
+- `r3_08c`: the front upper body is clipped in plan to the R 12.0 mm nose semicircle mirrored across the tip Y 180.5, so the square corners at X 138 and X 162 no longer poke past the blue nose. A short neck below Z 166 keeps the part one body through the tip, clear of the F3 pulley.
+- `r3_08c`: the sharp top step above the pulley ear is replaced by one convex curve from Z 188 into the ear crown, tangent at both ends.
+- `r3_08c`: the sharp notch under the pulley ear is replaced by a concave R 2.5 mm fillet tangent to the underside slope and the cheek rear face. The small rectangular gap at Y 179.9..180.0, Z 166.3..166.5 is closed.
+- The 4 top bolt holes stay open.
+
+### Result
+- `r3_08d_upper_arm_x1.stl`: engineering bounds X 126.0..174.0, Y 180.5..292.0, Z 188.0..228.0. Volume 69.849 cm3. MD5 `c11a9c853e86e367d83909058e1cacd1`. Prints `yrear`, watertight, single body, `check_overhangs == []`. Print extents 48.0 x 40.0 x 111.5.
+- `r3_08c_upper_nozzle_holder_x1.stl`: engineering bounds X 138.0..162.0, Y 164.0..207.5, Z 97.5..188.0. Volume 19.727 cm3, down from 26.567 cm3 in Rev 3.6h. MD5 `61a8beb6fe313f0e7cd2d6854adace03`. Prints `xface`, watertight, single body, `check_overhangs == []`. Print extents 43.5 x 90.5 x 24.0.
+- Clearances: F3 pulley to r3_08c 0.050 mm, F3 bolt 0.200 mm, supply wire 1.171 mm, cut wire 2.600 mm. Take-up motor to r3_08d 2.219 mm. Wire fan to r3_08d 2.111 mm. All overlaps 0.
+- Collisions involving r3_08c or r3_08d: 0 on plate (195 items) and small (192 items).
+- Rear flange captive-nut region of r3_08d is unchanged from Rev 3.6h (960 sample points identical).
+- Preview: `_rev36i/rev36i_r3_08d_08c.png`.
+- Viewers: offline HTML, X-Gantry page, and master assembly page updated with p08c and p08d. Master `META.wires = []`.
+
+## Rev 3.6h (Dec 25 2026): r3_08d straight plan taper from the nose to the rear flange
+Archived before this change in `_archive/` (suffix `_rev36g_pre_rev36h`): `r3_08d_upper_arm_x1.stl`, `build_rev3.py`, `scene_rev3.py`, `MANIFEST.md`, `wire_edm_rev35_x_gantry_viewer.html`, and both Canvas TSX snapshots. Only `r3_08d` geometry changed.
+
+### Change
+- Replaced the stepped shoulder at Y 205..213 and the left motor-notch jog at Y 244..250 with one straight plan taper on each side, from the R 12.0 mm nose tangents at Y 192.5 to the rear flange front at Y 284.0.
+- Left (-X): X 138.0 at Y 192.5 to X 136.0 at Y 284.0.
+- Right (+X): X 162.0 at Y 192.5 to X 170.0 at Y 284.0.
+- The vertical-side + elliptical-arch cross-section is carried along this asymmetric width. The 3-sided nose dome, the match to r3_08c, the unstepped top ramp, the upward bottom taper, and all 8 M3x14 captive-nut slots are unchanged.
+- Rear flange stays X 126..174, Y 283.5..292.
+
+### Result
+- `r3_08d_upper_arm_x1.stl`: engineering bounds X 126.0..174.0, Y 180.5..292.0, Z 188.0..228.0. Volume 70.15 cm3, down 11.61 cm3 (-14.2%) from Rev 3.6g 81.76 cm3. MD5 `4fcc1c3322b364aa969dddf490e771b5`. Prints `yrear`, watertight, single body, `check_overhangs == []`.
+- Motor cylinder clearance: left edge X 136.72 at Y 251.7 and X 136.03 at Y 282.7, motor cylinder X max 134.15. Minimum 3D gap to `motor_take` 2.22 mm.
+- Wire-fan minimum gap 2.11 mm, overlap 0.
+- p08d collisions: 0 on plate (195 items) and small (192 items). All 8 M3x14 bolts have 0 overlap with the arm.
+- Nose slots remain side-open. Floor wall from outer edge to bolt bore is about 3.4 mm. Rear slot front wall 3.3 mm to the slot, blind-bore front wall 2.0 mm, rear wall 2.4 mm.
+
+## Rev 3.6g (Dec 25 2026): Annotated CAD Edits (Seamless 3-Sided r3_08d Nose, Unstepped Tapered Arm, Matched r3_08c + Press-Fit MK8 Boss, Lowered r3_10 + 3rd M3 Screw)
+Archived before this change in `_archive/` (suffix `_rev36f_pre_rev36g`): `build_rev3.py`, `scene_rev3.py`, `takeup34.py`, `r3_lib.py`, `MANIFEST.md`, `wire_edm_rev35_x_gantry_viewer.html`, `xgantry_page_rev36f_pre_rev36g.tsx`, `master_page_rev36f_pre_rev36g.tsx`, and the 5 modified STLs (`r3_08`, `r3_08c`, `r3_08d`, `r3_09`, `r3_10`). Unmodified parts (`r3_05`, `r3_05b`, `r3_06`, `r3_07`, `r3_07b`, `r3_08e`, coupon) were left untouched.
+
+### Part & Joint Changes
+1. **`r3_08d` (Upper Arm, prints `yrear`):**
+   - **Seamless 3-sided nose dome:** Front nose (`Y <= 192.5`, front tip `Y = 180.5`) half-revolved from the exact vertical-side (`Z 188.0..197.4`, `r = 12.0 mm`) + elliptical-arch (`Z 197.4..205.15`) cross-section on all 3 sides (`-X`, `+X`, `-Y`) with zero transition step.
+   - **Unstepped top ramp & straight upward bottom taper:** Top shoulder `h(y)` ramps linearly `197.4 -> 224.5` and crown `c(y)` ramps linearly `205.15 -> 228.0` from `Y = 192.5` to `292.0`. Bottom tapers straight upward from `(Y 207.5, Z 188.0)` to `(Y 292.0, Z 200.6)` (above `wire_fan` `Z <= 200.40`), eliminating the hanging rear-bottom corner and the wire-tunnel bolt row (`Z = 194`).
+   - **Compact M3x14 captive-nut stack-ups:** 4 x M3x14 rear flange bolts (`dx = +-16`, `Z = 206, 218`; `2.4 mm` rear wall, `2.80 mm` slot `Y 286.8..289.6`, `2.0 mm` front wall in `8.5 mm` flange) and 4 x M3x14 nose bolts (`dx = +-7`, `Y = 194, 203`; `2.4 mm` floor, `2.80 mm` slot `Z 190.4..193.2`, blind bore top `Z 195.0`).
+2. **`r3_08c` (Upper Nozzle / Pulley Holder, prints `xface`):**
+   - **Matched top mating profile:** Top plate (`Z 180..188`, `X = XC +- 12`) matches `r3_08d`'s exact semicircular nose (`R = 12.0` at `Y = 192.5`, front tip `Y = 180.5`, `+0.5 mm` clear of F3 pulley) with flush `X = 138..162` stem.
+   - **Rounded F3 pulley holder nose:** `R = 7.0 mm` circular nose centered on the F3 axle (`Y = 175, Z = 175`), support-free in `xface`.
+   - **Press-fit MK8 nozzle boss:** Caliper-measured MK8 (`13.50 mm` OAL, `5.98 mm` hex AF, `5.5 mm` tip cone, `3.0 mm` hex, `5.0 mm` M6x1.0 thread; `NOZ_TIP_Z = 95.0`, `LEDGE_Z = 100.5`). Boss is `5.5 mm` tall (`Z 98.0..103.5`): `2.5 mm` seat ring (`6.0 mm` cone clearance bore) + `3.0 mm` tight `6.18 mm` AF hex press-fit pocket (`+0.20 mm` interference fit on `5.98 mm` brass hex, apexes along `+-X` for support-free `xface`). Leaves full **`5.0 mm`** M6 thread (`Z 103.5..108.5`) exposed above the boss for the `-` EDM ring terminal (`0.8 mm`) + M6 washer (`1.0 mm`) + M6 thin nut (`3.2 mm`).
+3. **`r3_10`, `r3_08`, & `r3_09` (Lowered Take-Up Mount + 3rd M3 Screw):**
+   - Lowered entire `r3_10` motor mount + 5840-31ZY gearbox + take-up spool by **`14.0 mm`** (`TK_Z: 150.0 -> 136.0`; gearbox top `Z 174.0`, bottom `Z 116.0` = `+13.2 mm` above `RIM_TOP_Z 102.8`; spool bottom `Z 122.0` = `+2.0 mm` above `r3_09` fairlead `Z 120.0`).
+   - Added **3rd M3x12 bolt** on upper-left corner of `r3_08` at **`(X 133.0, Z 182.0)`** opposite `(167.0, 182.0)` and `(167.0, 144.0)` (`34 x 38 mm` triangle, all 3 into side-entry `5.80 mm` captive-nut slots in `r3_08` at `Y 294.6..297.4`), zero bolt-head interference (`+5.25 mm` above gearbox top, `+6.5 mm` behind motor cylinder).
+   - Shifted `r3_09` lower hanger bolt `Z 126 -> 115` (`P09_BOLT_Z = (115.0, 146.0)`) and shifted `r3_09` `9.0 mm` M4 scallop to `Z = 125.0` (`2.6 mm` clear of `Z 115` slot) so all 4 M4 gearbox bolts clear cleanly from `+X`.
+   - `r3_10` now prints `yrear` (rear flange flat on bed, teardropped X bores, 45 deg roofs on cradle-tie bolt notches), support-free.
+
+### Modified STLs & Verification (all watertight, consistent winding, 1 body, `ovh=[]`, 0 collisions across plate & small + all fasteners)
+| STL | Orient | Extents (mm) | Vol (cm3) | Tris | MD5 |
+|---|---|---:|---:|---:|---|
+| `r3_08_moving_c_frame_carriage_x1.stl` | `xface` | `57.0 x 124.0 x 48.0` | 66.91 | 6,256 | `02bd2ed7b97396ac99c15bf4554cb22b` |
+| `r3_08c_upper_nozzle_holder_x1.stl` | `xface` | `43.5 x 90.0 x 24.0` | 26.57 | 3,072 | `62c4d930ff1a7a34de5275db2bdb1641` |
+| `r3_08d_upper_arm_x1.stl` | `yrear` | `48.0 x 40.0 x 111.5` | 81.76 | 20,996 | `53fe40ae6d27fe5562dffcd6672e2f10` |
+| `r3_09_lower_underpass_arm_x1.stl` | `xface` | `121.0 x 154.5 x 20.0` | 36.29 | 3,508 | `40a2fa300dc1b700cfaca1afbe59b6a0` |
+| `r3_10_worm_takeup_bracket_x1.stl` | `yrear` | `44.0 x 69.5 x 46.0` | 17.18 | 4,412 | `8b245412842d7638d147e9a090349456` |
+
+## Rev 3.6 (Dec 24 2026): Full Structural 5.80 mm M3 Captive-Nut Audit & X-Gantry Redesign
+Archived before this change (suffix `_rev35f_pre_rev36`): `build_rev3.py`, `scene_rev3.py`, `MANIFEST.md`, `wire_edm_rev35_x_gantry_viewer.html`, `xgantry_page_rev35f_pre_rev36.tsx`, `master_page_rev35f_pre_rev36.tsx`, and all 9 modified STLs (`r3_05`, `r3_06`, `r3_08`, `r3_08c`, `r3_08d`, `r3_08f`, `r3_09`, `r3_09d`, `r3_10`).
+
+### Engineering Rules Enforced
+- **Zero bolts threading into plastic on structural joints.** Every structural printed joint uses M3 captive hex nuts: `5.80 mm` slot width across flats (calibrated on FT-5 Hyper PLA coupon for 5.43 mm AF / 6.27 mm AC / 2.4 mm thick M3 nuts), `2.80 mm` slot height, `3.3 mm` bolt clearance bore.
+- **Max M3 bolt length <= 20 mm** across every structural joint, with full `>= 2.4 mm` nut engagement.
+- **100% support-free Hyper PLA printability**, watertight single-body meshes, zero assembly collisions (195 scene items + 34 fastener/nut/dowel solids checked -> 0 collisions).
+
+### Part & Joint Changes
+1. **`r3_05` & `r3_06` (Y-carriages):** Bumped all 4 U-table leg M3 captive-nut slots from `5.60 mm` to `5.80 mm` (fits M3x16 or M3x20; stackup 11.4 mm to nut top). Audited `r3_05` <-> `r3_05b` and `r3_08` <-> `r3_08e`: both nut brackets share the steel MGN12H carriage block bolts (M3x12 directly into steel MGN12H, 3+6=9 mm plastic stackup) and bolt to the brass T8 flange (M3x10 into brass/nuts); zero plastic threading.
+2. **`r3_08d` (Upper Arm) & `r3_08c` (Nozzle Holder) & `r3_08` (C-frame Carriage):**
+   - Added 6 x `5.80 mm` side-entry M3 captive-nut slots in `r3_08d` rear flange (Y 286.2..289.0) for `r3_08` hanger bolts (6 x M3x16 entering from `r3_08` rear Y=300; stackup 8+3+2.4 = 13.4 mm, ends flush at Y=284).
+   - Added 4 x `5.80 mm` side-entry M3 captive-nut slots in `r3_08d` (Z 192.0..194.8) for `r3_08c` nozzle holder bolts (4 x M3x16 entering from below `r3_08c` at Z=180; stackup 8+4+2.4 = 14.4 mm). Shifted nozzle-holder bolt row to `Y = 194.0, 203.0` (extended `r3_08c` top plate to Y=207.5) so all 4 bolts sit cleanly behind the `r3_08c` stem (Y 180..190) with unobstructed tool access from below.
+   - Kept `r3_08c` solid single-nozzle (no upper guide nozzle boss, no stem pockets; MK8 M6 shank boss wall clear for M6 ring terminal + M6 nut).
+3. **`r3_09` (Lower Underpass Arm) <-> `r3_08`:**
+   - Added 2 x `5.80 mm` M3 captive-nut slots in `r3_09` flange (Y 286.2..289.0, open on `+X` print-up face -> zero overhang) for 2 x M3x16 entering from `r3_08` rear Y=300 (stackup 8+3+2.4 = 13.4 mm, flush at Y=284, 2.8 mm clear of return wire at Y=281.2).
+   - Eliminated all floating hard-90 printing shelves in `xface` orientation: replaced bottom rail with 45 deg chamfered stiffening rail (X 157..160, Z 4..7), added 45 deg ramp to right vertical stem rib (X 151..155, 2.8 mm clear of wire), and added 45 deg ramp on fairlead `-X` side.
+4. **`r3_10` (Worm Take-Up Motor Bracket ,  clean redesign from scratch):**
+   - Compact rounded-corner silhouette (R6 corners, Y 246..292, Z 131.5..186.5, X 134..139.6) bearing flush full-height against `r3_08` hanger (Y=292).
+   - Integrated rear mounting flange (X 134..159.5, Y 284..292, Z 173.8..182.2) with R4 concave plate-to-flange fillet and R3.5 corner rounding; removed awkward floating sharp gusset.
+   - 2 x M3x16 through-bolts into 5.80 mm AF x 2.80 mm deep recessed hex captive-nut pockets on `r3_08` rear face (Y 297.2..300.0; stackup 8+5.2+2.4 = 15.6 mm). Round 8.4 x 2.5 mm M4 button-head counterbores preserved. Prints `xface`, 100% support-free.
+5. **`r3_09d` (Ceramic 608-2RS Bearing Retainer Flanges x2):**
+   - Dedicated integral `8.2 mm ID x 11.5 mm OD` inner-race spacer boss (Z 0..1.80, 0.50 mm proud of the 1.30 mm web) so the M8 bolt clamps strictly against the stationary inner race with 0.50 mm axial clearance to bearing seals and outer race.
+   - Tapered 45 deg V-groove cheek around the 22 mm ceramic outer race (ID 22.50 mm = 0.25 mm radial clearance so 0.25 mm wire cannot wedge), leaving a 1.0 mm centered wire channel at X 149.5..150.5 and funneling out to 26.0 mm OD (0.5 mm clear of `r3_09` rib).
+6. **`r3_08f` (Spool Cradle) & `r3_08` Dowels + Horizontal Ties:**
+   - Removed the 2 x M3x14 vertical screws and holes from both `r3_08f` and `r3_08` completely.
+   - Calibrated dowel bores for measured `4.99 x 16 mm` steel dowels: `5.08 mm` press/glue fit (blind 5.0 mm deep) in `r3_08`, `5.18 mm` snug slip fit (11.0 mm through tab+boss) in `r3_08f`.
+   - Converted the 2 horizontal cradle tie bolts (`X = 143.0, 157.0, Z = 170.8`) to top-drop `5.80 mm` M3 captive-nut slots in `r3_08f` front tabs (Y 307.2..310.0) using 2 x M3x20 from `r3_08` hanger front (stackup 8+7.2+2.4 = 17.6 mm, reaches Y=312 inside tab ending at Y=313).
+7. **Viewers Updated:** Standalone X-Gantry Page (`internal page`), Offline HTML (`wire_edm_rev35_x_gantry_viewer.html`), and Master 3D Assembly Page (`internal page`, also removing stale `nozzle_guide`, `cscrew_f0`, `cscrew_f1` and preserving `META.wires = []`).
+
+# Desktop Wire EDM Rev 3.3 manifest (integrated box T-brackets, Dec 23 2026)
+
+Rev 3.2 is backed up in _prev_rev32/. Frame: X right, Y rear, Z up, all mm. Printed in ABS, support-free. HOLD: nothing has been sent to the print coordinator; all STLs wait for the designer's approval.
+
+## What changed from Rev 3.2
+1. **Rear gusset slabs (r3_02a/b) removed, and only 6 T-plates are needed.** Four front 60 x 60 x 5 T-plates plus the two lower rear T-plates (tplr_bot_L/R). The two upper rear T-plates are gone: the Logic and Power boxes now sit low on the rear face and act as the upper rear T-brackets. All 6 T-plates are already printed.
+2. **Box mounting = integrated T-bracket.** Each box base (r3_13 Logic, r3_11 Power) has a 5 mm rear plate flush with the box floor at Y 340 to 345 (the first layers on the bed, no overhang). The ears and 10 mm spacers are gone. Each bracket bolts with 2 M3 + sliding T-nuts into the beam rear T-slot (Z 138) and 2 M3 + sliding T-nuts into its column rear T-slot (see Box bracket section). Boxes were moved down 24 mm, in by 10 mm (back walls flush at Y 340 with column and beam rear faces) and 6 mm toward the centre.
+3. **Strain relief.** Open-topped U-slots in the box walls, matching clamping teeth on the lids (r3_14 / r3_12). Gate+GND and Sense pass straight across the lane in aligned slots (Z 137 and 127).
+4. **Power Board turned 180 deg** so every pad faces the Logic box. PSU pair enters through the bottom wall, spark pair leaves through the bottom wall (slot X 172.2, plane Y 386).
+5. **50 W 10 ohm RX24 resistor** lies flat on the rear 2020 bar (bar_Rr), slanted 28.3 deg so both ears sit on the T-slot centreline (2 M3 screws + 2 sliding T-nuts). Lugs at X 131 / Y 346 (rear) and X 189 / Y 314 (front).
+6. **Uno + CNC Shield V3 enclosure** r3_15a base + r3_15b vented lid (USB-B window, U-slots for X stepper, Y stepper and the 12 V pair, vents over both A4988 heatsinks). It is in the Enclosures toggle.
+7. **Spool rides on the X carriage** (Rev 3.3e): r3_08f cradle on the saddle plate directly above the MGN12H, M8 axle along X at Y 336, Z 218 (moves with the wire). r3_17, r3_17b, r3_17c, pulleys F0/F1/F2 and the stretching span wire are gone (old STLs in _prev_spool_rear/); only F3 remains. Wire runs straight from the spool bottom to F3 through flared channels in r3_08 (hanger), r3_08c and r3_08d (underside groove).
+8. **12 V distribution** is two 5-port Wago 221-415 lever nuts (+12 V and GND, 30 x 18 x 8.5 mm each), GND nut stacked on the +12 V nut, ports facing -Y.
+
+
+## Rev 3.3e update (carriage spool)
+- r3_08f spool cradle: print bbox 48 x 52 x 64.5 mm, 29.41 cm3, flat, 0 overhang flags, 0 bridge islands (offsets 0.17 and 0.23). Engineering bbox X 126..174, Y 300..352, Z 167..231.5. Fasteners: 2 M3 down into the saddle plate (X 137 and 163, Y 308.5), 2 M3 from the hanger front at X 141.5 and 158.5, Z 170, M8 x 60 axle with nylon-lock nut, felt drag washer left, plain washer right. Pointed-arch tunnels clear the X lead screw.
+- r3_08: gusset triangle replaced by a solid saddle-to-hanger block; gabled wire window through the hanger; rear skirt has 45 deg ends; F2 pilot removed; pilots are teardrops; 0 bridge islands.
+- r3_08c: gabled wire passage; nozzle bolts moved to X 143 and 157. r3_08d: widened to 40 mm behind Y 205 with an underside wire channel; nozzle holder pilots moved to X 143 and 157; take-up screws at X 129 and 134, Y 288 (heat-set inserts in r3_10). 0 bridge islands. r3_08c keeps 8 small slivers that were already there (9 before).
+- r3_09: ribs run to the arch top (Z 120) and a 2.4 mm 45 deg fillet sits under the arch at the stem rear face. r3_10: 6 mm plate with 3 gusset ribs, flange shortened to X 94..137, corner relief against the 60 mm spool wire.
+- Tank rim v4 loaded; TY = 166.3. Clearances: table legs 0.2 mm, J-arm stem 0.3 mm, r3_05 0.2 mm, r3_06 0.2 mm, r3_08 1.2 mm.
+- Crossbar r3_07c now sits 14 mm further back so its M3 holes land inside the side Y-slots (yt+34); small variant has screws and T-nuts. On the Page it is the "Small-part crossbar" toggle (off by default; hides the plate clamps and blank while on).
+- Audits: audit_rev3 plate nominal, extremes and 101-pose grid: 0.000 mm3 overlaps; small nominal and grid: 0; audit_cables grid: 0 cable overlaps, tightest 0.05 mm (lid teeth, intended); audit_wire as above.
+
+## Parts (build_rev3.py, 24 STL files)
+| file | qty | extents mm | print orientation | vol cm3 | est g ABS |
+|---|---|---|---|---|---|
+| r3_03x_x_motor_mount_x1.stl | 1 | 44 x 76 x 48 | xface (motor-plate face down) | 34.8 | 19.8 |
+| r3_03y_y_motor_mount_x1.stl | 1 | 66.5 x 44 x 68 | yfront (motor-plate face down) | 35.2 | 20.1 |
+| r3_04y_y_rear_end_block_trimmed_x1.stl | 1 | 34 x 62 x 53 | yrear | 16.5 | 9.4 |
+| r3_05_y_left_riser_bridge_x1.stl | 1 | 85 x 66.7 x 48 | yfront | 80.0 | 45.7 |
+| r3_05b_y_nut_tower_x1.stl | 1 | 18 x 18 x 23 | xface | 2.5 | 1.5 |
+| r3_06_y_right_roller_yoke_riser_bridge_x1.stl | 1 | 110 x 70.4 x 60 | yfront | 120.1 | 68.7 |
+| r3_07_stationary_u_table_x1.stl | 1 | 187.6 x 120 x 8 | flat | 40.7 | 23.3 |
+| r3_07b_edge_clamp_bar_x2.stl | 2 | 9 x 24 x 6 | flat | 1.1 | 0.7 |
+| r3_07c_small_part_crossbar_x1.stl | 1 | 170.6 x 20 x 8 | flat | 22.0 | 12.6 |
+| r3_08_moving_c_frame_carriage_x1.stl | 1 | 57 x 124 x 48 | xface | 67.8 | 38.8 |
+| r3_08c_upper_nozzle_holder_x1.stl | 1 | 40.5 x 92.1 x 20 | xface | 19.7 | 11.3 |
+| r3_08d_upper_arm_x1.stl | 1 | 48 x 162 x 40 | upside | 200.1 | 114.4 |
+| r3_08e_x_nut_tower_x1.stl | 1 | 18 x 18 x 28 | yfront | 3.3 | 1.9 |
+| r3_09_lower_underpass_arm_x1.stl | 1 | 121 x 154.5 x 20 | xface | 36.8 | 21.0 |
+| r3_08f_spool_cradle_x1.stl | 1 | 48 x 52 x 64.5 | flat | 29.4 | 16.8 |
+| r3_09b_rear_abs_pulley_x2.stl | 2 | 22 x 22 x 7 | flat | 2.2 | 1.3 |
+| r3_09d_ceramic_retainer_flange_x2.stl | 2 | 26 x 26 x 1.8 | flat | 0.7 | 0.4 |
+| r3_10_worm_takeup_bracket_x1.stl | 1 | 44 x 60 x 12.2 | yrear | 16.9 | 9.7 |
+| r3_11_power_box_base_x1.stl | 1 | 86.3 x 104.2 x 47 | yfront | 60.5 | 34.6 |
+| r3_12_power_box_lid_x1.stl | 1 | 88.6 x 68.6 x 21.5 | yrear | 19.8 | 11.4 |
+| r3_13_logic_box_base_x1.stl | 1 | 86.3 x 105.8 x 33 | yfront | 47.5 | 27.2 |
+| r3_14_logic_box_lid_x1.stl | 1 | 88.6 x 68.6 x 9 | yrear | 19.0 | 10.9 |
+| r3_15a_uno_enclosure_base_x1.stl | 1 | 104.6 x 81.6 x 43 | flat | 62.1 | 35.5 |
+| r3_15b_uno_enclosure_lid_x1.stl | 1 | 104.6 x 81.6 x 13.5 | upside | 25.4 | 14.5 |
+
+## Wire cut lengths (twist take-up and pad stubs included; add about 6 mm per end for strip and ring lug; Wago ends include the 11 mm insertion)
+| conductor | mm | in |
+|---|---|---|
+| DROK + terminal -> resistor lug (front) | 259 | 10.20 |
+| Resistor lug (rear) -> Power Board HV-in pad | 118 | 4.64 |
+| DROK - terminal -> Power Board GND pad | 279 | 10.99 |
+| Logic gate (TC4420 OUT) -> Power gate pad | 117 | 4.60 |
+| Logic GND -> Power source/GND pad | 117 | 4.60 |
+| Power sense + -> Logic divider + | 66 | 2.60 |
+| Power sense - -> Logic divider - | 66 | 2.60 |
+| Power spark + (red) -> workpiece clamp | 631 | 24.86 |
+| Power spark - (black) -> upper wire guide | 571 | 22.49 |
+| 12 V supply + -> Wago +12 V (supply port) | 74 | 2.91 |
+| 12 V supply GND -> Wago GND (supply port) | 74 | 2.91 |
+| Wago +12 V -> Logic Board 12 V+ | 538 | 21.20 |
+| Wago GND -> Logic Board GND | 538 | 21.20 |
+| Wago +12 V -> CNC Shield V3 + terminal | 117 | 4.60 |
+| Wago GND -> CNC Shield V3 - terminal | 117 | 4.60 |
+| Wago +12 V -> pump + | 226 | 8.89 |
+| Wago GND -> pump - | 226 | 8.89 |
+| Wago +12 V -> worm motor + | 669 | 26.35 |
+| Wago GND -> worm motor - | 669 | 26.35 |
+| X stepper cable (Shield X header -> motor) | 234 | 9.23 |
+| Y stepper cable (Shield Y header -> motor) | 595 | 23.43 |
+
+## Motor mount upgrade (replaces the old 03_nema17_end_mount_x2.stl, now unused)
+- r3_03y: 8 mm motor plate, foot on the front cross bar (2 M3 into the front T-slot), leg on the left Y rail (2 M3 into its left T-slot). Closest real clearances (sampled, over 5 extreme poses): carY 26.5 mm, front-left corner plate 0.2 mm (0.5 mm lifted foot), railY 4 mm.
+- r3_03x: 8 mm motor plate, rear leg (2 M3 into the beam rear T-slot, Z 138) and bottom leg (2 M3 into the beam bottom T-slot, Y 330). railX 4 mm, T-plates 6 mm, carX 15.8 mm.
+- r3_15a fix: bench-screw bore ceilings are now 45 deg cones and the USB-B window roof is a pointed 45 deg arch, so the slicer finds no flat bridges.
+- Audits after the change: see below, all still 0.000 mm3.
+
+## Slicer fix: long bridging on r3_05 (Dec 23 2026)
+- Cause: the Tr8x2 flange clearance notch was a rectangular slot (23 x 4 x 6 mm, through the plate) whose flat ceiling printed as a 22 mm bridge in yfront orientation. The Rev 3 carriage r3_08 had the same notch (24 mm bridge).
+- Fix (build_rev3.py `flange_pocket_y` / `flange_pocket_x`): the slot is now a R11.3 flange scallop plus a 45 deg conical roof, so there is no flat ceiling. Both parts stay watertight, 1 body, 0 overhang flags. Remaining slicer islands on r3_05 are only the ceilings of the horizontal Ø2.5 to Ø3.4 screw holes (short side 1.2 mm max).
+- Plate isos: plate1_isos.png, plate2_isos.png, one-bed layouts inside them.
+
+## Box bracket upgrade (lowered enclosures, Dec 23 2026)
+- Boxes (r3_13 Logic, r3_11 Power): world Z 85.2 to 142.8 for the box body (cavity Z 88 to 140), Z 79.7 to 148.3 including the lugs, bracket plate Z 62 to 148. Back walls flush at Y 340 (rear faces of col_L, col_R, beam). Both boxes were shifted X -6 from the old layout so the Power wing (X to 258.5) clears p04_X (X 260) and the Logic wing (X from 37.5) clears the p03_X rear leg (X 36). Spool riser/slab moved the same 6 mm to X 144.2 to 153.4 (spool axle X 148.8).
+- Bracket shape: wing (on the beam rear face, Z 126 to 148) + strap + stem (on the column rear face, Z 62 to 86.5), all 5 mm thick, Y 340 to 345, outside the board footprint. Heads face the rear (+Y) and are reachable with a 2.5 mm Allen key (nearest box geometry 8.25 mm from the Z 80 axis).
+- Logic (r3_13): beam M3 at X 43.0 and 53.5, Z 138. Column L M3 at X 72, Z 68 and Z 80 (T-nuts in col_L rear slot).
+- Power (r3_11): beam M3 at X 244.0 and 254.5, Z 138. Column R M3 at X 228, Z 68 and Z 80 (T-nuts in col_R rear slot).
+- Closest clearances (sampled): Logic box to p03_X 1.5 mm, Power box to p04_X 1.5 mm, both boxes to tplr_bot_L/R 2.0 mm, to railX 4.0 mm, to carX 2.7 mm, to the spool riser r3_17b 0.9 mm (superseded: no rear spool riser any more). Lugs are 7 mm so their bottoms (Z 141.3) clear the beam bolt heads (Z 140.75). RX24 resistor and DROK PSU are not within the 12 closest parts.
+- Cables rerouted in the new box frame (BOX_SHIFT -6, -10, -24); U-slots and lid teeth kept. Cut lengths changed: Resistor lug (rear) to Power Board HV-in pad: 153 -> 118; DROK - terminal to Power Board GND pad: 288 -> 279; Power spark + (red) to workpiece clamp: 615 -> 631; Power spark - (black) to upper wire guide: 555 -> 571; Wago +12 V to Logic Board 12 V+: 509 -> 538; Wago GND to Logic Board GND: 509 -> 538.
+- Renders: plate1_isos.png now shows 6 pieces (no T-plates), rear_enclosures_tbracket.png shows the bracket.
+
+## Audits (all pass)
+- audit_rev3.py plate and small: nominal, 4 extremes, 101-pose grid: 0.000 mm3 real overlaps.
+- audit_cables.py: nominal, extremes, 101-pose grid: 0 cable overlaps, 0 taut cables. Tightest cable to part gap 0.05 mm is the nominal strand envelope against the lid tooth tips (they are meant to clamp).
+- audit_wire.py (105 poses x spool fill and axial cases): 0 overlaps of the supply wire with any part, plumb 0.000 deg, carriage wire X and Y error 0.000 mm. Entry onto F3: vertical descent 9.1 deg (empty) to 5.3 deg (full 48 mm spool), 3.5 deg (full 60 mm spool); horizontal fleet 5.6 deg worst case over +-16 mm of spool width. Wire gaps (48 mm / 60 mm spool): lead screw 16.9 / 12.2 mm, nut flange 10.3 / 5.9 mm, nut tower 7.6 / 3.3 mm, cradle 1.6 mm, channel walls 0.8 mm, r3_10 3.0 / 2.6 mm.
+
+## Notes
+- Wago nut size follows the designer's figure of about 30 x 18 x 8.5 mm. Check against the real nuts before gluing.
+- The single M5 on the spool riser relies on the flat slab pressed on the beam rear face for torque; add a second screw into the beam top if the spool feels loose.
+
+## Rev 3.3g update (open-air anti-backlash nuts)
+- Both 3-piece brass Tr8x2 nuts (22 mm flange, barrel, spring, preload nut, 25 mm stack) hang in open air off the outer face of their tower. Modeled in scene_rev3.py with the 4 M3 flange bolts per axis (heads on the back of the tower wall).
+- r3_05b moved forward 19 mm (foot holes on the front MGN12H bolts, Y = cy-10). Wall Y cy-22..cy-16 with lip down to Z 34. Foot: two outer ears + top strap above Z 42.4, foot top Z 46. Print 18.0 x 23.0 x 25.8, 3.34 cm3.
+- r3_08e flipped 180 deg and moved (foot holes on the right MGN12H bolts, X = XC+10). Wall X 166..172 with lip down to Z 162. Same ear + strap design, foot top Z 174. Print 23.0 x 18.0 x 28.0, 4.20 cm3.
+- r3_05: flange pocket removed, whole front trimmed to Y = cy-22, lip pocket + 6.4 mm access channels (floor Z 36.2) with 45 deg closing ramps. Print 85.0 x 66.7 x 46.0, 75.73 cm3.
+- r3_08: flange pocket and XC+9 pilots removed, right edge notched to X = XC+22, lip pocket + channels (floor Z 164.2). Print 57 x 124 x 48, 66.50 cm3.
+- r3_08f: pointed-arch portal in the right cheek over the flipped r3_08e. Print 48 x 52 x 64.5, 25.81 cm3.
+- Motor mounts r3_03x/r3_03y and end block r3_04y unchanged.
+- Audits: plate nominal/extremes/grid 0 overlaps; small grid 0; cables grid 0 overlaps, 0 taut; wire 105 poses 0 overlaps, plumb 0.000.
+
+## Rev 3.3h (Option A: 3-bolt Top/Left/Right, solid plates)
+- r3_05: lip pocket, 45 deg ramps and rear bolt-head channels removed; only the front trim to Y = cy - 22 remains; saddle plate Z 33..39 solid.
+- r3_08: lip pocket and rear bolt-head channels removed; only the right-edge notch to X = XC + 22 remains; saddle plate Z 161..167 solid.
+- r3_05b: solid L-bracket, wall Y cy-22..cy-16, X -3.5..22.3, Z 39..58; solid foot Y cy-16..cy-4, Z 39..42; 3 flange holes Top (10, 53), Left (2, 45), Right (18, 45); dia 9 bore. Added: dia 9 screw groove through the foot top (lead screw dia 8 reaches Z 41, below the Z 42 foot top), 1.5 mm floor left. Prints xface_r (X-max face on bed) with teardrops toward -X.
+- r3_08e: solid L-bracket, wall X 166..172, Y YB-14..YB+14, Z 167..186; solid foot X 154..166, Z 167..170; 3 flange holes Top (YB, 181), Left (YB-8, 173), Right (YB+8, 173), teardrop toward +Y. Added: dia 9 screw groove through the foot top, 1.5 mm floor left.
+- r3_08f: right cheek portal roof start raised from Z 185.8 to 186.5 (apex 200.8 to 201.5) so it clears r3_08e by 1.0 mm.
+- scene_rev3.py: 3 M3x10 flange bolts per axis (Top/Left/Right).
+- Backups of the pre-3.3h files: _bk_pre33h/.
+
+## Rev 3.4 (Dec 24 2026): Y axis Option 2, square resistor, 5840-31ZY take-up, 12 V post bay, 2.75 PCB pilots
+Backups of Rev 3.3h: _prev_rev33h/ and _prev_rev33h_pre_takeup/.
+- Y axis moved to bar_R (railY X 284..296), Y motor rear-right (motY Y 352..400), passive 608 roller leg r3_06 on bar_L. r3_03y, r3_04y, r3_06, r3_07 reused as-is. r3_05 and r3_05b mirrored left-right (new STLs). the print coordinator's r3_05b Rev 3.3i STLs in ../rev3_plate1 were left intact (byte-identical to a regeneration); mirrored 3.3i copies are ../rev3_plate1/r3_05b_rev34_mirrored_y_nut_bracket_x1.stl and _xy1006.stl (print xface).
+- 50 W RX24 resistor square (0 deg) at the rear-left corner of bar_Rr, X -35..37; new r3_16_resistor_clip_x1.stl holds it with one M3 screw + T-nut at (45, 330) in the bar top slot.
+- r3_10 redesigned for the 5840-31ZY dual-shaft worm gearmotor (4 x M4 on 40 x 28 pattern, hex nut pockets on +X face), prints xface_r. Wire-fan relief added.
+- r3_15a / r3_15b extended on the -X side (to X -80) with a 12 V dual-post bay: two M3x20 studs 24 mm apart (dia 3.3 holes, hex nut traps AF 5.7 recessed under the floor), full-height divider, raised +12V / GND labels.
+- PCB standoff blind pilots in r3_15a (Uno, 4 holes, 6.0 deep) and r3_11 / r3_13 (4 holes each, 9.6 deep) are dia 2.75 for M3x4 self-threading bolts. Lid screw pilots stay 2.6.
+- Changed STLs: r3_05, r3_05b, r3_10, r3_11, r3_13, r3_15a, r3_15b. New: r3_16. Unchanged: r3_03y, r3_04y, r3_06, r3_07.
+- Audits: plate nominal/extremes/grid and small grid 0 real overlaps (kerf pairs 1 expected); cable grid 0 overlaps, 0 taut; wire overlaps none.
+- Still in the model: the Wagos (w221*) and the 12 V leads that end at them; they were not removed or rerouted to the post bay.
+
+## Rev 3.5 (Dec 24 2026): upright 5840-31ZY, lower roller wire capture, tapered r3_08d nose, cradle dowels
+Backup of Rev 3.4: _prev_rev34/.
+- 5840-31ZY rotated -90 deg about X so the motor cylinder points straight up (Z 188..250). Shaft axis stays along X at (TK_Y 267.2, TK_Z 150); +X shaft carries the spool, -X shaft is the manual knob. r3_10 rebuilt: plate Y 240..292, Z 123..188, 4 x M4 at Y TK_Y +-14, Z TK_Z -11 and +29, nut pockets on +X; top flange cut back to Y 287.3 because the upright gearbox top reaches Y 286.9; supply-wire fan relief kept. r3_08d gets a side notch in its left wall X 124..135.8, Y 250.2..284.2 through the full height, with a 45 deg ramp at the front end for the yrear print. Cylinder to notch wall clearance 1.7 mm; remaining wall beside the wire channel 3.9 mm.
+- r3_09d: cheek lip over the ceramic outer race, ID r 11.5 (0.5 mm radial clearance over the 11.0 OD), reaching 3.0 mm inward from each flange, leaving a 1.0 mm wire channel X 149.5..150.5. Wire gap to lips 0.4 mm. r3_09 unchanged.
+- r3_08d: front nose trimmed from Y 130 to Y 179.5; side profile tapers from full height (Z 228) at Y 222 to Z 206 at the nose, rounded nose R 6. Volume 200087 to 130140 mm3 (-69947 mm3, -35.0 percent). Prints yrear (rear face on bed); nozzle and take-up pilots changed to teardrops toward -Y. 3 small island flags at the ends of the hanger Y-holes.
+- Dowels: r3_08f gets two dia 9.5 bosses (clipped to Y 300..306.6) on the front tabs, and r3_08 / r3_08f get dia 5.12 bores at (XC +-13, Y 303.5) for 4.99 x 16 mm dowels. Bore runs from boss top Z 178 to blind bottom Z 162 (16.0 mm), 1.0 mm floor above the MGN12H. Gaps: dowel to M3 cradle screw 1.08, to tie screw 1.25.
+- Changed STLs: r3_08, r3_08d, r3_08f, r3_09d, r3_10.
+- Audits: plate and small nominal/extremes/grid 0 real overlaps (kerf pair 1 expected); cable grid 0 overlaps, 0 taut; wire overlaps none.
+
+## Rev 3.5b (Dec 24 2026): Uno enclosure fixes (r3_15a base, r3_15b lid)
+Archived previous STLs: _archive/r3_15a_uno_enclosure_base_x1_rev35_pre_uno_fix.stl, _archive/r3_15b_uno_enclosure_lid_x1_rev35_pre_uno_fix.stl (plus rev33_parts_pre_uno_fix.py, MANIFEST_pre_uno_fix.md).
+- USB-B windows (bay outer -X wall and partition wall): recentred on the real USB-B centre, world Y 403.4 (board y 38.1); opening 18.0 mm wide (Y 394.4..412.4), sill Z 4.5, straight sides to Z 21.0, 45 deg gable apex Z 30.0. A 16 x 14 mm plug overmold centred at Z 13.05 clears with 0 intersection; the same plug grown by 1.0 mm per side also clears (0.01 mm3 touch at the gable start). The old a- partition slot (12 V pair) and its clamp block were removed because the clamp block intruded into the plug path; the shield 12 V pair now passes over the divider (top Z 35.2).
+- 12 V posts: Y 364.0 (+12V) and Y 420.0 (GND), 56.0 mm apart (was 24), X -64.5. Centre to inner bay wall (Y 354.0 / 430.0) 10.0 mm. Hex nut traps replaced by bottom counterbores dia 6.2 x 4.2 deep (roof Z -0.8) for M3 SHCS heads (5.5 x 3.0, head recessed 1.2 mm above the bottom face), 3.3 through bore, pad top Z 2.2, 3.0 mm solid ABS between counterbore roof and pad top.
+- Big holes in the bay: the Rev 3.4 dia 8.2 cuts that removed the old left lid-screw lugs at (-53.3, 355.2) and (-53.3, 428.8) went through the full height and left two open holes at the bay ends. Removed; the blind bench-screw bores of those old lugs are filled so no sealed voids remain. Bay floor is solid except the two post bores. Bay footprint unchanged: X -80..-51.3, Y 351.2..432.8.
+- 12 V cable exit: open-top U-slot in the bay -X wall, Y 368.0..387.0 (19.0 wide), floor Z 37.0 (9.0 below rim Z 46.0); lid tooth closes it to Z 41.5 (4.5 mm opening).
+- Walls raised 8 mm: rim Z 38 -> 46, lid inner ceiling Z 46.0, lid top Z 49.0. Gap above A4988 heatsink top (~35.3) about 10.7 mm.
+- Stepper exits: the two front-wall slots removed. One open-top U-slot on the +X wall (end-stop side), Y 395.3..407.25 (12.0 wide), floor Z 38.0 (8.0 deep), lid tooth bottom Z 43.0. Two dia 3.0 zip-tie holes through the +X wall at Y 392.8 and 409.8, Z 41.0.
+- Uno standoff pilots unchanged: 4 holes dia 2.75, 0.00 mm from official positions.
+- Build check: both PASS (watertight, 1 body, 0 overhang flags). r3_15a print 127.3 x 81.6 x 51.0; r3_15b print 130.3 x 87.6 x 9.0.
+
+## Rev 3.5c (Dec 24 2026): M3 captive-nut slots where the U-table bolts to the Y carriage legs
+Backups: _archive/r3_05_y_left_riser_bridge_x1_rev35_pre_captive_nut.stl, _archive/r3_06_y_right_roller_yoke_riser_bridge_x1_rev35_pre_captive_nut.stl, _archive/build_rev3_pre_captive_nut.py, _archive/MANIFEST_pre_captive_nut.md, _archive/page_rev35_pre_captive_nut.tsx.
+- Joint: the yellow U-table r3_07 (Z 33..41) is bolted up into the bottom of the orange carriage legs, 2 M3 per side. r3_05 leg on the right (bar_R side, X 236.8..243.8, bolts X 240.3) and r3_06 leg on the left (bar_L side, X 56.2..63.2, bolts X 59.7); bolts at Y CY0 -16 and CY0 +16 (142.75, 174.75). Table holes dia 3.4 with dia 6.5 x 2.0 counterbores from below.
+- Old: dia 2.6 blind pilots (M3T) from Z 41 to 54, bolts threading into plastic. Replaced on both parts.
+- New side-entry captive-nut slot at each bolt: 5.75 wide across flats (Y) for the measured 5.43 AF nut, 2.80 high, Z 44.0..46.8, so 3.0 mm of solid ABS between the leg bottom Z 41.0 and the slot floor. Dia 3.3 clearance bore on the bolt axis from Z 40.5 up to a blind top at Z 58.0 (tip clearance above the nut).
+- Entry: the INBOARD face of each leg (facing the workpiece; X 63.2 on the left, X 236.8 on the right). The leg is only 7.0 mm thick in X and the nut is 6.27 across corners, so a closed end needs more material outboard: a 2.5 mm pad is added on the outboard (tank) face of each leg, Z 41..52, full leg length in Y. The slot ends at the original outboard leg face (closed-end wall 2.5). Pad to tank inner wall gap 0.93 mm at every Y position; rim gap unchanged 0.2 mm; blank gap unchanged 1.5 mm.
+- Bolt: M3 x 20 from below. Socket head seats on the counterbore shoulder Z 35.0. Stack: 6.0 table above shoulder + 3.0 leg wall + 2.4 nut = 11.4, so 8.6 mm of bolt passes the nut (tip Z 55.0). Bore top Z 58.0 leaves 3.0 mm beyond the tip; nothing else is above (leg solid up to Z 106). Head 3.0 tall protrudes 1.0 below the table bottom Z 33 (open space, tank floor Z 0.57).
+- Print: both still yfront (Y-min face on bed). Slot roof in print spans the 2.80 slot height, no supports. Build check PASS both (watertight, 1 body, 0 overhang flags). Volumes 77.08 -> 78.02 cm3 (r3_05), 120.12 -> 121.44 cm3 (r3_06).
+- Changed STLs: r3_05, r3_06 only. r3_07 unchanged. r3_15a / r3_15b not touched.
+
+## Rev 3.5c (Dec 24 2026): stepper exit moved to the far +Y wall
+Archived Rev 3.5b: _archive/r3_15a_uno_enclosure_base_x1_rev35b_plusx.stl, _archive/r3_15b_uno_enclosure_lid_x1_rev35b_plusx.stl, _archive/rev33_parts_rev35b_plusx.py, _archive/MANIFEST_rev35b_plusx.md.
+- the designer's photo shows the X and Y drivers and their 4-pin motor headers along the far +Y edge of the shield, so the stepper exit belongs on the +Y wall, not +X.
+- +X (end-stop side) wall: stepper U-slot and both zip-tie holes removed; wall solid.
+- +Y (far) wall: one open-top U-slot, X -0.5..11.5 (12.0 wide), centred X 5.5, floor Z 37.95 (8.0 below rim Z 46.0). Lid tooth bottom Z 43.05 (about 5.1 mm open with lid on). Two dia 3.0 zip-tie holes through the +Y wall at X -3.0 and 14.0, Z 41.0.
+- Frame clearance: base to 12 V 2 A supply (s12) 4.84 mm, no overlap.
+- Build check: both PASS, watertight, 1 body. r3_15a print 127.3 x 81.6 x 51.0; r3_15b print 130.3 x 87.6 x 9.0.
+
+## Rev 3.5d (Dec 24 2026): captive-nut slots tightened to 5.60 wide
+Backups of the 5.75 slot version: _archive/r3_05_y_left_riser_bridge_x1_rev35c_575slot.stl, _archive/r3_06_y_right_roller_yoke_riser_bridge_x1_rev35c_575slot.stl, _archive/build_rev3_rev35c_575slot.py, _archive/MANIFEST_rev35c_575slot.md, _archive/page_rev35c_575slot.tsx.
+- All four side-entry M3 captive-nut slots (2 in r3_05, 2 in r3_06) narrowed from 5.75 to 5.60 across flats (the designer's M3 nut 5.43 AF, so 0.17 total side clearance). build_rev3.py CN_AF = 5.60.
+- Unchanged: slot height 2.80 (Z 44.0..46.8), 3.0 mm wall below the slot, dia 3.3 bore to Z 58.0, inboard entry, 2.5 mm closed-end pad on the tank side, M3 x 20 stack (8.6 mm past the nut, tip 3.0 below the bore top).
+- Check: both PASS (watertight, consistent winding, 1 body, 0 overhang flags). Modelled 5.43 nut fits centred in every slot with zero overlap; M3 x 20 bolt zero overlap with leg and table. No overlaps with table, tank, rim or blank. Difference from the 5.75 version is only the slot side walls (+5.9 mm3 per part).
+- Print size: r3_05 85.0 x 66.7 x 46.0, 78.021 cm3; r3_06 110.0 x 70.4 x 60.0, 121.451 cm3.
+- Changed STLs: r3_05, r3_06 only. r3_15a / r3_15b not touched.
+
+## Rev 3.5e (Dec 24 2026): X-Gantry review fixes (r3_10 mount, r3_08d nose, r3_08c solid single nozzle)
+Backups: _archive/r3_08_moving_c_frame_carriage_x1_rev35d_pre_xgantry_fix.stl, _archive/r3_08c_upper_nozzle_holder_x1_rev35d_pre_xgantry_fix.stl, _archive/r3_08d_upper_arm_x1_rev35d_pre_xgantry_fix.stl, _archive/r3_10_worm_takeup_bracket_x1_rev35d_pre_xgantry_fix.stl, _archive/build_rev3_rev35d_pre_xgantry_fix.py, _archive/MANIFEST_rev35d_pre_xgantry_fix.md, _archive/viewer_scene_rev35d_pre_xgantry_fix.json, _archive/xgantry_page_rev35d_pre_xgantry_fix.tsx, _archive/wire_edm_rev35_x_gantry_viewer_rev35d_pre_xgantry_fix.html, _archive/master_page_rev35d_pre_xgantry_fix.tsx.
+- r3_10: the thin top lip (X 110..139.6, Y 287.3..292, Z 182..188, which was screwed up into r3_08d) is removed. New 7.5 mm thick mounting foot on the +X side of the side plate, X 134..158.5, Y 284.5..292, Z 172.5..183.5, flush on the r3_08 hanger front face (Y 292), with a 45 deg gusset under it (X 144.5..152, down to Z 165, 1.0 above the take-up spool top Z 164). 2 x M3 x 20 through bolts at X 146.0 / 154.5, Z 178 (teardrop for print), through the foot and the 8 mm hanger plate, M3 nuts on the hanger back face (Y 300). Bolt stack 7.5 + 8.0 + 2.4 = 17.9, tip 2.1 past the nut. The 4 motor holes stay dia 4.3 on the 40 x 28 pattern; the hex nut pockets (AF 7.4) are now round dia 8.4 x 2.5 counterbores on the +X face for M4 button heads. Print orientation changed from xface_r to xface (X-min face on bed). Print size 52.0 x 65.0 x 24.5, 17.99 cm3 (was 52.0 x 65.0 x 29.6, 16.84 cm3).
+- r3_08: 2 x dia 3.4 through holes in the hanger plate at X 146.0 / 154.5, Z 178 for the r3_10 foot bolts (through bolts, no captive nuts, since the back face is open). Volume 67.41 cm3 (was 67.57).
+- r3_08d: old vertical r3_10 screw holes (X 129 / 134, Y 288) removed. Front nose: the rounded nose that bulged up to Z 206.9 above the taper line is replaced by one straight taper from (Y 179.5, Z 200) to (Y 222, Z 228). Volume 129.46 cm3 (was 130.14).
+- r3_08c: had two MK8 nozzle bosses, the upper guide nozzle (G_LEDGE_Z) and the lower power-feed nozzle (LEDGE_Z, tip Z 95), plus two side-open weight-saving pockets in the stem (Z 104..134 and Z 150..176). Upper guide boss removed, pockets filled: solid stem with the single power-feed MK8 nozzle and the F3 pulley. Volume 22.62 cm3 (was 19.70). r3_09 carries the lower guides (608-2RS ceramic bearing and rear pulley), not a second nozzle.
+- Check: all four watertight, consistent winding, 1 body, 0 overhang flags. Full 198-item scene: no overlaps for p08, p08c, p08d, p10 or the 2 new bolts and nuts. Closest: r3_10 to cradle tie screw head 0.47, foot nut to r3_08f 0.73, r3_10 to spool 1.0, r3_10 to r3_09 0.4.
+- Changed STLs: r3_08, r3_08c, r3_08d, r3_10 only. r3_05, r3_06, r3_15a, r3_15b and the captive-nut coupon unchanged (md5 verified).
+- Viewers: standalone X-Gantry page and shareable HTML updated (upper guide nozzle removed, new r3_10 bolts + nuts group added, specs updated); master assembly page updated for p08, p08c, p08d, p10 only (its nozzle_guide hardware mesh is still drawn).
+
+## Rev 3.5f (Dec 24 2026): Y and X leadscrew nut brackets r3_05b and r3_08e
+Archived before this change (suffix _rev35e_pre_nut_brackets): _archive/r3_05b_y_nut_tower_x1_rev35e_pre_nut_brackets.stl, _archive/r3_08e_x_nut_tower_x1_rev35e_pre_nut_brackets.stl, _archive/build_rev3_rev35e_pre_nut_brackets.py, _archive/MANIFEST_rev35e_pre_nut_brackets.md, plus the viewer copies _archive/xgantry_page_rev35e_pre_nut_brackets.tsx, _archive/master_page_rev35e_pre_nut_brackets.tsx, _archive/wire_edm_rev35_x_gantry_viewer_rev35e_pre_nut_brackets.html.
+- Starting state: the canonical r3_05b in rev3 was still the Rev 3.3h geometry (dia 3.4 flange holes, teardrop bore), mirrored in Rev 3.4. The Rev 3.3i Y bracket (dia 6.2 x 3.0 counterbores from the rear face, 2.6 pilots, 1.0 mm 45 deg gusset) only existed as ../rev3_plate1/r3_05b_rev33i_y_nut_bracket_x1.stl and the Rev 3.4 mirrored copy. r3_08e was Rev 3.3h.
+- Measured minimum solid wall, central dia 9.0 bore to the flange bolt holes:
+  - Rev 3.3i counterbore zone: 0.40 mm to each of the 3 counterbores (bolt circle radius 8.0 - bore r 4.5 - counterbore r 3.1). Nut-side web: 2.20 mm to Top and Right pilots, 0.34 mm from the teardrop apex to the Left pilot.
+  - Canonical Rev 3.3h r3_05b: teardrop bore broke into the Left dia 3.4 hole (0.00 mm), Right 1.10, Top 1.80.
+  - Canonical Rev 3.3h r3_08e: teardrop bore broke into the Right dia 3.4 hole (0.00 mm), Left 1.10, Top 1.80.
+- Change on BOTH brackets: centre bore made round dia 9.0 through the wall (no teardrop); all 5 M3 holes are 2.6 mm pilots to be drilled out to 3.2 mm, as on Rev 3.3i; the dia 6.2 counterbores are NOT carried over, because a head-sized counterbore on this 8.0 mm bolt circle cannot leave more than about 0.75 mm of wall (bolt circle is fixed by the brass flange). Flange bolt heads therefore sit proud on the rear face; use M3 x 10 (4.0 mm of thread past the 6.0 mm wall, flange is 3.5 mm thick). M3 x 8 would engage only 2.0 mm.
+- Wall after, both brackets: 2.20 mm bore to each 2.6 pilot; 1.90 mm after drilling to 3.2; 1.80 mm if opened to 3.4.
+- Inside wall/foot corner: concave R1.0 fillet along the corner (r3_05b Y cy-16 / Z 42, r3_08e X 166 / Z 170), replacing the 3.3i 45 deg gusset and its square cut ends around the screw groove. The fillet is relieved by a dia 6.6 cylinder around the Left and Right flange bolt axes, because the proud heads (dia 5.5) start only 0.25 mm above the foot top. Head overlap with the bracket: 0 for M3 socket heads (dia 5.5) and button heads (dia 5.7).
+- Print: r3_05b 18.0 x 19.0 x 25.8 mm, 3.28 cm3, xface (X-min face on bed, upright), nominal 100 %. r3_08e 19.0 x 18.0 x 28.0 mm, 3.61 cm3, yfront (Y-min face on bed, upright), nominal 100 %. Both watertight, consistent winding, 1 body, 0 overhang flags, bed contact 150 mm2 each.
+- Assembly: r3_05 and r3_08 unchanged and need no modification. Bracket faces still flush with the carriage faces and the brass flange faces. Leadscrew (dia 8) to bore clearance 0.5 mm radial; r3_08e to r3_08f portal 1.0 mm. Only scene overlap is the modelled dia 3.0 bolt shank inside the 2.6 pilot, which clears once the pilots are drilled to 3.2.
+- Changed STLs: r3_05b, r3_08e only. All other STLs md5-identical to before.
+- Viewers: standalone X-Gantry page and shareable HTML updated with the new r3_08e mesh and specs; master assembly page updated for p05b and p08e only (META.wires = []).
+
+## Rev 3.6b (Dec 24 2026): rounded noses on r3_08d upper arm and r3_08c lower nozzle boss
+Archived before this change (suffix `_rev36_pre_rev36b`): `build_rev3.py`, `MANIFEST.md`, `r3_08d_upper_arm_x1.stl`, `r3_08c_upper_nozzle_holder_x1.stl`, `wire_edm_rev35_x_gantry_viewer.html`, plus the Rev 3.6 page sources `xgantry_page_rev36_pre_rev36b.tsx` and `master_page_rev36_pre_rev36b.tsx`.
+
+- **r3_08d upper arm:** ellipsoidal dome nose cut by intersection only (material removed, nothing added). Ellipsoid centre (X 150, Y 189.0, Z 188.0), semi-axes X 12.0, Y 9.5, Z 17.15. Tip stays at Y 179.5. The dome leaves the bottom front edge vertically and blends tangent into the top taper near (Y 185.7, Z 204.1). Everything behind Y 189.0 is unchanged. Volume 128072.0 to 126668.6 mm3 (-1403.4 mm3, -1.10 %). Print size unchanged 48.0 x 40.0 x 112.5, yrear, support-free (dome is at the top of the print). Min wall ahead of the 4 nozzle-holder captive-nut slots (front edge Y 191.1) is 2.10 mm (was 3.20 mm at the side mouth); min wall around the 3.3 mm bolt bores 3.35 mm, unchanged.
+- **Bottom seat caveat:** the dome rounds the bottom front corners of r3_08d, so the r3_08c seating contact drops from 535.20 to 520.11 mm2 (-15.09 mm2, -2.8 %), all at the two front corners (left: fork cheek X 140..147.6, Y 179.5..183.75, 12.45 mm2; right: X 157.36..160, Y 181.5..183.75, 2.64 mm2). The remaining bottom face stays flat at Z 188.0. Keeping those corners would put square corners back into the top view, so the rounded outline was kept.
+- **r3_08c nozzle holder:** per the designer's clarification, only the lower nozzle boss (Z 95.9..101.5) is rounded; stem, fork cheek and top plate are untouched (0 change above Z 101.5). Plan-only rounding by a vertical elliptic cylinder, centre (X 150, Y 172.0), semi-axes X 12.0, Y 8.0, tip stays at Y 164.0. Volume 22922.6 to 22803.7 mm3 (-118.9 mm3, -0.52 %). Print size unchanged 43.5 x 92.1 x 20.0, xface. rx 12.0 keeps the bed-side curve within 45 deg in the xface print; no new steep faces versus Rev 3.6. Front wall unchanged: 2.60 mm around the 6.8 mm M6 bore, 1.785 mm at the hex pocket front (same as Rev 3.6). Top and bottom boss faces stay flat; the front centre stays at Y 164.0, so the flat around the M6 shank is unchanged there (corner flats trimmed only).
+- Checks: both STLs watertight, consistent winding, single body, build overhang check clean. p08c and p08d have 0 overlaps with the 195-item scene; 34 fastener/nut/dowel solids, 0 collisions. No material added on either part.
+- Viewers: standalone X-Gantry page, offline HTML, and master assembly page updated with the new p08c and p08d meshes (META.wires = []).
+- Changed STLs: r3_08c, r3_08d only.
+- Preview: `_rev36b/rev36b_rounded_noses.png`.
+
+## Rev 3.6c (Dec 24 2026): smooth rounded top on r3_08d upper arm
+Archived before this change (suffix `_rev36b_pre_rev36c`): `_archive/build_rev3_rev36b_pre_rev36c.py`, `_archive/MANIFEST_rev36b_pre_rev36c.md`, `_archive/r3_08d_upper_arm_x1_rev36b_pre_rev36c.stl`, `_archive/wire_edm_rev35_x_gantry_viewer_rev36b_pre_rev36c.html`.
+
+- **r3_08d only.** r3_08c is untouched (md5 `2e59d49eedd9100b989b33cb318e5580`).
+- Behind the Rev 3.6b ellipsoidal nose (Y >= 189.0), the top is a continuous rounded cross-section. It starts as the dome equator and morphs into a rounded arch, with the crown following a smooth curve that stays under the previous top and ends at Z 227.95. The nose blend leaves Y 189 with zero slope, so the ellipsoid flows into the rounded spine without a crease.
+- Plan convex corners are rounded R3, including the shoulder and the outer flange corners. The rear mating-face corners stay square so the yrear print does not gain rearward-facing overhangs, and the rear face stays flat at Y 292.0 from X 126 to 174. The left notch rear concave corner is rounded R3. The notch top rim is filleted R3.2, tangent to the sloped top.
+- The right flange concave corner at (X 170, Y 284) is still a vertical corner. Rounding it through the full height leaves a rearward-facing wall, which is a new steep overhang in the yrear print, so it was left square.
+- Material removed only: volume 126668.6 to 121463.3 mm3 (-5205.3 mm3). Added volume 0. Engineering bounds X 126..174, Y 179.5..292.0, Z 188.0..227.95. Print size 48.0 x 39.95 x 112.5, yrear.
+- Walls: min wall ahead of the 4 nose captive-nut slots 2.02 mm; wall above the nose slot roofs 4.85 mm; wall around the 3.3 mm nose bolt bores 3.18 mm; wall above the rear captive-nut slot roofs 3.49 mm.
+- Checks: watertight, consistent winding, single body. Overhang flags []. Steep downward face area above the bed 391.7 mm2, below the Rev 3.6b value 401.9 mm2. Rear mating face flat at Y 292.0. r3_08c seating contact unchanged at 520.11 mm2. p08d has 0 overlaps in the scene and 0 overlaps with fastener groups.
+- Viewers: standalone X-Gantry page, master assembly page (META.wires = []), and offline HTML updated. Viewer meshes of p08d are simplified to 0.5 mm for page size; the STL is the full mesh.
+- Preview: `_rev36c/rev36c_r3_08d_smooth.png`.
+- Changed STL: r3_08d only.
+
+## Rev 3.6d (Dec 24 2026): r3_10 wide vertical mount on r3_08, slide-in 2020 M3 T-nut slots on r3_07
+Archived before this change (suffix `_rev36c_pre_rev36d`) in `_archive/`: `build_rev3.py`, `scene_rev3.py`, `MANIFEST.md`, `wire_edm_rev35_x_gantry_viewer.html`, `r3_07_stationary_u_table_x1.stl`, `r3_07b_edge_clamp_bar_x2.stl`, `r3_08_moving_c_frame_carriage_x1.stl`, `r3_09_lower_underpass_arm_x1.stl`, `r3_10_worm_takeup_bracket_x1.stl`, copies of `r3_08d_upper_arm_x1.stl` and `r3_08c_upper_nozzle_holder_x1.stl`, `xgantry_page_rev36c_pre_rev36d.tsx`, `master_page_rev36c_pre_rev36d.tsx`.
+
+- **r3_10 worm take-up bracket** stays a separate printed part from r3_08d. The old top-rear mounting flange (Y 284..292, Z 173.8..182.2, 2 x M3x16 at X 146 / 154.5, Z 178) is removed; it blocked straight +X access to the top-rear M4 gearbox bolt. New rear mounting flange on the right side: X 162..172, Y 287..292 (5.0 thick), Z 138..183.5, joined to the motor plate by a rear web X 134..162, Y 287..292, Z 158..183.5, notched around the two cradle tie bolt heads. Motor plate outline unchanged (X 134.0..139.6, Y 246..292, Z 131.5..186.5).
+- **Mount bolts:** 2 x M3x12 at X 167.0, Z 144.0 and Z 182.0 (38.0 mm vertical spread). Heads sit on the flange front face Y 287. Stack: flange 5.0 + r3_08 front wall 2.6 + captive-nut slot 2.8 = 10.4 mm; bolt tip at Y 299.0, inside the rear wall (ends Y 300).
+- **r3_08:** old r3_10 holes and hex pockets at X 146 / 154.5, Z 178 removed. Two new side-entry 5.80 mm captive-nut slots at X 167, Z 144 and 182: slot Y 294.6..297.4 (2.8 thick), open on the +X edge (X 174), 2.6 mm front wall and 2.6 mm rear wall, dia 3.3 through-bores.
+- **r3_09:** added a dia 9.0 clearance scallop along X through the flange at the bottom-rear M4 axis (Y 281.2, Z 139), which previously blocked that bolt's +X access. Scallop reaches Y 285.7, 0.5 mm before the captive-nut slot at Y 286.2.
+- **M4 gearbox access from +X** (printed parts): top-front clear through dia 11; top-rear clear through dia 11 (old r3_10 blocked it at dia 8.4); bottom-rear clear of printed parts through dia 9.0 (p09 scallop), but the return wire crosses this axis and is fitted after the bolts; bottom-front clear through dia 7.6, the take-up spool grazes at dia 8.4 (pre-existing, spool fitted after the bolts). M4 button head dia about 7.6 passes all four.
+- **r3_07 U-table:** narrow hex-nut slots replaced by slide-in 2020 M3 T-nut slots. Mouth 6.3, bottom channel 11.2, closed floor 1.8 (Z 33.0..34.8), channel 4.2 high (Z 34.8..39.0), lips 2.0 (Z 39.0..41.0). Every slot has an 11.2 x 11.2 top drop-in pocket at one end, because the T-nuts slide in and do not twist in. Side slots load at their front (-Y) ends. Front slots: the end slot nearest each r3_07b clamp loads at its inner end, the others at their low-X ends (in the build frame).
+- **r3_07 bar widths:** side bars thickened inward to 20.1 (left X 56.2..76.3, right X 223.7..243.8); walls beside the channel 5.9 outer, 3.0 inner. Front bar thickened inward to 17.2 (inner edge Y 115.95), front slot centre moved to yt + 8.6; walls 3.0 outer, 3.0 inner. r3_lib BAR_W unchanged.
+- **r3_07b edge clamp:** M3 slot extended from local y 10.0 to 11.4 so the clamp screw can sit on the new front slot centre. Scene clamp screws moved to yt + 8.6 and the clamp nuts remodelled as 2020 slide-in T-nuts (10 x 10 base on the channel floor Z 34.9..37.4, 6 x 6 neck).
+- r3_07c small-part crossbar is dropped from the build list and was not updated.
+- Checks: r3_07, r3_07b, r3_08, r3_09, r3_10 all PASS (watertight, consistent winding, 1 body, overhang flags []). Print sizes: r3_07 187.6 x 120.0 x 8.0 (41.89 cm3, flat); r3_07b 9.0 x 24.0 x 6.0 (1.12 cm3); r3_08 57.0 x 124.0 x 48.0 (66.99 cm3, xface); r3_09 121.0 x 154.5 x 20.0 (36.29 cm3, xface); r3_10 46.0 x 55.0 x 38.0 (16.38 cm3, xface). Full scene collision comparison against the Rev 3.6c baseline (plate and small variants): no new overlaps; the only removed overlaps are the old hex nuts sitting in the new closed slot floor. New M3x12 mount bolts and captive nuts: no overlaps except the bolt thread inside its own nut.
+- r3_08d and r3_08c unchanged (md5 `cdc9fb32fb6c3c2438af60862f51aad5` and `2e59d49eedd9100b989b33cb318e5580`).
+- Viewers: X-Gantry page, offline HTML and master assembly page updated (master META.wires = []). The Rev 3.6c X-Gantry page and offline HTML had mismatched index buffers; both were rebuilt with consistent local indices. r3_08d stays at its 0.5 mm display simplification.
+- Previews: `_rev36d/rev36d_r3_10_mount.png`, `_rev36d/rev36d_r3_07_tslots.png`.
+- Changed STLs: r3_07, r3_07b, r3_08, r3_09, r3_10.
+
+## Rev 3.6e (Dec 24 2026): nose ellipse profile carried back along the r3_08d upper arm
+Archived before this change (suffix `_rev36d_pre_rev36e`) in `_archive/`: `build_rev3.py`, `scene_rev3.py`, `MANIFEST.md`, `wire_edm_rev35_x_gantry_viewer.html`, `r3_08d_upper_arm_x1.stl`, `xgantry_page_rev36d_pre_rev36e.tsx`, `master_page_rev36d_pre_rev36e.tsx`.
+
+- **r3_08d only.** All other STLs are md5-identical to Rev 3.6d, including r3_08c (`2e59d49eedd9100b989b33cb318e5580`).
+- Behind the Rev 3.6b ellipsoidal nose (Y >= 189.0), the cross-section is an elliptical arch of the nose aspect ratio 17.15/12, scaled with the plan half-width (12 mm at the nose, 20 mm along the arm, 24 mm at the rear flange). Material removed only, by intersection with that profile; added volume 0 relative to Rev 3.6c and to the pre-rounding Rev 3.6b arm.
+- The nose crown arrives at Y 189.0 at Z 205.15 with zero slope. The crown stays at Z 205.15 through the nose captive-nut slots, so the nose flows into the spine without a step in the centre profile. In that slot zone the arch starts on vertical side walls at Z 197.4, because continuing the full ellipse down to the bottom would cut the side-entry slots and the front wall ahead of them.
+- From Y 206.5 to 216 the sides drop to the full nose ellipse. Along the arm (about Y 216 to 262) the section is the nose ellipse scaled to the 20 mm half-width: crown Z 216.58, sides curving down to the bottom.
+- From Y 262 to 285.5 the arch rises to the rear flange, which keeps vertical sides up to Z 223.0 and a crown of Z 224.8, so the rear captive-nut slots keep their wall. The rear mating face stays flat at Y 292.0, X 126..174.
+- Volume 121463.3 to 79400.2 mm3 (-42063.1 mm3, -34.6 % vs Rev 3.6c). Engineering bounds X 126..174, Y 179.5..292.0, Z 188.0..224.8. Print size 48.0 x 36.8 x 112.5, yrear.
+- Walls: nose slot front wall unchanged at 1.98 mm by the same march used on Rev 3.6c (manifest Rev 3.6c value 2.02 mm); wall above the nose slot roofs 4.33 mm; wall above the nose bore tops 3.87 mm; wall above the rear top captive-nut slot roofs 2.17 mm, unchanged from Rev 3.6c; rear mid and low slot roofs 6.21 mm. The lower rear bolt bores are 1.85 mm from the outer side face, the same as Rev 3.6c (side-entry mouth side).
+- Checks: watertight, consistent winding, single body. Overhang flags []. Steep downward face area above the bed 390.4 mm2 (Rev 3.6c 391.7 mm2). r3_08c seating contact unchanged at 520.11 mm2. p08d has 0 overlaps in the plate and small scenes.
+- Viewers: X-Gantry page, master assembly page (META.wires = []), and offline HTML updated. Only the p08d display mesh changed, simplified to 0.5 mm; index buffers checked consistent. STL is the full mesh.
+- Preview: `_rev36e/rev36e_r3_08d_profile.png`.
+- Changed STL: r3_08d only.
+
+## Rev 3.6f (Dec 25 2026): Y leadscrew nut bracket hole check, r3_08e check, M3 captive-nut slot coupon
+Archived before this check (suffix `_rev36e_pre_rev36f`) in `_archive/`: `build_rev3.py`, `scene_rev3.py`, `MANIFEST.md`, `r3_05_y_left_riser_bridge_x1.stl`, `r3_05b_y_nut_tower_x1.stl`, `r3_08e_x_nut_tower_x1.stl`, `r3_08c_upper_nozzle_holder_x1.stl`.
+
+### r3_08c lower nozzle boss (not modified)
+- Lower MK8 nozzle boss: Z 95.9 to 101.5, vertical height **5.6 mm**.
+- Round bore dia **6.8 mm** from Z 95.9 to 98.9 (3.0 mm), centred at X 150, Y 170.
+- Hex pocket AF **7.3 mm** (across corners 8.43 mm) from Z 98.9 to 101.5 (2.6 mm deep).
+
+### r3_05b vs printed Y carriage r3_05
+- Printed Y drive carriage is `r3_05` (Rev 3.6, mirrored left-right in Rev 3.4 when the Y rail/motor moved from bar_L to bar_R). Plate `rev3_queue/edm_plate1a_4part` used this same STL. `r3_06` is the idler roller yoke and has no MGN12H bolt holes.
+- In the assembled right-side position, r3_05 saddle holes are dia 3.4 at (X 280, Y 148.75), (X 300, Y 148.75), (X 280, Y 168.75), (X 300, Y 168.75). Front pair Y 148.75 is the pair used by the bracket. Pattern is symmetric about the rail/leadscrew centre X 290 and about carriage centre Y 158.75.
+- Current r3_05b foot pilots (dia 2.6, drill to 3.2) are at (X 280, Y 148.75) and (X 300, Y 148.75). Centre offset to the carriage holes: **0.00 mm**. Dia 9.0 bore centre is X 290, Z 45, on the Tr8x2 axis. Wall is flush with the carriage front face Y 136.75.
+- Both exported STLs are the Rev 3.4 left-right mirrors of their build functions, and the scene applies the same mirror, so the printed carriage and the bracket stay in the same handedness. A left-right mirror also cannot shift this hole pattern, because the foot holes and the carriage holes are symmetric about X 290.
+- **No geometry change to r3_05b.** Reprinting the carriage is not required. `build_rev3.py` unchanged.
+- r3_08e foot pilots at (X 160, Y 320) and (X 160, Y 340) coincide with the r3_08 right-side MGN12H holes, offset **0.00 mm**. Bore on the X screw axis Y 330, Z 173.
+- Both brackets: watertight, consistent winding, 1 body, overhang flags none, bed contact 150.2 mm2. r3_05b print 18.0 x 19.0 x 25.8 mm, 3.28 cm3, xface upright. r3_08e print 19.0 x 18.0 x 28.0 mm, 3.61 cm3, yfront upright. Rev 3.5f features retained (round dia 9 bore, 2.6 pilots, R1.0 inside fillet, proud flange heads for M3x10).
+- Scene check, 195 items: the only overlaps on either bracket are the three modelled dia 3.0 flange-bolt shanks inside the dia 2.6 pilots (5.27 mm3 each), which clear once the pilots are drilled to 3.2. No printed-part collisions.
+
+### New coupon
+- `r3_m3_nut_slot_coupon_x1.stl`: 76.0 x 22.0 x 8.0 mm, 12.12 cm3, flat, support-free.
+- 5 side-entry slots opening on Y 0, depth 11.0 mm, slot height 3.0 mm (Z 2.5 to 5.5), across-flats widths **5.90, 6.00, 6.10, 6.20, 6.30 mm**.
+- Dia 3.3 mm vertical clearance bore through the centre of each slot (Y 5.5).
+- Top-face engraved labels `5.9`, `6.0`, `6.1`, `6.2`, `6.3`, 0.6 mm deep.
+- Watertight, consistent winding, 1 body, overhang flags none.
+- Preview: `_rev36f/rev36f_brackets_and_coupon.png`.
+
+## Rev 3.8a (Dec 27 2026):  glued ceramic retainer rings + adjustable inner-race spacers
+
+Archived before this change (suffix `_rev38a_pre_retainers`) in `_archive/`: `build_rev3.py`, `scene_rev3.py`, `MANIFEST.md`, `viewer_scene.json`, `wire_edm_rev35_x_gantry_viewer.html`, `r3_09d_ceramic_retainer_flange_x2_rev38a_pre_retainers.stl`, the lower-arm drawings PDF, and the X-Gantry and master assembly page sources. The superseded flange STL was then moved to `_archive/r3_09d_ceramic_retainer_flange_x2_superseded_rev38a.stl`. Nothing deleted.
+
+Why: the old r3_09d flanges had an integral inner-race spacer boss and a cheek over the outer race with clearance, so they were clamped and did not stay on the bearing. the designer wants retainers that glue to the ceramic bearing outer race and spin with it, separate inner-race spacers, and lateral adjustment by changing spacer size so the wire stays vertical under the upper nozzle. Both M8x25 and M8x35 bolts must work with a full nut. No tapped holes in plastic.
+
+Bearing assumption: ceramic 608-2RS taken as 8 x 22 x 7 (r3_lib `BRG_D` 22.0, `BRG_W` 7.0). Inner race OD approx 12.0 (from `spacers_06.py`, marked approx). Race diameters were not measured.
+
+- `r3_09` lower arm unchanged (md5 40a2fa300dc1b700cfaca1afbe59b6a0). `r3_09b` unchanged.
+- New `r3_09d_ceramic_retainer_ring_x2.stl` (qty 2, identical): OD 26.0, axial length 2.70. Outboard face sits 0.30 inboard of the bearing side face. Bore: 45 deg lead-in dia 23.10 at the outboard face, glue land dia 22.30 (0.15 radial glue gap) from z 0.40 to 1.80, opening to dia 22.50 at the lip (0.25 radial clearance). Lips leave the 1.00 wire channel at the bearing mid-plane. 45 deg V funnel to OD 26.0. Prints flat, outboard face down.
+- New `r3_09e_inner_race_spacer_<t>_x2.stl`, t = 1.0, 1.4, 1.8, 2.2, 2.6, 3.0, 3.4, 3.8, 4.2, 4.6, 5.0, 5.4. ID 8.40, OD 11.50, 0.25 edge breaks. They carry the M8 clamp between the arm plate / nut and the stationary inner race. Prints flat.
+- Nominal stack (M8x25): arm plate X 140.0..144.7, left spacer 1.8, bearing 7.0 (X 146.5..153.5), right spacer 1.8, nut X 155.3..161.8, bolt tip X 165.0, 3.2 mm of thread past the nut. Grip 15.3, so 9.7 mm remains for the 6.5 mm nut.
+- Adjustment: wire shift = left spacer - 1.8. Range -0.8 (left spacer 1.0) to +3.6 (left spacer 5.4). With M8x25 and at least 1.25 mm of thread past the nut: -0.8 to +2.4. M8x35 reaches +3.6 with 10.4 mm past the nut. +3.6 is the rail limit: retainer +X edge X 156.8, bottom rail chamfer starts X 157, 0.5 mm gap under the retainer OD.
+- Clearance checks: all spacer combinations from the set with M8x35 protrusion >= 1.25 had zero solid overlap between retainers, spacers, bearing, nut and r3_09. Retainer-to-plate and retainer-to-nut axial gap = spacer thickness + 0.30 (minimum 1.30). Retainer to spacer radial gap about 5.5 mm.
+- Fore/aft (Y): fixed by the round M8 bore in r3_09. Not adjustable without changing the arm; not changed.
+- Scene: `p09d_A`, `p09d_B` now the rings; new `sp09e_L`, `sp09e_R`; front bolt shank drawn to the M8x25 tip X 165.0 (rear bolt shank also drawn to X 165.0, visual only).
+- Checks: all new STLs watertight, 1 body, overhang flags none, flat print.
+- Drawings: `project files close-up, ring/spacer sheet, spacer options sheet, combined PDF.

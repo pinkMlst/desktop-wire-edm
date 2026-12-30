@@ -1,0 +1,50 @@
+{
+  "nominal_overlaps_mm3": 1.536,
+  "overlaps": [
+    [
+      "wire_cut",
+      "blank",
+      1.536
+    ]
+  ],
+  "plumb_dx_mm": 0.0,
+  "plumb_deg": 0.0,
+  "throat_mm": 46.19999999999999,
+  "y_travel": [
+    40.0,
+    130.0
+  ],
+  "x_travel": [
+    63.0,
+    267.0
+  ],
+  "y_travel_blank": [
+    40.0,
+    132.0
+  ],
+  "x_travel_blank": [
+    83.0,
+    247.0
+  ],
+  "gaps": {
+    "blank|wire_return": 34.04,
+    "blank|p09": 32.0,
+    "p07|p09": 41.36,
+    "p07|wire_return": 45.33,
+    "blank|p09b": 42.31,
+    "p09|tank": 0.93,
+    "p09|tank_rim": 0.3,
+    "p08b|plate01_up_L": 9.0,
+    "p08b|plate01_up_R": 9.0,
+    "spool_supply|plate01_up_L": 21.96,
+    "spool_supply|plate01_up_R": 21.96,
+    "spool_supply|p08": 5.0,
+    "spool_supply|spool_take": 24.41,
+    "spool_supply|p10": 6.93,
+    "p08b|p10": 18.54,
+    "wire_to_take|p09": 1.34,
+    "wire_return|p09": 1.34,
+    "wire_return|tank_rim": 5.14,
+    "wire_return|tank": 5.77
+  }
+}

@@ -1,0 +1,23 @@
+import sys, json, base64
+sys.path.insert(0, "project files")
+import numpy as np
+import scene_rev3 as sc
+from r3_lib import *
+S = sc.build("plate")
+GID = {"Frame": "frame", "Tank & Water": "tank", "Moving-X Wire C-Frame": "cframe", "Dual-Supported Y 3-Sided U-Table + Clamps": "utable", "Electronics Boxes": "elec", "Workpiece": "work"}
+items = []; verts = []; idx = []; vo = 0; io = 0
+for n, it in S.items():
+    if n.startswith("_"): continue
+    m = it.man.simplify(0.2) if it.kind != "wire" else it.man
+    me = m.to_mesh(); V = np.asarray(me.vert_properties)[:, :3]; F = np.asarray(me.tri_verts)
+    q = np.clip(np.round((V + 100.0) / 0.01), 0, 65535).astype(np.uint16)
+    g = GID[it.ui]
+    items.append(dict(n=n, g=g, mv=it.grp, c=it.color, k=it.kind, vo=vo, vn=len(V), io=io, tn=len(F)))
+    verts.append(q.reshape(-1)); idx.append(F.astype(np.uint16).reshape(-1)); vo += len(V); io += len(F)
+vb = np.concatenate(verts).astype("<u2").tobytes(); ib = np.concatenate(idx).astype("<u2").tobytes()
+meta = dict(items=items, nv=int(vo), nt=int(io), yw=YW, ytn=YT_NOM, xc=XC, xmin=XW_MIN, xmax=XW_MAX, ymin=YT_MIN, ymax=YT_MAX, dcut=D_CUT, pe=PART_EDGE, ret=Y_RET)
+json.dump(dict(meta=meta, v=base64.b64encode(vb).decode(), i=base64.b64encode(ib).decode()), open("project files", "w"))
+from collections import Counter
+print("items", len(items), "verts", vo, "tris", io, "b64 KB", (len(vb) + len(ib)) * 4 // 3 // 1024)
+print(Counter((i["g"], i["mv"]) for i in items))
+bb = np.array([S[n].bb for n in S if not n.startswith("_")]); print("scene bbox", bb[:,0].min(0), bb[:,1].max(0))

@@ -6,9 +6,9 @@ import numpy as np
 import trimesh
 from manifold3d import Manifold, Mesh
 
-STL_R1 = "/workspace/wire_edm_stls/"
+STL_R1 = "project files"
 STL_R2 = "./"
-RIMS   = "/workspace/edm_tank_rims/"
+RIMS   = "project files"
 
 with open(STL_R2 + "build_summary.json") as f:
     SUMMARY = {r["file"]: r for r in json.load(f)}

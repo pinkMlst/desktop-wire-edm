@@ -1,0 +1,105 @@
+# Desktop Wire EDM Rev 3.3 manifest (integrated box T-brackets, Dec 23 2026)
+
+Rev 3.2 is backed up in _prev_rev32/. Frame: X right, Y rear, Z up, all mm. Printed in ABS, support-free. HOLD: nothing has been sent to the print coordinator; all STLs wait for the designer's approval.
+
+## What changed from Rev 3.2
+1. **Rear gusset slabs (r3_02a/b) removed, and only 6 T-plates are needed.** Four front 60 x 60 x 5 T-plates plus the two lower rear T-plates (tplr_bot_L/R). The two upper rear T-plates are gone: the Logic and Power boxes now sit low on the rear face and act as the upper rear T-brackets. All 6 T-plates are already printed.
+2. **Box mounting = integrated T-bracket.** Each box base (r3_13 Logic, r3_11 Power) has a 5 mm rear plate flush with the box floor at Y 340 to 345 (the first layers on the bed, no overhang). The ears and 10 mm spacers are gone. Each bracket bolts with 2 M3 + sliding T-nuts into the beam rear T-slot (Z 138) and 2 M3 + sliding T-nuts into its column rear T-slot (see Box bracket section). Boxes were moved down 24 mm, in by 10 mm (back walls flush at Y 340 with column and beam rear faces) and 6 mm toward the centre.
+3. **Strain relief.** Open-topped U-slots in the box walls, matching clamping teeth on the lids (r3_14 / r3_12). Gate+GND and Sense pass straight across the lane in aligned slots (Z 137 and 127).
+4. **Power Board turned 180 deg** so every pad faces the Logic box. PSU pair enters through the bottom wall, spark pair leaves through the bottom wall (slot X 172.2, plane Y 386).
+5. **50 W 10 ohm RX24 resistor** lies flat on the rear 2020 bar (bar_Rr), slanted 28.3 deg so both ears sit on the T-slot centreline (2 M3 screws + 2 sliding T-nuts). Lugs at X 131 / Y 346 (rear) and X 189 / Y 314 (front).
+6. **Uno + CNC Shield V3 enclosure** r3_15a base + r3_15b vented lid (USB-B window, U-slots for X stepper, Y stepper and the 12 V pair, vents over both A4988 heatsinks). It is in the Enclosures toggle.
+7. **Spool rides on the X carriage** (Rev 3.3e): r3_08f cradle on the saddle plate directly above the MGN12H, M8 axle along X at Y 336, Z 218 (moves with the wire). r3_17, r3_17b, r3_17c, pulleys F0/F1/F2 and the stretching span wire are gone (old STLs in _prev_spool_rear/); only F3 remains. Wire runs straight from the spool bottom to F3 through flared channels in r3_08 (hanger), r3_08c and r3_08d (underside groove).
+8. **12 V distribution** is two 5-port Wago 221-415 lever nuts (+12 V and GND, 30 x 18 x 8.5 mm each), GND nut stacked on the +12 V nut, ports facing -Y.
+
+
+## Rev 3.3e update (carriage spool)
+- r3_08f spool cradle: print bbox 48 x 52 x 64.5 mm, 29.41 cm3, flat, 0 overhang flags, 0 bridge islands (offsets 0.17 and 0.23). Engineering bbox X 126..174, Y 300..352, Z 167..231.5. Fasteners: 2 M3 down into the saddle plate (X 137 and 163, Y 308.5), 2 M3 from the hanger front at X 141.5 and 158.5, Z 170, M8 x 60 axle with nylon-lock nut, felt drag washer left, plain washer right. Pointed-arch tunnels clear the X lead screw.
+- r3_08: gusset triangle replaced by a solid saddle-to-hanger block; gabled wire window through the hanger; rear skirt has 45 deg ends; F2 pilot removed; pilots are teardrops; 0 bridge islands.
+- r3_08c: gabled wire passage; nozzle bolts moved to X 143 and 157. r3_08d: widened to 40 mm behind Y 205 with an underside wire channel; nozzle holder pilots moved to X 143 and 157; take-up screws at X 129 and 134, Y 288 (heat-set inserts in r3_10). 0 bridge islands. r3_08c keeps 8 small slivers that were already there (9 before).
+- r3_09: ribs run to the arch top (Z 120) and a 2.4 mm 45 deg fillet sits under the arch at the stem rear face. r3_10: 6 mm plate with 3 gusset ribs, flange shortened to X 94..137, corner relief against the 60 mm spool wire.
+- Tank rim v4 loaded; TY = 166.3. Clearances: table legs 0.2 mm, J-arm stem 0.3 mm, r3_05 0.2 mm, r3_06 0.2 mm, r3_08 1.2 mm.
+- Crossbar r3_07c now sits 14 mm further back so its M3 holes land inside the side Y-slots (yt+34); small variant has screws and T-nuts. On the Page it is the "Small-part crossbar" toggle (off by default; hides the plate clamps and blank while on).
+- Audits: audit_rev3 plate nominal, extremes and 101-pose grid: 0.000 mm3 overlaps; small nominal and grid: 0; audit_cables grid: 0 cable overlaps, tightest 0.05 mm (lid teeth, intended); audit_wire as above.
+
+## Parts (build_rev3.py, 24 STL files)
+| file | qty | extents mm | print orientation | vol cm3 | est g ABS |
+|---|---|---|---|---|---|
+| r3_03x_x_motor_mount_x1.stl | 1 | 44 x 76 x 48 | xface (motor-plate face down) | 34.8 | 19.8 |
+| r3_03y_y_motor_mount_x1.stl | 1 | 66.5 x 44 x 68 | yfront (motor-plate face down) | 35.2 | 20.1 |
+| r3_04y_y_rear_end_block_trimmed_x1.stl | 1 | 34 x 62 x 53 | yrear | 16.5 | 9.4 |
+| r3_05_y_left_riser_bridge_x1.stl | 1 | 85 x 66.7 x 48 | yfront | 80.0 | 45.7 |
+| r3_05b_y_nut_tower_x1.stl | 1 | 18 x 18 x 23 | xface | 2.5 | 1.5 |
+| r3_06_y_right_roller_yoke_riser_bridge_x1.stl | 1 | 110 x 70.4 x 60 | yfront | 120.1 | 68.7 |
+| r3_07_stationary_u_table_x1.stl | 1 | 187.6 x 120 x 8 | flat | 40.7 | 23.3 |
+| r3_07b_edge_clamp_bar_x2.stl | 2 | 9 x 24 x 6 | flat | 1.1 | 0.7 |
+| r3_07c_small_part_crossbar_x1.stl | 1 | 170.6 x 20 x 8 | flat | 22.0 | 12.6 |
+| r3_08_moving_c_frame_carriage_x1.stl | 1 | 57 x 124 x 48 | xface | 67.8 | 38.8 |
+| r3_08c_upper_nozzle_holder_x1.stl | 1 | 40.5 x 92.1 x 20 | xface | 19.7 | 11.3 |
+| r3_08d_upper_arm_x1.stl | 1 | 48 x 162 x 40 | upside | 200.1 | 114.4 |
+| r3_08e_x_nut_tower_x1.stl | 1 | 18 x 18 x 28 | yfront | 3.3 | 1.9 |
+| r3_09_lower_underpass_arm_x1.stl | 1 | 121 x 154.5 x 20 | xface | 36.8 | 21.0 |
+| r3_08f_spool_cradle_x1.stl | 1 | 48 x 52 x 64.5 | flat | 29.4 | 16.8 |
+| r3_09b_rear_abs_pulley_x2.stl | 2 | 22 x 22 x 7 | flat | 2.2 | 1.3 |
+| r3_09d_ceramic_retainer_flange_x2.stl | 2 | 26 x 26 x 1.8 | flat | 0.7 | 0.4 |
+| r3_10_worm_takeup_bracket_x1.stl | 1 | 44 x 60 x 12.2 | yrear | 16.9 | 9.7 |
+| r3_11_power_box_base_x1.stl | 1 | 86.3 x 104.2 x 47 | yfront | 60.5 | 34.6 |
+| r3_12_power_box_lid_x1.stl | 1 | 88.6 x 68.6 x 21.5 | yrear | 19.8 | 11.4 |
+| r3_13_logic_box_base_x1.stl | 1 | 86.3 x 105.8 x 33 | yfront | 47.5 | 27.2 |
+| r3_14_logic_box_lid_x1.stl | 1 | 88.6 x 68.6 x 9 | yrear | 19.0 | 10.9 |
+| r3_15a_uno_enclosure_base_x1.stl | 1 | 104.6 x 81.6 x 43 | flat | 62.1 | 35.5 |
+| r3_15b_uno_enclosure_lid_x1.stl | 1 | 104.6 x 81.6 x 13.5 | upside | 25.4 | 14.5 |
+
+## Wire cut lengths (twist take-up and pad stubs included; add about 6 mm per end for strip and ring lug; Wago ends include the 11 mm insertion)
+| conductor | mm | in |
+|---|---|---|
+| DROK + terminal -> resistor lug (front) | 259 | 10.20 |
+| Resistor lug (rear) -> Power Board HV-in pad | 118 | 4.64 |
+| DROK - terminal -> Power Board GND pad | 279 | 10.99 |
+| Logic gate (TC4420 OUT) -> Power gate pad | 117 | 4.60 |
+| Logic GND -> Power source/GND pad | 117 | 4.60 |
+| Power sense + -> Logic divider + | 66 | 2.60 |
+| Power sense - -> Logic divider - | 66 | 2.60 |
+| Power spark + (red) -> workpiece clamp | 631 | 24.86 |
+| Power spark - (black) -> upper wire guide | 571 | 22.49 |
+| 12 V supply + -> Wago +12 V (supply port) | 74 | 2.91 |
+| 12 V supply GND -> Wago GND (supply port) | 74 | 2.91 |
+| Wago +12 V -> Logic Board 12 V+ | 538 | 21.20 |
+| Wago GND -> Logic Board GND | 538 | 21.20 |
+| Wago +12 V -> CNC Shield V3 + terminal | 117 | 4.60 |
+| Wago GND -> CNC Shield V3 - terminal | 117 | 4.60 |
+| Wago +12 V -> pump + | 226 | 8.89 |
+| Wago GND -> pump - | 226 | 8.89 |
+| Wago +12 V -> worm motor + | 669 | 26.35 |
+| Wago GND -> worm motor - | 669 | 26.35 |
+| X stepper cable (Shield X header -> motor) | 234 | 9.23 |
+| Y stepper cable (Shield Y header -> motor) | 595 | 23.43 |
+
+## Motor mount upgrade (replaces the old 03_nema17_end_mount_x2.stl, now unused)
+- r3_03y: 8 mm motor plate, foot on the front cross bar (2 M3 into the front T-slot), leg on the left Y rail (2 M3 into its left T-slot). Closest real clearances (sampled, over 5 extreme poses): carY 26.5 mm, front-left corner plate 0.2 mm (0.5 mm lifted foot), railY 4 mm.
+- r3_03x: 8 mm motor plate, rear leg (2 M3 into the beam rear T-slot, Z 138) and bottom leg (2 M3 into the beam bottom T-slot, Y 330). railX 4 mm, T-plates 6 mm, carX 15.8 mm.
+- r3_15a fix: bench-screw bore ceilings are now 45 deg cones and the USB-B window roof is a pointed 45 deg arch, so the slicer finds no flat bridges.
+- Audits after the change: see below, all still 0.000 mm3.
+
+## Slicer fix: long bridging on r3_05 (Dec 23 2026)
+- Cause: the Tr8x2 flange clearance notch was a rectangular slot (23 x 4 x 6 mm, through the plate) whose flat ceiling printed as a 22 mm bridge in yfront orientation. The Rev 3 carriage r3_08 had the same notch (24 mm bridge).
+- Fix (build_rev3.py `flange_pocket_y` / `flange_pocket_x`): the slot is now a R11.3 flange scallop plus a 45 deg conical roof, so there is no flat ceiling. Both parts stay watertight, 1 body, 0 overhang flags. Remaining slicer islands on r3_05 are only the ceilings of the horizontal Ø2.5 to Ø3.4 screw holes (short side 1.2 mm max).
+- Plate isos: plate1_isos.png, plate2_isos.png, one-bed layouts inside them.
+
+## Box bracket upgrade (lowered enclosures, Dec 23 2026)
+- Boxes (r3_13 Logic, r3_11 Power): world Z 85.2 to 142.8 for the box body (cavity Z 88 to 140), Z 79.7 to 148.3 including the lugs, bracket plate Z 62 to 148. Back walls flush at Y 340 (rear faces of col_L, col_R, beam). Both boxes were shifted X -6 from the old layout so the Power wing (X to 258.5) clears p04_X (X 260) and the Logic wing (X from 37.5) clears the p03_X rear leg (X 36). Spool riser/slab moved the same 6 mm to X 144.2 to 153.4 (spool axle X 148.8).
+- Bracket shape: wing (on the beam rear face, Z 126 to 148) + strap + stem (on the column rear face, Z 62 to 86.5), all 5 mm thick, Y 340 to 345, outside the board footprint. Heads face the rear (+Y) and are reachable with a 2.5 mm Allen key (nearest box geometry 8.25 mm from the Z 80 axis).
+- Logic (r3_13): beam M3 at X 43.0 and 53.5, Z 138. Column L M3 at X 72, Z 68 and Z 80 (T-nuts in col_L rear slot).
+- Power (r3_11): beam M3 at X 244.0 and 254.5, Z 138. Column R M3 at X 228, Z 68 and Z 80 (T-nuts in col_R rear slot).
+- Closest clearances (sampled): Logic box to p03_X 1.5 mm, Power box to p04_X 1.5 mm, both boxes to tplr_bot_L/R 2.0 mm, to railX 4.0 mm, to carX 2.7 mm, to the spool riser r3_17b 0.9 mm (superseded: no rear spool riser any more). Lugs are 7 mm so their bottoms (Z 141.3) clear the beam bolt heads (Z 140.75). RX24 resistor and DROK PSU are not within the 12 closest parts.
+- Cables rerouted in the new box frame (BOX_SHIFT -6, -10, -24); U-slots and lid teeth kept. Cut lengths changed: Resistor lug (rear) to Power Board HV-in pad: 153 -> 118; DROK - terminal to Power Board GND pad: 288 -> 279; Power spark + (red) to workpiece clamp: 615 -> 631; Power spark - (black) to upper wire guide: 555 -> 571; Wago +12 V to Logic Board 12 V+: 509 -> 538; Wago GND to Logic Board GND: 509 -> 538.
+- Renders: plate1_isos.png now shows 6 pieces (no T-plates), rear_enclosures_tbracket.png shows the bracket.
+
+## Audits (all pass)
+- audit_rev3.py plate and small: nominal, 4 extremes, 101-pose grid: 0.000 mm3 real overlaps.
+- audit_cables.py: nominal, extremes, 101-pose grid: 0 cable overlaps, 0 taut cables. Tightest cable to part gap 0.05 mm is the nominal strand envelope against the lid tooth tips (they are meant to clamp).
+- audit_wire.py (105 poses x spool fill and axial cases): 0 overlaps of the supply wire with any part, plumb 0.000 deg, carriage wire X and Y error 0.000 mm. Entry onto F3: vertical descent 9.1 deg (empty) to 5.3 deg (full 48 mm spool), 3.5 deg (full 60 mm spool); horizontal fleet 5.6 deg worst case over +-16 mm of spool width. Wire gaps (48 mm / 60 mm spool): lead screw 16.9 / 12.2 mm, nut flange 10.3 / 5.9 mm, nut tower 7.6 / 3.3 mm, cradle 1.6 mm, channel walls 0.8 mm, r3_10 3.0 / 2.6 mm.
+
+## Notes
+- Wago nut size follows the designer's figure of about 30 x 18 x 8.5 mm. Check against the real nuts before gluing.
+- The single M5 on the spool riser relies on the flat slab pressed on the beam rear face for torque; add a second screw into the beam top if the spool feels loose.

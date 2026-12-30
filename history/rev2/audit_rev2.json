@@ -1,0 +1,21 @@
+{
+  "nominal_overlaps": [],
+  "wire_lateral_offset_mm": 0.0,
+  "wire_plumb_deg": 0.0,
+  "y_travel_mm": [
+    40.0,
+    130.0
+  ],
+  "x_travel_mm": [
+    63.0,
+    267.0
+  ],
+  "y_travel_with_blank_mm": [
+    40.0,
+    124.0
+  ],
+  "x_travel_with_blank_mm": [
+    63.0,
+    267.0
+  ]
+}

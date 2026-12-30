@@ -1,6 +1,6 @@
 """Rev 3 full assembly (nominal pose) with motion groups. grp: '' static, 'x' wire C-frame (moves in X), 'y' table group (moves in Y)."""
 import sys, math, json
-sys.path.insert(0, "."); sys.path.insert(0, ".")
+sys.path.insert(0, "project files"); sys.path.insert(0, "project files")
 import numpy as np, trimesh
 import scene_rev2 as sr
 from r3_lib import *
@@ -39,21 +39,21 @@ def wire_polys(xw, r=None, u=0.0):
     r = SPOOL["r_mid"] if r is None else r
     b, Ps, Pf = wire_geom(r)
     wrap = arc_pts((F3_Y, F3_Z), F_R, 90 + math.degrees(b), 180, lambda a_, b_: (xw, a_, b_), 8)
-    # rev-update (Rev 3.8u): F3 front -> internal tangent to the rear of F4 -> wrap on the rear of F4 -> tangent to the nozzle top.
-    g = f4_wire_rev()
+    #  (Rev 3.8u): F3 front -> internal tangent to the rear of F4 -> wrap on the rear of F4 -> tangent to the nozzle top.
+    g = f4_wire_ld137()
     a_leave = math.degrees(math.atan2(g['p1'][1] - F3_Z, g['p1'][0] - F3_Y)) % 360.0
     wrap = arc_pts((F3_Y, F3_Z), F_R, 90 + math.degrees(b), a_leave, lambda a_, b_: (xw, a_, b_), 8)
     a_in, a_out = g['a_in'], g['a_out']
     sweep = (a_in - a_out) % 360.0
-    arc4 = arc_pts((B.F4_Y_rev, B.F4_Z_rev), F_R, a_in, a_in + ((a_out - a_in + 180.0) % 360.0 - 180.0), lambda a_, b_: (xw, a_, b_), 8)
-    carr = [(xw + u, Ps[0], Ps[1])] + wrap + [(xw, g['p2'][0], g['p2'][1])] + arc4 + [(xw, g['pd'][0], g['pd'][1]), (xw, YW, NOZ_TOP_Z_rev)]
+    arc4 = arc_pts((B.F4_Y_LD137, B.F4_Z_LD137), F_R, a_in, a_in + ((a_out - a_in + 180.0) % 360.0 - 180.0), lambda a_, b_: (xw, a_, b_), 8)
+    carr = [(xw + u, Ps[0], Ps[1])] + wrap + [(xw, g['p2'][0], g['p2'][1])] + arc4 + [(xw, g['pd'][0], g['pd'][1]), (xw, YW, NOZ_TOP_Z_LD137)]
     return [], [], carr
 
-NOZ_TOP_Z_rev = LEDGE_Z + HEX_H + TH   # 107.5, top of the MK8 thread
-def f4_wire_rev():
-    """rev-update wire path geometry in the (Y, Z) plane, wire centre on the pulley radius F_R."""
-    C1 = np.array([F3_Y, F3_Z]); C2 = np.array([B.F4_Y_rev, B.F4_Z_rev]); R = F_R
-    Tn = np.array([YW, NOZ_TOP_Z_rev])
+NOZ_TOP_Z_LD137 = LEDGE_Z + HEX_H + TH   # 107.5, top of the MK8 thread
+def f4_wire_ld137():
+    """ wire path geometry in the (Y, Z) plane, wire centre on the pulley radius F_R."""
+    C1 = np.array([F3_Y, F3_Z]); C2 = np.array([B.F4_Y_LD137, B.F4_Z_LD137]); R = F_R
+    Tn = np.array([YW, NOZ_TOP_Z_LD137])
     d = C2 - C1; D = np.linalg.norm(d); u = d / D; perp = np.array([-u[1], u[0]])
     k = (2.0 * R) / D
     best = None
@@ -74,7 +74,7 @@ def f4_wire_rev():
     return dict(p1=p1, p2=p2, pd=pd, a_in=pol(p2), a_out=pol(pd))
 
 def tank_items(orient="ccw"):
-    """acrylic tank (portrait), the slicer top rim and bottom cradle rotated +-90 deg about the tank centre"""
+    """acrylic tank (portrait), the print coordinator top rim and bottom cradle rotated +-90 deg about the tank centre"""
     import scene_rev2 as srr
     zb = srr.BENCH + 2.4; H = 103.0; zt = zb + H
     def rect_pts(wx, wy, z):
@@ -89,8 +89,8 @@ def tank_items(orient="ccw"):
     rim = srr.place(rim, Rm, (TX, TY, zt))
     cr = srr.load_stl(srr.RIMS + "edm_tank_bottom_cradle.stl")
     cr = srr.place(cr, Rm, (TX, TY, srr.BENCH))
-    return dict(tank=(shell, "#74c0fc", "Acrylic tank 200x252.4x103 (portrait)"), tank_rim=(from_tm(rim), COL["rim"], "the slicer top rim (rotated %+d deg)" % ang),
-                tank_cradle=(from_tm(cr), COL["rim"], "the slicer bottom cradle (rotated %+d deg)" % ang))
+    return dict(tank=(shell, "#74c0fc", "Acrylic tank 200x252.4x103 (portrait)"), tank_rim=(from_tm(rim), COL["rim"], "the print coordinator top rim (rotated %+d deg)" % ang),
+                tank_cradle=(from_tm(cr), COL["rim"], "the print coordinator bottom cradle (rotated %+d deg)" % ang))
 
 def build(variant="plate", orient="ccw"):
     S = {}
@@ -155,7 +155,7 @@ def build(variant="plate", orient="ccw"):
     add("coupX", cyl_x(19, BX0-2, BX0+23, YB, zs), "hw", COL["hw"], "", "5-8 coupler (X)", "Frame")
     add("screwX", cyl_x(8, BX0+13, BX0+313, YB, zs), "hw", COL["hw"], "", "Tr8x2 300 (X)", "Frame")
     add("brgX", tube_x(22, 8, BX0+302.5, BX0+309.5, YB, zs), "hw", COL["hw"], "", "608ZZ (X)", "Frame")
-    COLS_37 = {"L": 85.0, "R": 215.0}   # rev-update the measured rear column spacing, col_L X 75..95, col_R X 205..225 (110 mm gap, 75 mm from edges)
+    COLS_37 = {"L": 85.0, "R": 215.0}   # : the designer's measured rear column spacing, col_L X 75..95, col_R X 205..225 (110 mm gap, 75 mm from edges)
     for sd, cx_ in COLS_37.items():
         add("col_" + sd, box(cx_ - 10, cx_ + 10, YB - 10, YB + 10, COL_Z0, COL_Z1), "bar", COL["bar"], "", "2020 column %s (cut 108.0 mm)" % sd, "Frame")
     T02 = sr.load_stl(sr.STL_R1 + "02_2020_t_plate_x6.stl")
@@ -186,10 +186,10 @@ def build(variant="plate", orient="ccw"):
     add("psu_post_pos", cyl_y(13, P_["y1"], P_["y1"] + 14, 232.0, 24) + cyl_y(15, P_["y1"] + 9, P_["y1"] + 14, 232.0, 24), "elec", "#e03131", "", "DROK output + terminal", EL)
     add("psu_post_neg", cyl_y(13, P_["y1"], P_["y1"] + 14, 250.0, 24) + cyl_y(15, P_["y1"] + 9, P_["y1"] + 14, 250.0, 24), "elec", "#212529", "", "DROK output - terminal", EL)
     add("psu_switch", box(P_["x0"] - 4, P_["x0"], 395, 421, 20, 32) + box(P_["x0"] - 6, P_["x0"] - 4, 402, 410, 23, 29), "elec", "#c92a2a", "", "DROK 110/220 V side switch", EL)
-    # rev-update unified 3-board vertical enclosure r3_17a / r3_17b on the rear faces of both columns (replaces r3_11..r3_14 and r3_15a/b)
+    # : unified 3-board vertical enclosure r3_17a / r3_17b on the rear faces of both columns (replaces r3_11..r3_14 and r3_15a/b)
     import enclosure37_unified as EU
     import importlib.util as _ilu
-    _spec = _ilu.spec_from_file_location("boards37", "./_rev37_enclosure/detail/boards.py")
+    _spec = _ilu.spec_from_file_location("boards37", "project files")
     _bd = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_bd)
     add("r3_17a", EU.build_base(), "print", "#e8914f", "", "r3_17a unified 3-board enclosure base (Logic -X, Power middle, Uno + CNC Shield +X, USB-B up)", EL, "r3_17a")
     add("r3_17b", EU.build_lid(), "print", "#f3c08e", "", "r3_17b unified enclosure vented lid with internal +12V / GND stud busbar on the Logic side, studs moved to X 74, divider shortened, two anti-rotation tabs for the internal PWM controller (Rev 3.8q)", EL, "r3_17b")
@@ -209,10 +209,10 @@ def build(variant="plate", orient="ccw"):
             _tt = _t if _tt is None else _tt + _t
     add("bolts_r3_17", _bl, "hw", COL["hw"], "", "M3 bolts (4) mounting r3_17a to the column rear T-slots", EL)
     add("tnuts_r3_17", _tt, "hw", "#adb5bd", "", "M3 sliding T-nuts (4) for r3_17a in the column rear T-slots", EL)
-    # rev-update internal 12 V stud busbar hardware on the Logic side of the r3_17b lid (M3x10 studs, 4 ring lugs + nut per post)
+    # : internal 12 V stud busbar hardware on the Logic side of the r3_17b lid (M3x10 studs, 4 ring lugs + nut per post)
     for _bn, (_bm, _bc, _blab) in EU.busbar_hardware(10.0, 4).items():
         add(_bn, _bm, "hw", _bc, "", _blab, EL)
-    # Rev 3.8q: PWM controller wholly inside the Logic bay, partition A intact, pot 8 mm from the +X board edge; Rev 3.8p: PWM controller inside the Logic bay, pot shaft up through the top wall; external r3_17c housing removed
+    # Rev 3.8q ( fix): PWM controller wholly inside the Logic bay, partition A intact, pot 8 mm from the +X board edge; Rev 3.8p ( inside): PWM controller inside the Logic bay, pot shaft up through the top wall; external r3_17c housing removed
     for _pn, (_pm, _pc, _plab) in EU.pwm_hardware().items():
         add(_pn, _pm, "hw", _pc, "", _plab, EL)
     # ---------------- table group (moves in Y) ----------------
@@ -227,17 +227,7 @@ def build(variant="plate", orient="ccw"):
     add("nutY_preload", tube_y(15.0, 8.4, yf - 25.0, yf - 20.0, xL, SHAFT_Z), "hw", "#b8862f", "y", "brass preload nut 15 mm OD (Y)", G)
     for i_, (bx_, bz_) in enumerate(((10.0, 53.0), (2.0, 45.0), (18.0, 45.0))):
         add("nboltY%d" % i_, cyl_y(3.0, cy - 19.0, cy - 16.0, bx_, bz_) + cyl_y(5.5, cy - 16.0, cy - 13.0, bx_, bz_), "hw", COL["hw"], "y", "M3x10 flange bolt from behind (Y)", G)
-    add("p06", B.build_06(), "print", COL["yfeed"], "y", "r3_06 right roller yoke + riser + bridge", G, "r3_06")
-    for i, dy in enumerate((-20.0, 20.0)):
-        o = B.XR - 330.0
-        add(f"rollR{i}", tube_x(22, 8, 286.465, 293.535, cy+dy, B.AX_Z_06), "hw", COL["hw"], "y", "608ZZ roller 7.07 wide on bar_L, centered over the V-slot (final X 6.465..13.535, centre X 10.0), seated 1.12 mm into the V-groove, axle Z 29.88", G)
-        add(f"rboltR{i}", cyl_x(8, 307.5+o, 353.7+o, cy+dy, B.AX_Z_06), "hw", COL["hw"], "y", "M8x46 roller bolt", G)
-        add(f"rboltHR{i}", cyl_x(13, 307.5+o, 312.8+o, cy+dy, B.AX_Z_06, 6), "hw", COL["hw"], "y", "bolt head", G)
-        add(f"rnutR{i}", tube_x(14.4, 8, 347.2+o, 353.7+o, cy+dy, B.AX_Z_06, 6), "hw", COL["hw"], "y", "M8 nut", G)
-        # rev-update centered inner-race spacers r3_06d 7.05 + 7.05.
-        # Stack 7.05 + 7.07 + 7.05 = 21.17 in the 21.20 clevis gap (0.03 running clearance, 0.015 each side); bearing final X 6.465..13.535.
-        add(f"rspcI{i}", tube_x(11.6, 8.4, 279.415, 286.465, cy+dy, B.AX_Z_06), "hw", "#f4a261", "y", "r3_06d centered spacer 7.05 mm (inboard, inner race only)", G)
-        add(f"rspcO{i}", tube_x(11.6, 8.4, 293.535, 300.585, cy+dy, B.AX_Z_06), "hw", "#f4a261", "y", "r3_06d centered spacer 7.05 mm (outboard, inner race only)", G)
+    # Rev 3.8z7: unused Y idler side r3_06 and its roller hardware removed; archived in _archive/removed_y_idler_r3_06_20261230.
     add("utable", B.build_07(), "print", COL["table"], "y", "r3_07 stationary U table (3 sides)", G, "r3_07")
     yt = YT_NOM
     if variant == "plate":
@@ -275,7 +265,7 @@ def build(variant="plate", orient="ccw"):
         add("nboltX%d" % i_, cyl_x(3.0, 166.0, 169.0, by_, bz_) + cyl_x(5.5, 163.0, 166.0, by_, bz_), "hw", COL["hw"], "x", "M3x10 flange bolt from behind (X)", G)
     pul = B.build_09b().translate([0, 0, -PUL_W/2]).rotate([0, 90, 0]).translate([XC, Y_PUL_R, Z_PUL_R])
     add("p09b", pul, "print", COL["cframe"], "x", "r3_09b ABS return pulley", G, "r3_09b")
-    # Rev 3.8c: one r3_09d guide sleeve slides over and glues to the ceramic outer race and spins with it; r3_09e inner-race spacers carry the M8 clamp.
+    # Rev 3.8c (): one r3_09d guide sleeve slides over and glues to the ceramic outer race and spins with it; r3_09e inner-race spacers carry the M8 clamp.
     # Nominal spacers 1.8 + 1.8 (M8x25). Swap spacer sizes to shift the bearing along X (see MANIFEST Rev 3.8a / 3.8c).
     spL, spR = B.SP_L_NOM, B.SP_R_NOM
     bL = B.P09_PLATE_FACE + spL; bR = bL + BRG_W
@@ -308,9 +298,9 @@ def build(variant="plate", orient="ccw"):
     SGP = "Stationary Wire Supply"
     add("p08f", B.build_08f(), "print", COL["post"], "x", "r3_08f spool cradle (M8 axle at Y 336, Z 218; bolts to saddle plate and hanger)", SGP, "r3_08f")
     zc_, yc_ = SPOOL_ZC, SPOOL_YC
-    # rev-update the spool is 45 mm wide (X 127.5..172.5); 2 mm flanges. Sits in the 51 mm inner gap with 2 mm felt (left) and 2 mm plain washer (right), 1 mm running clearance each side.
+    # : the designer's spool is 45 mm wide (X 127.5..172.5); 2 mm flanges. Sits in the 51 mm inner gap with 2 mm felt (left) and 2 mm plain washer (right), 1 mm running clearance each side.
     spool = (cyl_x(SP_FL_D, XC - 22.5, XC - 20.5, yc_, zc_, 48) + cyl_x(SP_FL_D, XC + 20.5, XC + 22.5, yc_, zc_, 48) + cyl_x(SP_BARREL_D, XC - 22.5, XC + 22.5, yc_, zc_, 48)) - cyl_x(SP_BORE, XC - 23.5, XC + 23.5, yc_, zc_, 24)
-    add("spool_supply", spool, "hw", "#ffa94d", "x", "supply spool, 45 mm wide as measured by the builder (48 mm flange, 24 barrel, bore 10); rides on the carriage", SGP)
+    add("spool_supply", spool, "hw", "#ffa94d", "x", "supply spool, 45 mm wide as measured by the designer (48 mm flange, 24 barrel, bore 10); rides on the carriage", SGP)
     add("bolt_spool", cyl_x(4.0, XC - 33.5, XC + 43.5, yc_, zc_, 24) + cyl_x(7.5, XC - 36.8, XC - 31.5, yc_, zc_, 6), "hw", COL["hw"], "x", "M8x75 spool axle bolt (hex head left)", SGP)
     add("nut_adjust", tube_x(14.4, 8.0, XC + 31.5, XC + 38.0, yc_, zc_, 6), "hw", COL["hw"], "x", "M8 nylon-lock nut (axle, right)", SGP)
     add("felt_spool", tube_x(18.0, 8.4, XC - 24.5, XC - 22.5, yc_, zc_, 32) , "hw", "#868e96", "x", "felt drag washer (left)", SGP)
@@ -322,10 +312,10 @@ def build(variant="plate", orient="ccw"):
     add("pul_F3", cyl_x(2*F_R, XC-F_W/2, XC+F_W/2, F3_Y, F3_Z, 48) - cyl_x(3.0, XC-3, XC+3, F3_Y, F3_Z, 24), "hw", "#e9ecef", "x", "F3 623 V-groove pulley (above the guide)", G)
     add("bolt_F3", cyl_x(3.0, XC-12.0, XC+2.4, F3_Y, F3_Z, 24) + cyl_x(5.5, XC-13.5, XC-12.0, F3_Y, F3_Z, 24), "hw", COL["hw"], "x", "M3x16 F3 axle bolt (cantilever)", G)
     add("nut_F3", tube_x(6.0, 3.0, XC+2.4, XC+4.6, F3_Y, F3_Z, 6), "hw", COL["hw"], "x", "M3 nut (F3)", G)
-    # rev-update (Rev 3.8u): second upper pulley F4, same 623 V-groove pulley, M3x16 cantilever axle and M3 nut as F3
-    add("pul_F4", cyl_x(2*F_R, XC-F_W/2, XC+F_W/2, B.F4_Y_rev, B.F4_Z_rev, 48) - cyl_x(3.0, XC-3, XC+3, B.F4_Y_rev, B.F4_Z_rev, 24), "hw", "#e9ecef", "x", "F4 623 V-groove pulley (second upper guide, Rev 3.8w: adjustable along Y 166.15..174.00)", G)
-    add("bolt_F4", cyl_x(3.0, XC-12.0, XC+2.4, B.F4_Y_rev, B.F4_Z_rev, 24) + cyl_x(5.5, XC-13.5, XC-12.0, B.F4_Y_rev, B.F4_Z_rev, 24), "hw", COL["hw"], "x", "M3x16 F4 axle bolt (cantilever)", G)
-    add("nut_F4", tube_x(6.0, 3.0, XC+2.4, XC+4.6, B.F4_Y_rev, B.F4_Z_rev, 6), "hw", COL["hw"], "x", "M3 nut (F4)", G)
+    #  (Rev 3.8u): second upper pulley F4, same 623 V-groove pulley, M3x16 cantilever axle and M3 nut as F3
+    add("pul_F4", cyl_x(2*F_R, XC-F_W/2, XC+F_W/2, B.F4_Y_LD137, B.F4_Z_LD137, 48) - cyl_x(3.0, XC-3, XC+3, B.F4_Y_LD137, B.F4_Z_LD137, 24), "hw", "#e9ecef", "x", "F4 623 V-groove pulley (second upper guide, Rev 3.8w2: adjustable along Y 170.40..174.00)", G)
+    add("bolt_F4", cyl_x(3.0, XC-12.0, XC+2.4, B.F4_Y_LD137, B.F4_Z_LD137, 24) + cyl_x(5.5, XC-13.5, XC-12.0, B.F4_Y_LD137, B.F4_Z_LD137, 24), "hw", COL["hw"], "x", "M3x16 F4 axle bolt (cantilever)", G)
+    add("nut_F4", tube_x(6.0, 3.0, XC+2.4, XC+4.6, B.F4_Y_LD137, B.F4_Z_LD137, 6), "hw", COL["hw"], "x", "M3 nut (F4)", G)
     # take-up
     import takeup34 as TK
     for nm, (man_, kind_, col_, lab_) in TK.items().items():
@@ -339,11 +329,11 @@ def build(variant="plate", orient="ccw"):
     R_WIRE_SLV = B.SLV_ROOT_R + 0.125 * math.sqrt(2.0)
     _tt = 180.0
     _tp = (B.Y_BRG_SLV + R_WIRE_SLV*math.cos(math.radians(_tt)), Z_BRG_F + R_WIRE_SLV*math.sin(math.radians(_tt)))
-    add("wire_cut", seg((YW, NOZ_TOP_Z_rev), _tp, 0.8), "wire", COL["wire"], "x", "cutting wire (vertical, Rev 3.8d bearing moved rearward; from the nozzle top, Rev 3.8u)", G)
+    add("wire_cut", seg((YW, NOZ_TOP_Z_LD137), _tp, 0.8), "wire", COL["wire"], "x", "cutting wire (vertical, Rev 3.8d bearing moved rearward; from the nozzle top, Rev 3.8u)", G)
     def arc(cy_, cz_, R, a0, a1, n=14):
         return [(cy_ + R*math.cos(math.radians(a)), cz_ + R*math.sin(math.radians(a))) for a in np.linspace(a0, a1, n)]
-    # Rev 3.8m: direct drive restored (Rev 3.6g). Rev 3.8c: wrap on the sleeve, then the bottom run rises 0.76 deg to the rear pulley bottom (groove root R 10.0)
-    # rev-update r3_10d spool shrunk to a 12 mm barrel. The rear-side external common tangent from the rear pulley to the spool barrel
+    # Rev 3.8m (): direct drive restored (Rev 3.6g). Rev 3.8c: wrap on the sleeve, then the bottom run rises 0.76 deg to the rear pulley bottom (groove root R 10.0)
+    # : r3_10d spool shrunk to a 12 mm barrel. The rear-side external common tangent from the rear pulley to the spool barrel
     # leaves the pulley at 3.834 deg (was 0 deg, straight up the stem, for the 28 mm barrel) and meets the barrel at its rear-upper side.
     _Rs = TK.SP_BARREL_D / 2.0
     _dy, _dz = TK_Y - Y_PUL_R, TK_Z - Z_PUL_R
@@ -357,7 +347,7 @@ def build(variant="plate", orient="ccw"):
     add("wire_return", ret, "wire", COL["wire_ret"], "x", "spent wire (under-pass, stem, take-up)", G)
     import elec_rev32 as E
     IE = "Internal Electronics"
-    # rev-update old Logic / Power boards lived in r3_13 / r3_11; they are now the vertical boards inside r3_17a
+    # : old Logic / Power boards lived in r3_13 / r3_11; they are now the vertical boards inside r3_17a
     for dct, kind, mv in ((E.external_items(), "elec", False),):
         for nm, (man_, col_, lab_) in dct.items():
             add(nm, man_.translate(list(BOX_SHIFT)) if mv else man_, kind, col_, "", lab_, IE)
@@ -381,7 +371,6 @@ def relocate_y_rev34(S):
     S["p03_Y"].label = "r3_03y Y motor L-corner bracket (bar_R + bar_Rr, rear-right, 4 x M3)"
     S["p04_Y"].label = "r3_04y Y front end block (front-right, trimmed 04)"
     S["p05"].label = "r3_05 riser + bridge on bar_R (mirrored left-right, Rev 3.4)"
-    S["p06"].label = "r3_06 roller yoke + riser + bridge on bar_L (moved across, same part)"
 
 
 MOVE_X = ("x",); 
