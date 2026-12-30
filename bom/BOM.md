@@ -1,6 +1,6 @@
 # Bill of Materials (BOM)
 
-This BOM lists the parts used in the Rev 3.8z8 Desktop Wire EDM prototype. Verified prices were checked on vendor product pages in December 2026 (excluding tax and Otto Frei wire shipping). Items added during iteration without a recorded unit price or listing URL are marked `unverified price/link` or `TBD`.
+This BOM lists the parts used in the Rev 3.8z9 Desktop Wire EDM prototype. Verified prices were checked on vendor product pages in December 2026 (excluding tax and Otto Frei wire shipping). Items added during iteration without a recorded unit price or listing URL are marked `unverified price/link` or `TBD`.
 
 ## Cost Summary
 
@@ -63,7 +63,7 @@ Printed frame plates and the r3_18 bracket have no separate purchase price; thei
 | Dielectric | 12 V mini submersible pump, 240 L/h, with 3.3 ft tubing | 1 | 1 | Dielectric flush circulation | $8.99 | [Amazon](https://www.amazon.com/dp/B0CJJJJY38) | verified | Includes tubing; flushes debris out of the cutting kerf. |
 | Dielectric | Color-changing mixed-bed DI resin, 1 L | 1 L | as needed | Deionized water filtration | $19.26 | [Amazon](https://www.amazon.com/dp/B09MF269DL) | verified | Maintains low water conductivity for clean sparking. |
 | Test stock | 0.25 mm stainless steel shim stock, 1x6 in (5 pack) | 1 pack (5 pcs) | consumable | Test cuts and stacked lamination trials | $7.49 | [Amazon](https://www.amazon.com/dp/B0GXVLH3FY) | verified | Calibration coupons and thin-sheet EDM testing. |
-| Printed parts | ABS filament (1.75 mm) for enclosure and structural/heat-resistant parts | ~1 kg spool | ~550 g est. | All r3_* printed parts (enclosure alone is ~153 g) | TBD | Various (unverified) | unverified price/link | ABS recommended for enclosure and parts near water/warm motors; PLA acceptable for low-temp test parts. |
+| Printed parts | ABS filament (1.75 mm) for enclosure and structural/heat-resistant parts | ~1 kg spool | ~568 g est. | All r3_* printed parts (enclosure alone is 170.58 g at 30% gyroid; outer size 180.0 x 58.2 x 86.0 mm) | TBD | Various (unverified) | unverified price/link | ABS recommended for enclosure and parts near water/warm motors; PLA acceptable for low-temp test parts. |
 
 ## Fastener and Printing Summary
 

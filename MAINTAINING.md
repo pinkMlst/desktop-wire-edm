@@ -35,7 +35,7 @@ The repository is a living work in progress. New revisions should drop in withou
 
 ## Current revision labels
 
-- Assembly scene: Rev 3.8z8 (Y idler r3_06 and resistor clip r3_16 removed).
+- Assembly scene: Rev 3.8z9 (Y idler r3_06 and resistor clip r3_16 removed).
 - Upper nozzle holder r3_08c: Rev 3.8w2 (shortened F4 slot).
 - Lower arm r3_09: Rev 3.8w.
-- Unified enclosure: Rev 3.8z6 printed parts.
+- Unified enclosure: Rev 3.8z9 (58.2 mm outer depth).

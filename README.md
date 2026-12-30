@@ -1,12 +1,12 @@
 # Desktop Wire EDM
 
 <p align="center">
-  <img src="docs/images/render_full_machine.png" alt="Desktop Wire EDM full machine render, Rev 3.8z8" width="900">
+  <img src="docs/images/render_full_machine.png" alt="Desktop Wire EDM full machine render, Rev 3.8z9" width="900">
 </p>
 
 <p align="center">
   <img alt="Status: work in progress" src="https://img.shields.io/badge/status-work%20in%20progress-orange">
-  <img alt="CAD: Rev 3.8z8" src="https://img.shields.io/badge/CAD-Rev%203.8z8-blue">
+  <img alt="CAD: Rev 3.8z9" src="https://img.shields.io/badge/CAD-Rev%203.8z9-blue">
   <img alt="Nozzle holder: Rev 3.8w2" src="https://img.shields.io/badge/nozzle%20holder-Rev%203.8w2-blue">
   <img alt="Code license: MIT" src="https://img.shields.io/badge/code-MIT-green">
   <img alt="Hardware license: CERN-OHL-S-2.0" src="https://img.shields.io/badge/hardware-CERN--OHL--S--2.0-green">
@@ -51,10 +51,10 @@ This repository is meant to be built on. It includes the current CAD, the source
 
 Current CAD:
 
-- Assembly scene: **Rev 3.8z8**, with the Y idler r3_06 and the r3_16 resistor clip removed.
+- Assembly scene: **Rev 3.8z9**, with the Y idler r3_06 and the r3_16 resistor clip removed.
 - Upper nozzle holder r3_08c: **Rev 3.8w2**, the shortened F4 slot.
 - Lower arm r3_09: **Rev 3.8w**.
-- Unified enclosure printed parts: **Rev 3.8z6**.
+- Unified enclosure: **Rev 3.8z9**, 180.0 x 58.2 x 86.0 mm outer size (X width x Y depth x Z height).
 
 See [CHANGELOG.md](CHANGELOG.md) for dated changes and [ROADMAP.md](ROADMAP.md) for open work.
 
@@ -64,13 +64,13 @@ See [CHANGELOG.md](CHANGELOG.md) for dated changes and [ROADMAP.md](ROADMAP.md) 
 | --- | --- |
 | ![Rear view](docs/images/render_full_machine_rear.png) | ![X gantry](docs/images/render_x_gantry.png) |
 
-| Nozzle holder, Rev 3.8w2 | Enclosure open, Rev 3.8z6 |
+| Nozzle holder, Rev 3.8w2 | Enclosure open, Rev 3.8z9 |
 | --- | --- |
 | ![Nozzle holder](docs/images/render_nozzle_holder.png) | ![Enclosure open](docs/images/render_enclosure_open.png) |
 
-| Nozzle holder drawing, Rev 3.8w2 | Enclosure drawing, Rev 3.8z6 |
+| Nozzle holder drawing, Rev 3.8w2 | Enclosure drawing, Rev 3.8z9 |
 | --- | --- |
-| ![Nozzle drawing](docs/drawings/r3_08c_rev38w2.png) | ![Enclosure drawing](docs/drawings/enclosure_rev38z6.png) |
+| ![Nozzle drawing](docs/drawings/r3_08c_rev38w2.png) | ![Enclosure drawing](docs/drawings/r3_17_uno_depth_rev38z9.png) |
 
 | Lower arm, Rev 3.8w | Perfboard layout |
 | --- | --- |
@@ -98,7 +98,7 @@ Renders are made from the current viewer scene with smooth shading and feature e
 | Gap controller | Raspberry Pi Pico: 20 kHz PWM on GP10, dividers on GP26/GP27, active-low Hold on GP11 |
 | Wire path | 0.25 mm brass wire, MK8 nozzle, guide bearings on r3_08c, ceramic lower guide, direct-drive take-up |
 | Dielectric | Cast acrylic tank, 12 V pump, mixed-bed DI resin |
-| Enclosure | Unified 3-board ABS enclosure, r3_17a base and r3_17b lid, Rev 3.8z6 |
+| Enclosure | Unified 3-board ABS enclosure, r3_17a base and r3_17b lid, Rev 3.8z9; 180.0 x 58.2 x 86.0 mm (width x depth x height), 170.58 g ABS at 30% gyroid |
 | Y support | Drive side r3_05 only. The idler side r3_06 was removed in Rev 3.8z7. |
 
 ## 2020 frame
@@ -169,7 +169,7 @@ The machine-readable list is [bom/BOM.csv](bom/BOM.csv). A prose version is [bom
 | Dielectric | [12 V mini submersible pump, 240 L/h, with 3.3 ft tubing](https://www.amazon.com/dp/B0CJJJJY38) | 1 | Dielectric flush circulation | $8.99 | verified |
 | Dielectric | [Color-changing mixed-bed DI resin, 1 L](https://www.amazon.com/dp/B09MF269DL) | as needed | Deionized water filtration | $19.26 | verified |
 | Test stock | [0.25 mm stainless steel shim stock, 1x6 in (5 pack)](https://www.amazon.com/dp/B0GXVLH3FY) | consumable | Test cuts and stacked lamination trials | $7.49 | verified |
-| Printed parts | ABS filament (1.75 mm) for enclosure and structural/heat-resistant parts | ~550 g est. | All r3_* printed parts (enclosure alone is ~153 g) | TBD | unverified price/link |
+| Printed parts | ABS filament (1.75 mm) for enclosure and structural/heat-resistant parts | ~568 g est. | All r3_* printed parts (enclosure alone is 170.58 g at 30% gyroid; outer size 180.0 x 58.2 x 86.0 mm) | TBD | unverified price/link |
 
 
 Verified line total: **$423.43**, excluding tax and the brass-wire shipping charged at checkout. Unverified lines are not included in that total.

@@ -75,7 +75,7 @@ Keep the high-current spark loop short, neat, and isolated from the aluminum fra
 
 ## 4. Two-Board Enclosure Layout Note
 
-In the unified Rev 3.8z6 enclosure (`r3_17a`), the electronics are split across two 5x7 cm perfboards (64 x 40.5 mm mounting holes) separated by an insulating ABS partition:
+In the unified Rev 3.8z9 enclosure (`r3_17a`), the electronics are split across two 5x7 cm perfboards (64 x 40.5 mm mounting holes) separated by an insulating ABS partition:
 - **Left bay (Logic):** Raspberry Pi Pico, TC4420EPA, sense dividers, and the 12 V PWM speed controller (external knob through lid).
 - **Middle bay (Power):** Rotated 180 degrees so the IRFP250N MOSFET and heatsink sit at the top, with the two 18 mm tall 4.7 uF film capacitors and SR5200 below. Route the gate/sense twisted pairs cleanly through the bay divider wire slots.
 - **Right bay (Motion):** Arduino Uno R3 + CNC Shield V3.

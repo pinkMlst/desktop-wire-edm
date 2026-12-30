@@ -31,15 +31,18 @@ Z0, Z1 = 62.0, 148.0                 # outer Z (86.0 tall): above rear T-plates 
 Y0 = FRAME_REAR_Y                    # back face
 Y_IN = Y0 + BACK_T                   # 343.2 cavity floor (back plate inner face)
 SO_H = 10.0                          # Rev 3.8z5: standoff height, was 6.0
-SO_SHIFT = SO_H - 6.0                # all boards, ports, PWM and lid move together
+SO_SHIFT = SO_H - 6.0                # original board, port, PWM and lid shift; Rev 3.8z9 depth is independent
 BD_Y0 = Y_IN + SO_H                  # 353.2 Uno back face; fixed reference for unchanged enclosure features
 PERF_SO_H = 12.0                     # Rev 3.8z6: Logic and Power only; enclosure depth unchanged
 PERF_Y0 = Y_IN + PERF_SO_H            # 355.2 Logic and Power back faces
 BD_T = 1.6
-COMP_H = 29.2                        # Uno PCB bottom to A4988 heatsink top (tallest stack, from board back)
+COMP_H = 39.2                        # Rev 3.8z9: Uno envelope 36.0 + 5.0 wire bend = 41.0; total to rim 42.2
 CLR = 3.0
-RIM = BD_Y0 + COMP_H + CLR           # 381.6 open rim
-Y_LID = RIM + LID_T                  # 384.4 lid outer face
+DEPTH_ADDED = 10.0                   # Rev 3.8z9: boards, standoffs and PWM controller stay fixed
+RIM = BD_Y0 + COMP_H + CLR           # 395.4 open rim
+Y_LID = RIM + LID_T                  # 398.2 lid outer face
+UNO_STACK_H = 36.0                   # the designer's measurement from the bottom of the Uno PCB
+UNO_WIRE_H = 5.0                     # additional wire-bend allowance above the stack
 
 IX0, IX1 = X0 + WALL, X1 - WALL      # 62.8 .. 237.2
 IZ0, IZ1 = Z0 + WALL, Z1 - WALL      # 64.8 .. 145.2
@@ -286,6 +289,15 @@ def add_busbar(m):
         m -= cyl_y(BUS_CB_D, BUS_HEAD_SEAT, Y_LID + 1.0, BUS_X, z, 48)
     return m
 
+# Rev 3.8z9 clearance envelopes, kept separate from the purchased component models.
+def uno_clearance_envelopes():
+    return {
+        "uno_stack_envelope": (box(UB[0], UB[1], BD_Y0, BD_Y0 + UNO_STACK_H, UB_Z[0], UB_Z[1]), "#4dabf7",
+                               "Uno + CNC Shield V3 + A4988 measured stack envelope, 36.0 mm from Uno PCB bottom"),
+        "uno_wire_bend": (box(UB[0], UB[1], BD_Y0 + UNO_STACK_H, BD_Y0 + UNO_STACK_H + UNO_WIRE_H, UB_Z[0], UB_Z[1]), "#f8f0a0",
+                          "Uno top wire-bend zone, 5.0 mm above the 36.0 mm stack"),
+    }
+
 def stats(m, name):
     tm = to_tm(m)
     tm.merge_vertices()
@@ -368,12 +380,13 @@ def _extrude_uy(cs, v0, v1, wall):
     return m
 
 # pinch tabs: (port, u0, u1, tip Y)
+# Rev 3.8z9: pinch tips follow the rim, preserving the previous cable pinch gaps.
 PINCH_TABS = [
-    ("xstep", 70.0 - 11.0 / 2 + TAB_SIDE_CLR, PICO_CX - PICO_W / 2 - TAB_SIDE_CLR, BD_Y0 + 26.6),   # 3.4 gap above floor 372.4; Rev 3.8z2: ends at 74.2, only over stepper-cable part; no tab over USB
-    ("ystep", PORTS["ystep"]["c"] - PORTS["ystep"]["w"] / 2 + TAB_SIDE_CLR, PORTS["ystep"]["c"] + PORTS["ystep"]["w"] / 2 - TAB_SIDE_CLR, BD_Y0 + 26.6),    # 3.4 gap above floor 372.4
-    ("xhar", 150.0 - 11.5 / 2 + TAB_SIDE_CLR, 150.0 + 11.5 / 2 - TAB_SIDE_CLR, BD_Y0 + 26.0), # 2.8 gap above floor 372.4
-    ("pwr", 108.0, 117.0, BD_Y0 + 23.0),                                                     # Rev 3.8z: left bay 2.8 gap above floor 369.4 (was 2.0)
-    ("pwr", 120.2, 129.2, BD_Y0 + 22.9),                                                     # right bay: 2.7 gap above floor 369.4
+    ("xstep", 70.0 - 11.0 / 2 + TAB_SIDE_CLR, PICO_CX - PICO_W / 2 - TAB_SIDE_CLR, RIM - 5.6),   # 3.4 gap above floor 372.4; Rev 3.8z2: ends at 74.2, only over stepper-cable part; no tab over USB
+    ("ystep", PORTS["ystep"]["c"] - PORTS["ystep"]["w"] / 2 + TAB_SIDE_CLR, PORTS["ystep"]["c"] + PORTS["ystep"]["w"] / 2 - TAB_SIDE_CLR, RIM - 5.6),    # 3.4 gap above floor 372.4
+    ("xhar", 150.0 - 11.5 / 2 + TAB_SIDE_CLR, 150.0 + 11.5 / 2 - TAB_SIDE_CLR, RIM - 6.2), # 2.8 gap above floor 372.4
+    ("pwr", 108.0, 117.0, RIM - 9.2),                                                     # Rev 3.8z: left bay 2.8 gap above floor 369.4 (was 2.0)
+    ("pwr", 120.2, 129.2, RIM - 9.3),                                                     # right bay: 2.7 gap above floor 369.4
 ]
 
 def pinch_tabs():
@@ -510,7 +523,8 @@ def pwm_base_features(m):
     return m
 
 def pwm_lid_features(m):
-    """lid: preserve the insulating divider, relieve the lip across both orientations, and add retaining tabs."""
+    """lid: preserve the insulating divider, relieve the lip across both orientations, and add retaining tabs.
+ Rev 3.8z9: the PWM controller stays fixed, so these two tabs reach back to its unchanged position."""
     m -= box(PWM_DIV_END, P_A[0], BUS_DIV_TIP - 0.1, RIM + 0.02, BUS_DIV_Z - BUS_DIV_T / 2 - 0.1, BUS_DIV_Z + BUS_DIV_T / 2 + 0.1)
     m -= box(PWM_X0 - 2.0, PWM_X1 + 0.5, RIM - 2.1, RIM + 0.02, IZ1 - 2.6, IZ1 + 0.1)
     z0, z1 = PWM_TAB_Z

@@ -1,10 +1,10 @@
 # CAD Files and 3D Printing Guide
 
-All mechanical parts are generated parametrically in Python using `manifold3d`, `trimesh`, and `numpy`. The `stl/` directory contains the current, watertight, support-free print-ready meshes for Rev 3.8z8 assembly, r3_08c Rev 3.8w2, lower arm r3_09 Rev 3.8w, and the unified enclosure Rev 3.8z6.
+All mechanical parts are generated parametrically in Python using `manifold3d`, `trimesh`, and `numpy`. The `stl/` directory contains the current, watertight, support-free print-ready meshes for Rev 3.8z9 assembly, r3_08c Rev 3.8w2, lower arm r3_09 Rev 3.8w, and the unified enclosure Rev 3.8z9.
 
 ## Print Material and Fastener Rules
 
-- **Recommended material:** ABS for the unified enclosure (`r3_17a`/`r3_17b`, ~153 g at 30% gyroid infill with 4 perimeters and an 8 mm outer brim, no supports) and structural/water-exposed parts. PLA is acceptable for dry low-temperature structural prototypes.
+- **Recommended material:** ABS for the unified enclosure (`r3_17a`/`r3_17b`, 170.58 g at 30% gyroid infill with 4 perimeters and an 8 mm outer brim, no supports) and structural/water-exposed parts. PLA is acceptable for dry low-temperature structural prototypes.
 - **Structural joints (M3 captive nuts):** Never thread structural M3 bolts directly into plastic. All structural printed joints use M3 captive hex nuts with bolt stack-ups fitting within **M3 x 20 mm**. Captive-nut slots are designed at **5.80 to 5.90 mm across flats** (for standard ~5.43 mm M3 nuts). Print `stl/coupons/r3_m3_nut_slot_coupon_x1.stl` first to verify nut fit on your printer.
 - **Enclosure self-tapping mounts:** All 16 base M3 pilot holes in `r3_17a` print at **2.6 mm diameter** with 0.4 mm entry chamfers (8.0 mm deep in the 12 board standoffs, 10.0 mm deep in the 4 lid T-junction posts) so M3 screws cut clean threads directly into ABS with no post-drilling. Lid clearance holes are 3.4 mm.
 - **MK8 nozzle press-fit:** `r3_08c` uses a 6.2 mm across-flats hex pocket for the hardened steel MK8 nozzle. Print `stl/coupons/r3_test_mk8_nozzle_coupon_xface.stl` to verify press fit.
@@ -34,8 +34,8 @@ All mechanical parts are generated parametrically in Python using `manifold3d`, 
 | `r3_09e_inner_race_spacer_*.stl` | 2 (select size) | Adjustable inner-race spacers (1.0 to 5.4 mm in 0.4 mm steps) to true vertical wire |
 | `r3_10_worm_takeup_bracket_x1.stl` | 1 | Direct-drive 5840-31ZY worm gear motor bracket (20 mm shaft pass-through) |
 | `r3_10d_direct_drive_takeup_spool_x1.stl` | 1 | Direct-drive take-up spool (12 mm barrel, 18 mm flanges, 8 mm D-bore) |
-| `r3_17a_unified_enclosure_base_x1.stl` | 1 | Unified 3-board ABS enclosure base (Rev 3.8z6: 12 mm perfboard standoffs, 10 mm Uno standoffs) |
-| `r3_17b_unified_enclosure_lid_x1.stl` | 1 | Unified 3-board ABS enclosure lid (Rev 3.8z6: PWM tabs, +12 V busbar holes) |
+| `r3_17a_unified_enclosure_base_x1.stl` | 1 | Unified 3-board ABS enclosure base (Rev 3.8z9, 58.2 mm outer enclosure depth: 12 mm perfboard standoffs, 10 mm Uno standoffs) |
+| `r3_17b_unified_enclosure_lid_x1.stl` | 1 | Unified 3-board ABS enclosure lid (Rev 3.8z9: extended PWM tabs, +12 V busbar holes) |
 | `r3_18_outside_corner_bracket_x1.stl` | 1 | Rear-left outside 2020 corner bracket |
 
 ## Removed Y idler (not current CAD)

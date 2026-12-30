@@ -2,7 +2,13 @@
 
 Dated design history of the desktop wire EDM, newest first. Each entry is taken from [cad/MANIFEST.md](cad/MANIFEST.md), which remains the detailed engineering record (dimensions, checks, and file checksums). Superseded files live under [history/](history/).
 
-Current CAD: **Rev 3.8z8** assembly (Y idler side and resistor clip removed) with the **Rev 3.8w2** upper nozzle holder r3_08c. The lower arm r3_09 remains **Rev 3.8w**.
+Current CAD: **Rev 3.8z9** assembly (Y idler side and resistor clip removed) with the **Rev 3.8w2** upper nozzle holder r3_08c. The lower arm r3_09 remains **Rev 3.8w**.
+
+## 2026-12-30: Rev 3.8z9: deeper enclosure for the Uno stack
+
+- The enclosure is 10 mm deeper (outer depth 58.2 mm) so a 36 mm Uno + CNC Shield V3 + A4988 stack plus 5 mm of wire bend fits, with 42.2 mm from the Uno PCB to the lid.
+- Kept the back plate, standoff heights (Uno 10 mm, Logic/Power 12 mm), board positions, PWM controller and 2.6 mm M3 pilots unchanged.
+- Estimated ABS is 170.58 g at 30% gyroid infill (base 129.90 g, lid 40.68 g), with no supports. See the [depth drawing](docs/drawings/r3_17_uno_depth_rev38z9.png).
 
 ## 2026-12-30: Rev 3.8z8: resistor hold-down clip r3_16 removed
 

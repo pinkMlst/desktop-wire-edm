@@ -11,11 +11,11 @@ Key mechanical, electrical, and DFM decisions recorded across Rev 3.3 through Re
 - **Upper nozzle wire entry (`r3_08c`):** Press-fit MK8 0.4 mm hardened steel nozzle (6.2 mm AF hex boss) with two F693ZZ flanged bearings on M3 axles (one fixed, one slotted in Rev 3.8w) to control wire entry angle and ensure reliable electrical contact.
 - **Supply spool cradle (`r3_08f`):** Widened to a 51 mm inner gap for 45 mm spools, located on the carriage saddle with 2x 5x16 mm steel dowel pins in 5.60 mm chamfered open slots.
 
-## Unified 3-Board ABS Enclosure (`r3_17a` / `r3_17b`, Rev 3.8z6)
+## Unified 3-Board ABS Enclosure (`r3_17a` / `r3_17b`, Rev 3.8z9)
 
-- **Consolidation:** Replaced three separate enclosures (`r3_11`-`r3_15`) with a single 181 x 86.5 x 48.2 mm unified ABS enclosure (~153 g at 30% gyroid, support-free) mounted on the rear 2020 columns.
+- **Consolidation:** Replaced three separate enclosures (`r3_11`-`r3_15`) with a single 180.0 x 86.0 x 58.2 mm (width x height x depth) unified ABS enclosure (170.58 g at 30% gyroid, support-free) mounted on the rear 2020 columns.
 - **Perfboard spacing and clearances:** Both 5x7 cm perfboards use measured **64 x 40.5 mm** mounting hole spacing on **12.0 mm standoffs** (7.0 mm OD with 1.5 mm root fillets) for generous under-board wire routing; the Uno/CNC Shield remains on 10.0 mm standoffs. All 16 base M3 pilots print at **2.6 mm** (8.0 mm deep for boards, 10.0 mm deep for lid T-junction posts) for direct ABS threading with no drilling.
-- **High-voltage separation:** Rotating the Power perfboard 180 degrees puts the MOSFET heatsink at the top (11.1 mm below the lid underside) and keeps a minimum **5.77 mm** air gap between power/+12 V conductors and Logic board components, with insulating bay dividers and slotted wire pass-throughs. The two 18 mm tall 4.7 uF film capacitors clear the lid underside by 10.6 mm.
+- **High-voltage separation:** Rotating the Power perfboard 180 degrees puts the MOSFET heatsink at the top (21.1 mm below the lid underside) and keeps a minimum **11.28 mm** air gap between power/+12 V conductors and Logic board components, with insulating bay dividers and slotted wire pass-throughs. The two 18 mm tall 4.7 uF film capacitors clear the lid underside by 20.6 mm.
 - **PWM controller and USB access:** The 12 V PWM speed controller sits inside the Logic bay with a lowered partition so it fits in both 180-degree orientations (retaining tabs in the lid, external knob). The Pico micro-USB port exits through a stepped top-wall opening merged with the X-stepper slot (plug clears the X carriage zone by >9 mm), and the Uno USB-B exits cleanly through the bottom wall.
 - **Lid fasteners:** Four lid screws sit at divider T-junctions (two top, two bottom) rather than four along the top, backed by the internal partitions. Zip-tie slots were removed in favor of lid cable-pinch tabs.
 

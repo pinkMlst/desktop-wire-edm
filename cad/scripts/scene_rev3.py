@@ -199,6 +199,8 @@ def build(variant="plate", orient="ccw"):
             _seen[_n] = _seen.get(_n, 0) + 1
             _nm = _n if _seen[_n] == 1 else "%s_%d" % (_n, _seen[_n])
             add("u_" + _nm, from_tm(_m), "elec", _c, "", "unified enclosure: " + _n.replace("_", " "), EL)
+    for _en, (_em, _ec, _el) in EU.uno_clearance_envelopes().items():
+        add("u_" + _en, _em, "elec", _ec, "", _el, EL)
     # 4 x M3 column mount bolts through the back-plate slots into slide-in T-nuts in the column rear T-slots
     _bl = None; _tt = None
     for _cx in EU.COLC:

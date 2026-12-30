@@ -66,13 +66,13 @@ The current CAD joins the 2020 extrusion with 3D-printed flat plates and M3 slid
 
 ![Upper Nozzle Holder Rev 3.8w2](drawings/r3_08c_rev38w2.png)
 
-## 7. Unified 3-Board Enclosure (`r3_17a` / `r3_17b`, Rev 3.8z6)
+## 7. Unified 3-Board Enclosure (`r3_17a` / `r3_17b`, Rev 3.8z9)
 
-1. Print `r3_17a_unified_enclosure_base_x1.stl` and `r3_17b_unified_enclosure_lid_x1.stl` in ABS (~153 g combined, 30% gyroid, 8 mm outer brim, no supports).
+1. Print `r3_17a_unified_enclosure_base_x1.stl` and `r3_17b_unified_enclosure_lid_x1.stl` in ABS (170.58 g combined, 30% gyroid, 8 mm outer brim, no supports). The outer size is 180.0 x 58.2 x 86.0 mm.
 2. Mount the base to the rear 108 mm 2020 columns via the four 3.4 x 9.4 mm rear mounting slots, using 4 M3 bolts and M3 sliding T-nuts, two per column.
 3. Thread M3 screws directly into the 2.6 mm printed pilots (no drilling): Logic/Pico perfboard (left bay, 12 mm standoffs, 64 x 40.5 mm holes), Power perfboard (middle bay, 12 mm standoffs, 64 x 40.5 mm holes, MOSFET heatsink at top), and Arduino Uno + CNC Shield V3 (right bay, 10 mm standoffs).
 4. Drop the 12 V DC PWM motor speed controller into the Logic bay (retaining tabs in the lid hold it in either orientation; external yellow knob protrudes through the lid). Assemble the +12 V busbar studs through the lid counterbores using 0.88 mm ring terminals.
 5. The 50 W 10 ohm aluminum resistor sits at the rear-left corner of the rear 2020 extrusion for heatsinking. **Rev 3.8z8 has no hold-down for it**, because its mounting ears do not line up with the bar top slot. Do not power the 60 V supply until the resistor is securely mounted. See [#9](https://github.com/pinkMlst/desktop-wire-edm/issues/9).
 6. Close `r3_17b` with four M3 screws into the four T-junction lid posts (two top, two bottom).
 
-![Unified Enclosure Rev 3.8z6 Sections](drawings/enclosure_rev38z6.png)
+![Unified Enclosure Rev 3.8z9 Depth](drawings/r3_17_uno_depth_rev38z9.png)
