@@ -13,6 +13,8 @@ All mechanical parts are generated parametrically in Python using `manifold3d`, 
 
 | STL File | Qty | Role |
 | --- | ---: | --- |
+| `01_2020_corner_plate_x8.stl` | 4 | Printed 2020 L corner joining plate, 60 x 60 x 5 mm |
+| `02_2020_t_plate_x6.stl` | 6 | Printed 2020 T joining plate, 60 x 60 x 5 mm |
 | `r3_03x_x_motor_mount_x1.stl` | 1 | X-axis NEMA 17 motor mount on gantry 2020 beam |
 | `r3_03y_y_motor_mount_x1.stl` | 1 | Y-axis NEMA 17 motor mount on base 2020 rail |
 | `r3_04y_y_rear_end_block_trimmed_x1.stl` | 1 | Y-axis rear leadscrew end block |

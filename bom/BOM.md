@@ -1,20 +1,22 @@
 # Bill of Materials (BOM)
 
-This BOM lists the parts used in the Rev 3.8z6 Desktop Wire EDM prototype. Verified prices were checked on vendor product pages in December 2026 (excluding tax and Otto Frei wire shipping). Items added during iteration without a recorded unit price or listing URL are marked `unverified price/link` or `TBD`.
+This BOM lists the parts used in the Rev 3.8z7 Desktop Wire EDM prototype. Verified prices were checked on vendor product pages in December 2026 (excluding tax and Otto Frei wire shipping). Items added during iteration without a recorded unit price or listing URL are marked `unverified price/link` or `TBD`.
 
 ## Cost Summary
 
 | Subsystem | Lines | Verified Subtotal (USD) |
 | --- | ---: | ---: |
-| XY stage | 11 | $112.59 |
+| XY stage | 15 | $112.59 |
 | Wire system | 7 | $65.19 |
 | Spark generator | 13 | $171.44 |
 | Dielectric | 4 | $52.23 |
 | Test stock | 1 | $7.49 |
 | Printed parts | 1 | $0.00 |
-| **Total (37 lines, 30 priced)** | **37** | **$408.94** |
+| **Total (41 lines, 30 priced purchases)** | **41** | **$408.94** |
 
-> **Note on unpriced lines:** Allow an additional ~$40 to $80 for unpriced consumables and hardware (ABS filament, M5 T-nuts/bolts, M8 axle bolts, DC PWM motor speed controller, 5x16 mm dowels, TO-247 heatsink, ring terminals, and Wago lever nuts) if you do not already have them on hand.
+> **Note on unpriced lines:** Allow an additional ~$40 to $80 for unpriced consumables and hardware (ABS filament, M3 sliding T-nuts, M8 axle bolts, DC PWM motor speed controller, 5x16 mm dowels, TO-247 heatsink, ring terminals, and Wago lever nuts) if you do not already have them on hand.
+
+Printed frame plates and the r3_18 bracket have no separate purchase price; their material is covered by the filament line. Their M3 bolts come from the M3 kit already counted in the total.
 
 ## Full Parts List
 
@@ -24,13 +26,17 @@ This BOM lists the parts used in the Rev 3.8z6 Desktop Wire EDM prototype. Verif
 | XY stage | Tr8x2 (2 mm lead) T8 lead screw, 300 mm (2 pcs with brass nuts) | 1 pack (2 pcs) | 2 | X and Y axes | $13.59 | [Amazon](https://www.amazon.com/dp/B095MD8B9G) | verified | 2 mm lead gives 1600 steps/mm at 1/16 microstepping. |
 | XY stage | ReliaBot T8 anti-backlash spring-loaded nuts for Tr8x2 (2 pcs) | 1 pack (2 pcs) | 2 | r3_05b, r3_08e | $8.99 | [Amazon](https://www.amazon.com/dp/B08DJ7Y2GZ) | verified | Removes leadscrew backlash on both axes. |
 | XY stage | NEMA 17 stepper motor, 59 Ncm (2 pack) | 1 pack (2 pcs) | 2 | r3_03x, r3_03y | $14.99 | [Amazon](https://www.amazon.com/dp/B0HFR4T6K8) | verified | One motor per axis. |
-| XY stage | Dnyta 2020 V-slot aluminum extrusion, 300 mm (4 pcs) | 1 pack (4 pcs) | 4 | Base rails, gantry beam, uprights | $14.49 | [Amazon](https://www.amazon.com/dp/B0FQ5HB13P) | verified | Two base rails, one gantry beam, one cut into two short uprights. |
+| XY stage | Dnyta 2020 V-slot aluminum extrusion, 300 mm (4 pcs) | 1 pack (4 pcs) | 6 in current CAD | Base rails, gantry beam, uprights | $14.49 | [Amazon](https://www.amazon.com/dp/B0FQ5HB13P) | verified | One recorded pack of four 300 mm bars. The current CAD frame uses six 300 mm bars: four for the base, one for the gantry beam, and one cut into two 108 mm columns. A second pack is needed to build that frame and is not included in the verified total. |
 | XY stage | CNC Shield V3 with 4x A4988 drivers + Arduino Uno R3 + USB cable | 1 kit | 1 (2 drivers) | r3_17a enclosure | $18.47 | [Amazon](https://www.amazon.com/dp/B0HFCL17TC) | verified | GRBL 1.1 motion controller. Includes $2.00 shipping shown at purchase. |
 | XY stage | 5 mm to 8 mm flexible shaft couplings (5 pcs) | 1 pack (5 pcs) | 2 | X and Y steppers to Tr8x2 | $5.69 | [Amazon](https://www.amazon.com/dp/B0GX1MVLDV) | verified | Joins each NEMA 17 shaft to its lead screw. |
 | XY stage | M3 x 4 to 20 mm stainless socket head screw, nut, and washer kit (566 pcs) | 1 kit | various | Structural captive-nut joints, rails, enclosure | $4.99 | [Amazon](https://www.amazon.com/dp/B0CSFKDJTR) | verified | All structural printed joints fit within M3x20 mm. |
 | XY stage | 608ZZ steel ball bearings (8x22x7 mm) for Y idler roller yoke | TBD | 2 | r3_06 Y idler carriage | TBD | Amazon (unverified) | removed with r3_06, active issue | Currently not installed, active issue: r3_06 was removed in Rev 3.8z7 after it bound against the frame and twisted r3_05; archived in history/removed_y_idler_r3_06. Exact pack price/link not verified. |
-| XY stage | M8 x 35 mm / M8 x 25 mm bolts and nuts (bearing axles) | TBD | 1 (lower arm) + 2 (r3_06) | r3_09 lower arm (installed); r3_06 idler bolts removed in Rev 3.8z7 | TBD | Hardware / Amazon (unverified) | partially installed (r3_06 bolts removed with r3_06, active issue) | 1x M8x25 or M8x35 used on r3_09 ceramic bearing axle; 2x M8 bolts for r3_06 were removed with the idler. Exact pack price/link not verified. |
-| XY stage | M5 T-nuts and M5 socket head bolts (2020 extrusion fasteners) | TBD | various | 2020 frame brackets, motor mounts, enclosure mount | TBD | Amazon (unverified) | unverified price/link | Used to secure printed brackets and motor mounts to 2020 V-slot extrusion. Exact pack price/link not verified. |
+| XY stage | M8 x 35 mm / M8 x 25 mm bolts and nuts (bearing axles) | TBD | 1 (lower arm) + 2 (r3_06) | r3_09 lower arm (installed); r3_06 idler bolts removed in Rev 3.8z7 | TBD | Hardware / Amazon (unverified) | partially installed (r3_06 bolts removed) | 1x M8x25 or M8x35 used on r3_09 ceramic bearing axle; 2x M8 bolts for r3_06 were removed with the idler. Exact pack price/link not verified. |
+| XY stage | Printed 2020 L corner joining plate (01), 60 x 60 x 5 mm, 5 x 3.4 mm M3 holes | print 4 | 4 | Underside of the four base frame corners | $0.00 (included) | [STL](../cad/stl/01_2020_corner_plate_x8.stl) | printed; material covered by filament line | 3D-printed flat plate, not a purchased metal plate. Five M3x10 bolts and five M3 sliding T-nuts per plate. |
+| XY stage | Printed 2020 T joining plate (02), 60 x 60 x 5 mm, 5 x 3.4 mm M3 holes | print 6 | 6 | 2 column-to-beam joints at front; 2 column-to-base joints at front; 2 column-to-base joints at rear | $0.00 (included) | [STL](../cad/stl/02_2020_t_plate_x6.stl) | printed; material covered by filament line | 3D-printed flat plate, not a purchased metal plate. Five M3x10 bolts and five M3 sliding T-nuts per plate. |
+| XY stage | Printed r3_18 outside corner bracket, 6 mm thick L, 58 x 96 x 19.5 mm | print 1 | 1 | Rear-left base corner, outside faces | $0.00 (included) | [STL](../cad/stl/r3_18_outside_corner_bracket_x1.stl) | printed; material covered by filament line | Fastened with 4 x M3x12 bolts and 4 x M3 sliding T-nuts. The r3_03x and r3_03y motor mounts also act as L-brackets. |
+| XY stage | M3 x 10 mm bolts for printed L corner plates and T-plates (50), and M3 x 12 mm bolts for r3_18 (4) | from M3 kit | 50 x M3x10 + 4 x M3x12 | 4 L corner plates, 6 T-plates, 1 r3_18 | $0.00 (included) | [Amazon M3 kit](https://www.amazon.com/dp/B0CSFKDJTR) | counted in existing M3 kit | Taken from the M3 screw, nut, and washer kit already listed above; cost is not counted again. Check that the kit contains enough M3x10 and M3x12 bolts. |
+| XY stage | M3 sliding T-nuts for 2020 extrusion | TBD | 54 for frame plates and r3_18, plus other mounts | L corner plates (20), T-plates (30), r3_18 (4); also motor mounts, rails, and enclosure | TBD | Amazon (unverified) | unverified price/link | Current CAD uses M3 sliding T-nuts, which enter from the open ends of the 2020 slots. Corrects the earlier M5 description. Load the T-nuts before closing the ends of the slots. An additional pack of M3 sliding T-nuts was bought, but its price, pack size, and listing link are unconfirmed. |
 | Wire system | Grobet 30 AWG (0.25 mm) bare brass wire, soft temper, 1 oz (~90 ft, P/N 143.527) | 1 coil | consumable | Cutting electrode wire | $13.00 | [Otto Frei](https://www.ottofrei.com/products/jewelers-brass-round-wire-14-30-gauge?variant=47561630286038) | verified (shipping extra) | Primary EDM cutting wire. Shipping charged at checkout. Copper wire also usable for initial dry/wet testing. |
 | Wire system | 12 V 60 RPM 5840-31ZY worm gear motor, double D shaft | 1 | 1 | r3_10 direct-drive take-up bracket | $22.99 | [Amazon](https://www.amazon.com/dp/B0DYMV8GPX) | verified | Drives the 12 mm barrel direct-drive take-up spool (r3_10d). |
 | Wire system | DC PWM motor speed controller (12 V, side-mounted potentiometer + yellow knob) | 1 | 1 | r3_17a/r3_17b enclosure (controls 5840-31ZY) | TBD | Amazon (unverified) | unverified price/link | Adjusts wire feed speed; mounted inside Logic bay with external knob. Exact listing price/URL not verified. |

@@ -4,6 +4,10 @@ Dated design history of the desktop wire EDM, newest first. Each entry is taken 
 
 Current CAD: **Rev 3.8z7** assembly (Y idler side removed) with the **Rev 3.8w2** upper nozzle holder r3_08c. The lower arm r3_09 remains **Rev 3.8w**.
 
+## 2026-12-30: Frame T-plates and corner brackets added to the BOM
+
+Added the printed 2020 L corner plates, T-plates, r3_18 outside corner bracket, and their M3 bolts and sliding T-nuts to the BOM and the frame assembly steps. Corrected the earlier M5 frame-fastener description to match the CAD, and made the two joining-plate STLs available in cad/stl/.
+
 ## 2026-12-30: Public repository follow-up
 
 Expanded the public repository so others can build on the design: all CAD source scripts and part STLs, the thin prototype enclosure, spacers, coupons and helper scripts, a history/ tree of superseded revisions, drawings, design calculations, test results, lessons learned, and the roadmap. The Y idler r3_06 is archived under history/removed_y_idler_r3_06/ because Rev 3.8z7 removed it from the current assembly.

@@ -16,9 +16,22 @@ Before printing the full frame, print the two calibration coupons in `cad/stl/co
 
 ## 3. 2020 V-Slot Base Frame and Uprights
 
-1. Cut one of the four 300 mm 2020 extrusions into two short vertical uprights for the rear gantry columns; keep the other three at 300 mm (two base rails and one X gantry beam).
-2. Assemble the base frame using printed corner plates and the rear-left outside corner bracket (`r3_18_outside_corner_bracket_x1.stl`) with M5 T-nuts and bolts.
-3. Verify the frame sits flat and square on the bench before tightening.
+The current CAD joins the 2020 extrusion with 3D-printed flat plates and M3 sliding T-nuts. The plates are printed, not purchased metal joining plates.
+
+1. Prepare the seven frame members shown in the CAD: four full 300 mm 2020 bars for the base, one full 300 mm bar for the X gantry beam, and two 108 mm rear columns cut from another 300 mm bar. This uses six 300 mm bars in total (five full bars plus one cut into two columns).
+2. Print the joining parts flat on the bed:
+   - 4 x [01 L corner plates](../cad/stl/01_2020_corner_plate_x8.stl), 60 x 60 x 5 mm, each with five 3.4 mm M3 holes.
+   - 6 x [02 T-plates](../cad/stl/02_2020_t_plate_x6.stl), 60 x 60 x 5 mm, each with five 3.4 mm M3 holes.
+   - 1 x [r3_18 outside corner bracket](../cad/stl/r3_18_outside_corner_bracket_x1.stl), a 6 mm thick L, 58 x 96 x 19.5 mm.
+3. Before joining the bars, slide the M3 T-nuts into the slots from the open ends, including the T-nuts needed later for the motor mounts, rails, and enclosure. These frame connections use 54 M3 sliding T-nuts, 50 M3x10 bolts, and 4 M3x12 bolts.
+4. Lay out the four base bars and attach one L corner plate under each of the four corners, using 5 x M3x10 bolts and sliding T-nuts per plate (20 total).
+5. Fit the r3_18 outside corner bracket on the outside faces of the rear-left base corner with 4 x M3x12 bolts and sliding T-nuts, two into the left bar and two into the rear bar.
+6. Stand the two 108 mm columns on the rear base bar, 130 mm apart center to center, and place the X gantry beam across their tops. Attach the T-plates:
+   - 2 upper front T-plates, joining the columns to the beam.
+   - 2 lower front T-plates, joining the columns to the rear base bar.
+   - 2 lower rear T-plates, joining the columns to the rear base bar.
+   Use 5 x M3x10 bolts and sliding T-nuts per T-plate (30 total).
+7. Verify the frame sits flat and square on the bench before fully tightening.
 
 ## 4. Y-Axis Drive Stage and Workpiece U-Table
 

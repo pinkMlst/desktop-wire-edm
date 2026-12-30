@@ -89,7 +89,7 @@ Renders are made from the current viewer scene with smooth shading and feature e
 
 | Subsystem | Implementation |
 | --- | --- |
-| Frame | 2020 V-slot aluminum extrusion with printed ABS/PLA brackets |
+| Frame | 2020 V-slot aluminum extrusion joined by 4 printed L corner plates, 6 printed T-plates, and 1 printed r3_18 outside corner bracket, using M3 sliding T-nuts |
 | XY motion | 2x MGN12H 300 mm rails, Tr8x2 lead screws, anti-backlash nuts, 2x NEMA 17 |
 | Motion controller | Arduino Uno R3 + CNC Shield V3 + 2x A4988 at 1/16 microstep, GRBL 1.1 |
 | Travel | About 145 x 98 mm measured, about 139 x 92 mm usable |
@@ -111,13 +111,17 @@ The machine-readable list is [bom/BOM.csv](bom/BOM.csv). A prose version is [bom
 | XY stage | [Tr8x2 (2 mm lead) T8 lead screw, 300 mm (2 pcs with brass nuts)](https://www.amazon.com/dp/B095MD8B9G) | 2 | X and Y axes | $13.59 | verified |
 | XY stage | [ReliaBot T8 anti-backlash spring-loaded nuts for Tr8x2 (2 pcs)](https://www.amazon.com/dp/B08DJ7Y2GZ) | 2 | r3_05b, r3_08e | $8.99 | verified |
 | XY stage | [NEMA 17 stepper motor, 59 Ncm (2 pack)](https://www.amazon.com/dp/B0HFR4T6K8) | 2 | r3_03x, r3_03y | $14.99 | verified |
-| XY stage | [Dnyta 2020 V-slot aluminum extrusion, 300 mm (4 pcs)](https://www.amazon.com/dp/B0FQ5HB13P) | 4 | Base rails, gantry beam, uprights | $14.49 | verified |
+| XY stage | [Dnyta 2020 V-slot aluminum extrusion, 300 mm (4 pcs)](https://www.amazon.com/dp/B0FQ5HB13P) | 6 in current CAD | Base rails, gantry beam, uprights | $14.49 (1 pack) | verified; second pack needed |
 | XY stage | [CNC Shield V3 with 4x A4988 drivers + Arduino Uno R3 + USB cable](https://www.amazon.com/dp/B0HFCL17TC) | 1 (2 drivers) | r3_17a enclosure | $18.47 | verified |
 | XY stage | [5 mm to 8 mm flexible shaft couplings (5 pcs)](https://www.amazon.com/dp/B0GX1MVLDV) | 2 | X and Y steppers to Tr8x2 | $5.69 | verified |
 | XY stage | [M3 x 4 to 20 mm stainless socket head screw, nut, and washer kit (566 pcs)](https://www.amazon.com/dp/B0CSFKDJTR) | various | Structural captive-nut joints, rails, enclosure | $4.99 | verified |
 | XY stage | 608ZZ steel ball bearings (8x22x7 mm) for Y idler roller yoke | 2 | history/removed_y_idler_r3_06 (r3_06 Y idler, removed in Rev 3.8z7) | TBD | removed with r3_06, active issue |
 | XY stage | M8 x 35 mm / M8 x 25 mm bolts and nuts (bearing axles) | 1 (lower arm) + 2 (r3_06) | r3_09 lower arm (installed); r3_06 idler bolts removed in Rev 3.8z7 | TBD | partially installed (r3_06 bolts removed) |
-| XY stage | M5 T-nuts and M5 socket head bolts (2020 extrusion fasteners) | various | 2020 frame brackets, motor mounts, enclosure mount | TBD | unverified price/link |
+| XY stage | [Printed 2020 L corner joining plate (01), 60 x 60 x 5 mm, 5 x 3.4 mm M3 holes](cad/stl/01_2020_corner_plate_x8.stl) | 4 | Underside of the four base frame corners | Included | printed; material covered by filament line |
+| XY stage | [Printed 2020 T joining plate (02), 60 x 60 x 5 mm, 5 x 3.4 mm M3 holes](cad/stl/02_2020_t_plate_x6.stl) | 6 | 2 column-to-beam joints at front; 2 column-to-base joints at front; 2 column-to-base joints at rear | Included | printed; material covered by filament line |
+| XY stage | [Printed r3_18 outside corner bracket, 6 mm thick L, 58 x 96 x 19.5 mm](cad/stl/r3_18_outside_corner_bracket_x1.stl) | 1 | Rear-left base corner, outside faces | Included | printed; material covered by filament line |
+| XY stage | [M3 x 10 mm bolts for printed L corner plates and T-plates (50), and M3 x 12 mm bolts for r3_18 (4)](https://www.amazon.com/dp/B0CSFKDJTR) | 50 x M3x10 + 4 x M3x12 | 4 L corner plates, 6 T-plates, 1 r3_18 | Included | counted in existing M3 kit |
+| XY stage | M3 sliding T-nuts for 2020 extrusion | 54 for frame plates and r3_18, plus other mounts | L corner plates (20), T-plates (30), r3_18 (4); also motor mounts, rails, and enclosure | TBD | unverified price/link |
 | Wire system | [Grobet 30 AWG (0.25 mm) bare brass wire, soft temper, 1 oz (~90 ft, P/N 143.527)](https://www.ottofrei.com/products/jewelers-brass-round-wire-14-30-gauge?variant=47561630286038) | consumable | Cutting electrode wire | $13.00 | verified (shipping extra) |
 | Wire system | [12 V 60 RPM 5840-31ZY worm gear motor, double D shaft](https://www.amazon.com/dp/B0DYMV8GPX) | 1 | r3_10 direct-drive take-up bracket | $22.99 | verified |
 | Wire system | DC PWM motor speed controller (12 V, side-mounted potentiometer + yellow knob) | 1 | r3_17a/r3_17b enclosure (controls 5840-31ZY) | TBD | unverified price/link |
@@ -150,15 +154,13 @@ Verified line total: **$408.94**, excluding tax and the brass-wire shipping char
 
 Still unverified:
 
-
 - 608ZZ steel ball bearings (8x22x7 mm) for Y idler roller yoke
 - M8 x 35 mm / M8 x 25 mm bolts and nuts (bearing axles)
-- M5 T-nuts and M5 socket head bolts (2020 extrusion fasteners)
+- M3 sliding T-nuts for 2020 extrusion
 - DC PWM motor speed controller (12 V, side-mounted potentiometer + yellow knob)
 - 5 mm x 16 mm steel dowel pins (for r3_08f spool cradle)
 - TO-247 heatsink, ring terminals (0.88 mm), Wago 221-415 lever nuts, hookup wire
 - ABS filament (1.75 mm) for enclosure and structural/heat-resistant parts
-
 
 ## Wiring
 
