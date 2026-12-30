@@ -28,7 +28,7 @@ Before printing the full frame, print the two calibration coupons in `cad/stl/co
 4. Bolt the workpiece U-table (`r3_07_stationary_u_table_x1.stl`) onto the Y riser bridge. Add `r3_07b_edge_clamp_bar_x2.stl` (and `r3_07c_small_part_crossbar_x1.stl` for small blanks) as needed.
 
 > [!WARNING]
-> **Active Issue (`r3_06` Idler-Side Y Carriage):** Do **not** install `r3_06_y_right_roller_yoke_riser_bridge_x1.stl` or its 608ZZ rollers (`cad/stl/known-issues/`) right now. The idler carriage currently binds against the 2020 frame and twists the drive side (`r3_05`). Run the machine with the Y table supported by the drive side (`r3_05`) only until the idler carriage redesign is complete.
+> **Active Issue (Y idler removed in Rev 3.8z7):** Do **not** install r3_06. It was removed from the current assembly because it bound against the frame and twisted the drive side r3_05. The archived parts are in `history/removed_y_idler_r3_06/`. The Y table is supported by the drive side r3_05 only, so it is a one-sided cantilever and is somewhat flimsy: cutting and flushing forces twist it. The proposed fix is a second Y stepper and leadscrew on the idler side. See the README Known Issues and issue #1.
 
 ## 5. X-Axis Gantry and Moving C-Frame
 
@@ -44,7 +44,7 @@ Before printing the full frame, print the two calibration coupons in `cad/stl/co
 2. **Lower ceramic guide (`r3_09`):** Glue `r3_09d_ceramic_guide_sleeve_x1.stl` onto the outer race of the **608-2RS full ceramic bearing** (do not glue to the inner race). Mount the bearing on an M8x25 or M8x35 bolt in `r3_09_lower_underpass_arm_x1.stl` using a matched pair of `r3_09e_inner_race_spacer_*.stl` spacers (1.0 to 5.4 mm) to align the cutting wire dead vertical beneath the upper MK8 nozzle.
 3. **Rear pulleys and take-up:** Mount the two `r3_09b_rear_abs_pulley_x2.stl` pulleys along the return path. Bolt the 12 V 5840-31ZY worm gear motor to `r3_10_worm_takeup_bracket_x1.stl` (M4 bolts), slide `r3_10d_direct_drive_takeup_spool_x1.stl` onto the 8 mm double-D shaft (it passes directly through the 20 mm bracket bore), and bolt `r3_10` to `r3_08`.
 
-![Upper Nozzle Holder Rev 3.8w](drawings/nozzle_holder_rev38w.png)
+![Upper Nozzle Holder Rev 3.8w2](drawings/r3_08c_rev38w2.png)
 
 ## 7. Unified 3-Board Enclosure (`r3_17a` / `r3_17b`, Rev 3.8z6)
 
