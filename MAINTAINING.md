@@ -14,6 +14,7 @@ The repository is a living work in progress. New revisions should drop in withou
 | `cad/MANIFEST.md` | Detailed engineering record of every revision |
 | `history/` | Superseded revisions, organized by revision or snapshot |
 | `history/removed_y_idler_r3_06/` | Archived Y idler parts removed in Rev 3.8z7 |
+| `history/removed_r3_16_resistor_clip/` | Archived resistor clip removed in Rev 3.8z8 |
 | `docs/` | Build, wiring, calibration, design notes, tests, lessons |
 | `docs/drawings/` | Current drawings |
 | `docs/drawings/archive/` | Earlier drawings and study views |
@@ -34,7 +35,7 @@ The repository is a living work in progress. New revisions should drop in withou
 
 ## Current revision labels
 
-- Assembly scene: Rev 3.8z7 (Y idler r3_06 removed).
+- Assembly scene: Rev 3.8z8 (Y idler r3_06 and resistor clip r3_16 removed).
 - Upper nozzle holder r3_08c: Rev 3.8w2 (shortened F4 slot).
 - Lower arm r3_09: Rev 3.8w.
 - Unified enclosure: Rev 3.8z6 printed parts.

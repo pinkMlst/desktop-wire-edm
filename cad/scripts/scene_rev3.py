@@ -1,6 +1,6 @@
 """Rev 3 full assembly (nominal pose) with motion groups. grp: '' static, 'x' wire C-frame (moves in X), 'y' table group (moves in Y)."""
 import sys, math, json
-sys.path.insert(0, "project files"); sys.path.insert(0, "project files")
+sys.path.insert(0, "../../history/rev2"); sys.path.insert(0, ".")
 import numpy as np, trimesh
 import scene_rev2 as sr
 from r3_lib import *
@@ -189,7 +189,7 @@ def build(variant="plate", orient="ccw"):
     # : unified 3-board vertical enclosure r3_17a / r3_17b on the rear faces of both columns (replaces r3_11..r3_14 and r3_15a/b)
     import enclosure37_unified as EU
     import importlib.util as _ilu
-    _spec = _ilu.spec_from_file_location("boards37", "project files")
+    _spec = _ilu.spec_from_file_location("boards37", "./_rev37_enclosure/detail/boards.py")
     _bd = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_bd)
     add("r3_17a", EU.build_base(), "print", "#e8914f", "", "r3_17a unified 3-board enclosure base (Logic -X, Power middle, Uno + CNC Shield +X, USB-B up)", EL, "r3_17a")
     add("r3_17b", EU.build_lid(), "print", "#f3c08e", "", "r3_17b unified enclosure vented lid with internal +12V / GND stud busbar on the Logic side, studs moved to X 74, divider shortened, two anti-rotation tabs for the internal PWM controller (Rev 3.8q)", EL, "r3_17b")
@@ -351,7 +351,7 @@ def build(variant="plate", orient="ccw"):
     for dct, kind, mv in ((E.external_items(), "elec", False),):
         for nm, (man_, col_, lab_) in dct.items():
             add(nm, man_.translate(list(BOX_SHIFT)) if mv else man_, kind, col_, "", lab_, IE)
-    add("p16", B.build_16(), "print", COL["print_"], "", "r3_16 resistor hold-down clip (bolts into bar_Rr top T-slot, side-slot hooks)", IE, "r3_16")
+    # Rev 3.8z8: r3_16 resistor hold-down clip and its fasteners removed; archived in history/removed_r3_16_resistor_clip/.
     add("p18", B.build_18(), "print", COL["print_"], "", "r3_18 outside corner bracket, rear-left base corner (bar_L + bar_Rr outside faces, 4 x M3x12 sliding T-nuts)", "Frame", "r3_18")
     S["_labels"] = E.label_list()
     S["_meta"] = dict(P_top=P_top, zt=zt, TK=(TK_Y, TK_Z, TK_R))
@@ -383,5 +383,5 @@ MATED = {frozenset(p) for p in [
  ("motY","shaftY"),("shaftY","coupY"),("coupY","screwY"),("screwY","brgY"),("brgY","p04_Y"),
  ("motX","shaftX"),("shaftX","coupX"),("coupX","screwX"),("screwX","brgX"),("brgX","p04_X"),
  ("railY","carY"),("railX","carX"),("tank","tank_rim"),("tank","tank_cradle"),("tank_rim","tank_cradle"),
- ("beam","railX"),("p08f","bolt_spool"),("p08f","nut_adjust"),("p08f","felt_spool"),("p08f","washer_spool"),("bolt_spool","spool_supply"),("bolt_spool","felt_spool"),("bolt_spool","washer_spool"),("bolt_spool","nut_adjust"),("spool_supply","felt_spool"),("spool_supply","washer_spool"),("nut_adjust","washer_spool"),("p08","p08f"),("cscrew_r0","p08"),("cscrew_r0","p08f"),("cscrew_r0","cnut_r0"),("cnut_r0","p08"),("cnut_r0","p08f"),("cbscrew0","cbnut0"),("cbscrew1","cbnut1"),("cbscrew0","crossbar"),("cbscrew1","crossbar"),("clamp0","cjack0"),("clamp1","cjack1"),("lb_standoffs","p13"),("pb_standoffs","p11"),("box_ear_spacers","p11"),("box_ear_spacers","p13"),("box_ear_screws","p11"),("box_ear_screws","p13"),("res50w","bar_Rr"),("box_ear_screws","col_L"),("box_ear_screws","col_R"),("res_tnuts","bar_Rr"),("p16","res50w"),("p16","bar_Rr"),("p16","res_screws"),("p16","bar_L"),("res_tnuts","res50w"),("res_tnuts","res_screws"),("box_ear_spacers","col_L"),("box_ear_spacers","col_R"),("box_ear_screws","box_ear_spacers"),("res50w","res_screws"),("res_screws","bar_Rr"),
+ ("beam","railX"),("p08f","bolt_spool"),("p08f","nut_adjust"),("p08f","felt_spool"),("p08f","washer_spool"),("bolt_spool","spool_supply"),("bolt_spool","felt_spool"),("bolt_spool","washer_spool"),("bolt_spool","nut_adjust"),("spool_supply","felt_spool"),("spool_supply","washer_spool"),("nut_adjust","washer_spool"),("p08","p08f"),("cscrew_r0","p08"),("cscrew_r0","p08f"),("cscrew_r0","cnut_r0"),("cnut_r0","p08"),("cnut_r0","p08f"),("cbscrew0","cbnut0"),("cbscrew1","cbnut1"),("cbscrew0","crossbar"),("cbscrew1","crossbar"),("clamp0","cjack0"),("clamp1","cjack1"),("lb_standoffs","p13"),("pb_standoffs","p11"),("box_ear_spacers","p11"),("box_ear_spacers","p13"),("box_ear_screws","p11"),("box_ear_screws","p13"),("res50w","bar_Rr"),("box_ear_screws","col_L"),("box_ear_screws","col_R"),("box_ear_spacers","col_L"),("box_ear_spacers","col_R"),("box_ear_screws","box_ear_spacers"),
 ]}

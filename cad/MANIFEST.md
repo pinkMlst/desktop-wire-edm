@@ -1,3 +1,11 @@
+## Rev 3.8z8 (Dec 30 2026): resistor hold-down clip r3_16 removed
+- Removed r3_16 at the designer's request from scene_rev3.py (p16), build_rev3.py (build_16 and its STL export entry), and build_summary.json. Removed the clip's M3 x 8 screw (res_screws) and sliding T-nut (res_tnuts) at (45, 330) from elec_rev32.py, along with the related MATED pairs.
+- Kept the 50 W RX24 resistor unchanged at its current square position on the rear-left corner of bar_Rr. Since Rev 3.4 this resistor was held only by r3_16; the two ear screws and T-nuts described on older page text belonged to the earlier slanted Rev 3.3 arrangement. In the current position the diagonal ears are at (-19, 319.25) and (21, 340.75), off the bar_Rr top slot centreline Y 330. Retaining the resistor without the clip therefore needs a mounting fix. Earlier preference to keep the resistor in this corner and avoid a diagonal look was preserved.
+- The previous overlap between the r3_18 outside corner bracket and the clip's rear hook (286.65 mm3) is now gone. The clip's overlap with bar_Rr is also gone.
+- Archived r3_16_resistor_clip_x1.stl and _clip34.py in history/removed_r3_16_resistor_clip/ with README.md and retired definitions. The previous CAD sources are in history/snapshots/before_rev38z8_resistor_clip_20261230/.
+- Updated viewer_scene.json. All remaining viewer meshes and all other active STLs are unchanged.
+- scene_rev3.py MD5 bb6f7e77ef3a8b412bcc2564d9d7299f; build_rev3.py MD5 f3323c9bedd3c09ef07a04ed59a8531a; elec_rev32.py MD5 c2e5662df5be963dbb1660043b6ea37d; viewer_scene.json MD5 bded669971e7807f91dd7f567c30d1a7.
+
 ## Rev 3.8w2 (Dec 30 2026): r3_08c shortened F4 idler slot ()
 Snapshot before this change: _archive/pre_ld137w2_short_f4_20261230.zip (MD5 28616ceb09b7cdbc2fb680982d43a74a), containing Rev 3.8w r3_08c, canonical sources, MANIFEST.md, viewers and pages.
 - the designer chose the shortened F4 slot. Edited canonical build_rev3.py; scene_rev3.py labels updated. Removed the forward half of the slot; that area is now solid.

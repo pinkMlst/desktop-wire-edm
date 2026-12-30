@@ -1,0 +1,6 @@
+    # Rev 3.4: resistor square at rear-left, held by the r3_16 clip; one M3 x 8 into the bar_Rr top T-slot at X 45
+    px, py = 45.0, 330.0
+    sc_ = cyl_z(3.0, 14.0, 35.0, px, py, 16) + cyl_z(5.5, 35.0, 37.3, px, py, 20)
+    tn = box(px - 5.0, px + 5.0, py - 3.0, py + 3.0, 14.0, 16.4) - cyl_z(3.0, 13.0, 17.0, px, py, 16)
+    it["res_screws"] = (sc_, "#868e96", "M3 x 8 screw of the r3_16 resistor clip into the bar_Rr top T-slot")
+    it["res_tnuts"] = (tn, "#adb5bd", "M3 sliding T-nut of the r3_16 resistor clip")

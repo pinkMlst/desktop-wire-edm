@@ -223,7 +223,7 @@ if __name__ == "__main__":
     bench = {"psu_body", "psu_panel", "psu_display", "psu_knobs", "psu_post_pos", "psu_post_neg", "psu_switch", "s12", "w221p", "w221g", "w221p_lev", "w221g_lev", "w221_spacers", "pump12"}
     if which in ("all", "full"):
         render(parts, f"{OUT}/render_full_machine.png", elev=24, azim=-58, width=2000, hide=bench,
-               title="Desktop Wire EDM, Rev 3.8z7 / 3.8w2", subtitle="2020 V-slot frame, MGN12H rails, Tr8x2 lead screws, moving wire C-frame, stationary dielectric tank, unified electronics enclosure")
+               title="Desktop Wire EDM, Rev 3.8z8 / 3.8w2", subtitle="2020 V-slot frame, MGN12H rails, Tr8x2 lead screws, moving wire C-frame, stationary dielectric tank, unified electronics enclosure")
         render(parts, f"{OUT}/render_full_machine_rear.png", elev=22, azim=128, width=2000, hide=bench,
                title="Desktop Wire EDM, rear view", subtitle="Unified 3-board enclosure on the rear columns, X and Y stepper motors, 50 W resistor on the rear extrusion")
     if which in ("all", "xgantry"):

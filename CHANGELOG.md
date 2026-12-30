@@ -2,7 +2,19 @@
 
 Dated design history of the desktop wire EDM, newest first. Each entry is taken from [cad/MANIFEST.md](cad/MANIFEST.md), which remains the detailed engineering record (dimensions, checks, and file checksums). Superseded files live under [history/](history/).
 
-Current CAD: **Rev 3.8z7** assembly (Y idler side removed) with the **Rev 3.8w2** upper nozzle holder r3_08c. The lower arm r3_09 remains **Rev 3.8w**.
+Current CAD: **Rev 3.8z8** assembly (Y idler side and resistor clip removed) with the **Rev 3.8w2** upper nozzle holder r3_08c. The lower arm r3_09 remains **Rev 3.8w**.
+
+## 2026-12-30: Rev 3.8z8: resistor hold-down clip r3_16 removed
+
+- Removed the r3_16 resistor clip and its M3x8 screw and M3 sliding T-nut from the current CAD, BOM, and build guide. Archived the clip STL and scripts in [history/removed_r3_16_resistor_clip/](history/removed_r3_16_resistor_clip/).
+- Kept the 50 W resistor in its current position. It needs a new hold-down because its mounting ears do not line up with the rear bar slot. See [#9](https://github.com/pinkMlst/desktop-wire-edm/issues/9).
+- Removing the clip also removed its overlap with the r3_18 outside corner bracket.
+- Updated the viewer scene and rerendered the full machine views.
+
+## 2026-12-30: Second extrusion pack and vertical column details
+
+- Updated the BOM to two 4-packs of 300 mm 2020 extrusion (8 bars). Six bars are used and two full bars remain spare. The verified BOM total increases by $14.49, from $408.94 to $423.43.
+- Documented the two 108 mm vertical columns in the BOM, README, and build guide. Both are cut from one 300 mm bar, leaving about 84 mm of offcut.
 
 ## 2026-12-30: Frame T-plates and corner brackets added to the BOM
 

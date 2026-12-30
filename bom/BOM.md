@@ -1,18 +1,18 @@
 # Bill of Materials (BOM)
 
-This BOM lists the parts used in the Rev 3.8z7 Desktop Wire EDM prototype. Verified prices were checked on vendor product pages in December 2026 (excluding tax and Otto Frei wire shipping). Items added during iteration without a recorded unit price or listing URL are marked `unverified price/link` or `TBD`.
+This BOM lists the parts used in the Rev 3.8z8 Desktop Wire EDM prototype. Verified prices were checked on vendor product pages in December 2026 (excluding tax and Otto Frei wire shipping). Items added during iteration without a recorded unit price or listing URL are marked `unverified price/link` or `TBD`.
 
 ## Cost Summary
 
 | Subsystem | Lines | Verified Subtotal (USD) |
 | --- | ---: | ---: |
-| XY stage | 15 | $112.59 |
+| XY stage | 16 | $127.08 |
 | Wire system | 7 | $65.19 |
 | Spark generator | 13 | $171.44 |
 | Dielectric | 4 | $52.23 |
 | Test stock | 1 | $7.49 |
 | Printed parts | 1 | $0.00 |
-| **Total (41 lines, 30 priced purchases)** | **41** | **$408.94** |
+| **Total (42 lines, 30 priced purchases)** | **42** | **$423.43** |
 
 > **Note on unpriced lines:** Allow an additional ~$40 to $80 for unpriced consumables and hardware (ABS filament, M3 sliding T-nuts, M8 axle bolts, DC PWM motor speed controller, 5x16 mm dowels, TO-247 heatsink, ring terminals, and Wago lever nuts) if you do not already have them on hand.
 
@@ -26,7 +26,8 @@ Printed frame plates and the r3_18 bracket have no separate purchase price; thei
 | XY stage | Tr8x2 (2 mm lead) T8 lead screw, 300 mm (2 pcs with brass nuts) | 1 pack (2 pcs) | 2 | X and Y axes | $13.59 | [Amazon](https://www.amazon.com/dp/B095MD8B9G) | verified | 2 mm lead gives 1600 steps/mm at 1/16 microstepping. |
 | XY stage | ReliaBot T8 anti-backlash spring-loaded nuts for Tr8x2 (2 pcs) | 1 pack (2 pcs) | 2 | r3_05b, r3_08e | $8.99 | [Amazon](https://www.amazon.com/dp/B08DJ7Y2GZ) | verified | Removes leadscrew backlash on both axes. |
 | XY stage | NEMA 17 stepper motor, 59 Ncm (2 pack) | 1 pack (2 pcs) | 2 | r3_03x, r3_03y | $14.99 | [Amazon](https://www.amazon.com/dp/B0HFR4T6K8) | verified | One motor per axis. |
-| XY stage | Dnyta 2020 V-slot aluminum extrusion, 300 mm (4 pcs) | 1 pack (4 pcs) | 6 in current CAD | Base rails, gantry beam, uprights | $14.49 | [Amazon](https://www.amazon.com/dp/B0FQ5HB13P) | verified | One recorded pack of four 300 mm bars. The current CAD frame uses six 300 mm bars: four for the base, one for the gantry beam, and one cut into two 108 mm columns. A second pack is needed to build that frame and is not included in the verified total. |
+| XY stage | Dnyta 2020 V-slot aluminum extrusion, 300 mm (4 pcs) | 2 packs (8 pcs) | 6 bars | Base rails (4 full bars), X gantry beam (1 full bar), and two 108 mm vertical columns (cut from 1 bar) | $28.98 | [Amazon](https://www.amazon.com/dp/B0FQ5HB13P) | verified | Two packs purchased: 8 bars of 300 mm at $14.49 per pack ($28.98 total). Six bars are used: four full bars for the base frame, one full bar for the X gantry beam, and one cut into two 108 mm vertical columns. Two full 300 mm bars remain spare, plus about 84 mm of offcut before allowing for saw kerf. |
+| XY stage | 2020 vertical extrusion columns, 108 mm | cut from 300 mm stock | 2 x 108 mm | Rear base bar to X gantry beam (col_L and col_R) | $0.00 (included) | [Amazon](https://www.amazon.com/dp/B0FQ5HB13P) | counted in 300 mm extrusion | Cut both columns from one of the 300 mm 2020 bars listed above; not a separate purchase. CAD Rev 3.8z8: Z 20 to 128 mm, 108 mm long. The designer recalled about 120 mm; measure the installed columns before cutting or changing the frame. No additional cost. |
 | XY stage | CNC Shield V3 with 4x A4988 drivers + Arduino Uno R3 + USB cable | 1 kit | 1 (2 drivers) | r3_17a enclosure | $18.47 | [Amazon](https://www.amazon.com/dp/B0HFCL17TC) | verified | GRBL 1.1 motion controller. Includes $2.00 shipping shown at purchase. |
 | XY stage | 5 mm to 8 mm flexible shaft couplings (5 pcs) | 1 pack (5 pcs) | 2 | X and Y steppers to Tr8x2 | $5.69 | [Amazon](https://www.amazon.com/dp/B0GX1MVLDV) | verified | Joins each NEMA 17 shaft to its lead screw. |
 | XY stage | M3 x 4 to 20 mm stainless socket head screw, nut, and washer kit (566 pcs) | 1 kit | various | Structural captive-nut joints, rails, enclosure | $4.99 | [Amazon](https://www.amazon.com/dp/B0CSFKDJTR) | verified | All structural printed joints fit within M3x20 mm. |
@@ -48,7 +49,7 @@ Printed frame plates and the r3_18 bracket have no separate purchase price; thei
 | Spark generator | TC4420EPA MOSFET gate driver, DIP-8 (5 pack) | 1 pack (5 pcs) | 1 | Logic perfboard in r3_17a | $7.99 | [Amazon](https://www.amazon.com/dp/B0HNC1118D) | verified | Non-inverting 6 A peak gate driver on 12 V rail. |
 | Spark generator | IRFP250N N-channel MOSFET, 200 V 30 A, TO-247 (5 pack) | 1 pack (5 pcs) | 1 | Power perfboard in r3_17a | $9.99 | [Amazon](https://www.amazon.com/dp/B0CBKD6J2G) | verified | Switches spark current. Metal tab is live at 60 V Drain. |
 | Spark generator | SR5200 Schottky diode, 200 V 5 A (20 pack) | 1 pack (20 pcs) | 2 | Power board freewheel diode + Pico GP11-to-Hold diode | $5.99 | [Amazon](https://www.amazon.com/dp/B0FKBJL157) | verified | 1x across spark gap (stripe to Workpiece +), 1x between Pico GP11 (stripe) and CNC Shield Hold (plain). |
-| Spark generator | 50 W 10 ohm aluminum housed wirewound power resistor (2 pack) | 1 pack (2 pcs) | 1 | Rear 2020 bar via r3_16_resistor_clip | $7.09 | [Amazon](https://www.amazon.com/dp/B0DFBGHB8K) | verified | Current-limiting charge resistor. Mount against aluminum extrusion/heatsink. |
+| Spark generator | 50 W 10 ohm aluminum housed wirewound power resistor (2 pack) | 1 pack (2 pcs) | 1 | Rear-left corner of the rear 2020 bar; hold-down needed | $7.09 | [Amazon](https://www.amazon.com/dp/B0DFBGHB8K) | verified | Current-limiting charge resistor. Mount against aluminum extrusion/heatsink. The r3_16 clip and its M3x8 screw and M3 sliding T-nut were removed in Rev 3.8z8. The resistor needs a new hold-down; see issue #9. |
 | Spark generator | 4.7 uF 250 V polypropylene film capacitor (10 pack) | 1 pack (10 pcs) | 2 | Power perfboard in r3_17a | $8.97 | [Amazon](https://www.amazon.com/dp/B0GSZKF2HK) | verified | Two in parallel = 9.4 uF pulse energy bank (~18 mm tall on board). |
 | Spark generator | 1% metal film resistor assortment, 1 ohm to 10 M ohm (500 pcs) | 1 kit | 6 | Logic perfboard (1x 10 ohm, 3x 10k, 2x 220k) | $7.97 | [Amazon](https://www.amazon.com/dp/B0D4QFB2WD) | verified | Gate resistor (10 ohm), gate pull-down (10k), and two 220k/10k (23:1) ADC sense dividers. |
 | Spark generator | 5x7 cm double-sided perfboard prototype boards (15 pack) | 1 pack (15 pcs) | 2 | Logic board + Power board in r3_17a (64 x 40.5 mm holes) | $6.49 | [Amazon](https://www.amazon.com/dp/B0H3PPG6NP) | verified | One board for Pico/TC4420/dividers, one board for MOSFET/caps/diode. |

@@ -3,7 +3,7 @@ import math
 import numpy as np, trimesh
 from manifold3d import Manifold, CrossSection, Mesh
 SEG = 96
-OUT = "project files"
+OUT = "./"
 M3, M3T, M5, M8 = 3.4, 2.6, 5.5, 8.2
 
 def box(x0, x1, y0, y1, z0, z1):
@@ -199,4 +199,4 @@ BOX_SHIFT = (-6.0, -10.0, -24.0)   # X -6: Logic and Power move apart from the l
 BRK_T = 5.0
 BR_FLOOR_Y = 340.0
 RES_C = (1.0, 330.0, 20.0)          # Rev 3.4: square, rear-left corner of bar_Rr (X <= 37)
-RES_TH = 0.0                        # Rev 3.4: square (0 deg), held by r3_16 clip
+RES_TH = 0.0                        # Rev 3.4: square (0 deg); r3_16 clip removed in Rev 3.8z8, position unchanged

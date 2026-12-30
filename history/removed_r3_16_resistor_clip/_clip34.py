@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,"project files")
+import sys; sys.path.insert(0,".")
 import numpy as np
 import scene_rev3 as sc, elec_rev32 as E
 from r3_lib import *

@@ -1,6 +1,6 @@
 # CAD Files and 3D Printing Guide
 
-All mechanical parts are generated parametrically in Python using `manifold3d`, `trimesh`, and `numpy`. The `stl/` directory contains the current, watertight, support-free print-ready meshes for Rev 3.8z7 assembly, r3_08c Rev 3.8w2, lower arm r3_09 Rev 3.8w, and the unified enclosure Rev 3.8z6.
+All mechanical parts are generated parametrically in Python using `manifold3d`, `trimesh`, and `numpy`. The `stl/` directory contains the current, watertight, support-free print-ready meshes for Rev 3.8z8 assembly, r3_08c Rev 3.8w2, lower arm r3_09 Rev 3.8w, and the unified enclosure Rev 3.8z6.
 
 ## Print Material and Fastener Rules
 
@@ -34,7 +34,6 @@ All mechanical parts are generated parametrically in Python using `manifold3d`, 
 | `r3_09e_inner_race_spacer_*.stl` | 2 (select size) | Adjustable inner-race spacers (1.0 to 5.4 mm in 0.4 mm steps) to true vertical wire |
 | `r3_10_worm_takeup_bracket_x1.stl` | 1 | Direct-drive 5840-31ZY worm gear motor bracket (20 mm shaft pass-through) |
 | `r3_10d_direct_drive_takeup_spool_x1.stl` | 1 | Direct-drive take-up spool (12 mm barrel, 18 mm flanges, 8 mm D-bore) |
-| `r3_16_resistor_clip_x1.stl` | 1 | Clip for mounting the 50 W 10 ohm resistor to the rear 2020 extrusion |
 | `r3_17a_unified_enclosure_base_x1.stl` | 1 | Unified 3-board ABS enclosure base (Rev 3.8z6: 12 mm perfboard standoffs, 10 mm Uno standoffs) |
 | `r3_17b_unified_enclosure_lid_x1.stl` | 1 | Unified 3-board ABS enclosure lid (Rev 3.8z6: PWM tabs, +12 V busbar holes) |
 | `r3_18_outside_corner_bracket_x1.stl` | 1 | Rear-left outside 2020 corner bracket |
@@ -44,6 +43,10 @@ All mechanical parts are generated parametrically in Python using `manifold3d`, 
 Rev 3.8z7 removed the Y idler r3_06 from the current assembly. Its STL files, spacers, and spacer script are archived in [history/removed_y_idler_r3_06/](../history/removed_y_idler_r3_06/). The idler hardware was 2 rollers, 2 bolts, 2 nuts and 4 spacers. The rollers ran directly on the left 2020 extrusion, with no separate rail.
 
 Without the idler, the U-table is supported only by the drive side r3_05. That is a one-sided cantilever, so the table is somewhat flimsy and cutting and flushing forces twist it. See issue #1.
+
+## Removed resistor clip (not current CAD)
+
+Rev 3.8z8 removed the r3_16 resistor clip and its M3x8 screw and M3 sliding T-nut. The clip STL, helper script, and retired code are archived in [history/removed_r3_16_resistor_clip/](../history/removed_r3_16_resistor_clip/). The 50 W resistor remains in place and needs a new hold-down; see [issue #9](https://github.com/pinkMlst/desktop-wire-edm/issues/9).
 
 ## Other CAD folders
 

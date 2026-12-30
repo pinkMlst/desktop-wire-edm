@@ -1,19 +1,19 @@
 # Desktop Wire EDM
 
 <p align="center">
-  <img src="docs/images/render_full_machine.png" alt="Desktop Wire EDM full machine render, Rev 3.8z7" width="900">
+  <img src="docs/images/render_full_machine.png" alt="Desktop Wire EDM full machine render, Rev 3.8z8" width="900">
 </p>
 
 <p align="center">
   <img alt="Status: work in progress" src="https://img.shields.io/badge/status-work%20in%20progress-orange">
-  <img alt="CAD: Rev 3.8z7" src="https://img.shields.io/badge/CAD-Rev%203.8z7-blue">
+  <img alt="CAD: Rev 3.8z8" src="https://img.shields.io/badge/CAD-Rev%203.8z8-blue">
   <img alt="Nozzle holder: Rev 3.8w2" src="https://img.shields.io/badge/nozzle%20holder-Rev%203.8w2-blue">
   <img alt="Code license: MIT" src="https://img.shields.io/badge/code-MIT-green">
   <img alt="Hardware license: CERN-OHL-S-2.0" src="https://img.shields.io/badge/hardware-CERN--OHL--S--2.0-green">
   <img alt="Docs license: CC BY-SA 4.0" src="https://img.shields.io/badge/docs-CC%20BY--SA%204.0-green">
 </p>
 
-An open-source, 3D-printed desktop wire electrical discharge machine. A 2020 V-slot frame carries MGN12H rails and Tr8x2 lead screws. An Arduino Uno with a CNC Shield V3 runs GRBL 1.1 for X and Y. A Raspberry Pi Pico runs MicroPython to generate 20 kHz sparks and to pause motion when the wire shorts to the workpiece.
+An open-source, 3D-printed desktop wire electrical discharge machine. A 2020 V-slot frame carries MGN12H rails and Tr8x2 lead screws. Two 108 mm vertical 2020 columns at the rear of the base carry the X gantry beam, and the electronics enclosure mounts to the back of these columns. An Arduino Uno with a CNC Shield V3 runs GRBL 1.1 for X and Y. A Raspberry Pi Pico runs MicroPython to generate 20 kHz sparks and to pause motion when the wire shorts to the workpiece.
 
 This repository is meant to be built on. It includes the current CAD, the source scripts, superseded revisions, drawings, firmware, wiring, the bill of materials, calculations, and test notes.
 
@@ -24,6 +24,7 @@ This repository is meant to be built on. It includes the current CAD, the source
 - [Gallery](#gallery)
 - [Quick start](#quick-start)
 - [System overview](#system-overview)
+- [2020 frame](#2020-frame)
 - [Bill of materials](#bill-of-materials)
 - [Wiring](#wiring)
 - [Code snippets](#code-snippets)
@@ -50,7 +51,7 @@ This repository is meant to be built on. It includes the current CAD, the source
 
 Current CAD:
 
-- Assembly scene: **Rev 3.8z7**, with the Y idler r3_06 removed.
+- Assembly scene: **Rev 3.8z8**, with the Y idler r3_06 and the r3_16 resistor clip removed.
 - Upper nozzle holder r3_08c: **Rev 3.8w2**, the shortened F4 slot.
 - Lower arm r3_09: **Rev 3.8w**.
 - Unified enclosure printed parts: **Rev 3.8z6**.
@@ -89,7 +90,7 @@ Renders are made from the current viewer scene with smooth shading and feature e
 
 | Subsystem | Implementation |
 | --- | --- |
-| Frame | 2020 V-slot aluminum extrusion joined by 4 printed L corner plates, 6 printed T-plates, and 1 printed r3_18 outside corner bracket, using M3 sliding T-nuts |
+| Frame | Four 300 mm 2020 V-slot base bars, one 300 mm X gantry beam, and two 108 mm vertical columns ([details](#2020-frame)), joined by 4 printed L corner plates, 6 printed T-plates, and 1 printed r3_18 outside corner bracket, using M3 sliding T-nuts |
 | XY motion | 2x MGN12H 300 mm rails, Tr8x2 lead screws, anti-backlash nuts, 2x NEMA 17 |
 | Motion controller | Arduino Uno R3 + CNC Shield V3 + 2x A4988 at 1/16 microstep, GRBL 1.1 |
 | Travel | About 145 x 98 mm measured, about 139 x 92 mm usable |
@@ -99,6 +100,26 @@ Renders are made from the current viewer scene with smooth shading and feature e
 | Dielectric | Cast acrylic tank, 12 V pump, mixed-bed DI resin |
 | Enclosure | Unified 3-board ABS enclosure, r3_17a base and r3_17b lid, Rev 3.8z6 |
 | Y support | Drive side r3_05 only. The idler side r3_06 was removed in Rev 3.8z7. |
+
+## 2020 frame
+
+The frame has seven extrusion pieces. Four full bars form the base, one full bar is the X gantry beam, and both vertical columns are cut from a sixth bar. Two 4-packs (eight 300 mm bars) were purchased, so two full bars remain as spares.
+
+| Length | Qty | Role |
+| --- | ---: | --- |
+| 300 mm | 2 | Front and rear base bars (bar_F, bar_Rr) |
+| 300 mm | 2 | Left and right side base bars (bar_L, bar_R) |
+| 300 mm | 1 | X gantry beam (beam), carrying the X-axis MGN12H rail |
+| 108 mm | 2 | Rear vertical columns (col_L, col_R), cut together from one 300 mm bar |
+| 300 mm | 2 | Unused spare bars |
+
+**Vertical columns.** In Rev 3.8z8 the two columns are each **108 mm** long. They stand on top of the rear base bar, from Z 20 mm to Z 128 mm, and the X gantry beam sits on their tops. Their centers are 130 mm apart, at X 85 mm and X 215 mm, leaving a 110 mm gap between them. Each column is 75 mm in from the nearest end of the rear bar, and its front and rear faces are flush with that bar (Y 320 to 340 mm).
+
+The designer recalled these columns as about 120 mm long. The modelled length is 108 mm, and the prototype columns were cut to 108 mm. Measure between the top of the rear base bar and the underside of the X beam before cutting replacements.
+
+The columns butt against the horizontal bars and are held by six printed 60 x 60 x 5 mm [02 T-plates](cad/stl/02_2020_t_plate_x6.stl): two at the front between the columns and the beam, two at the front between the columns and the rear base bar, and two at the rear between the columns and the rear base bar. Each T-plate uses five M3x10 bolts with M3 sliding T-nuts, three into the horizontal bar and two into the column. The X gantry rides on the beam above the columns. The unified electronics enclosure r3_17a mounts to the rear faces of both columns with four M3 bolts and sliding T-nuts, two per column. On the prototype, the clearance from the top of the lower T-plates to where the X carriage starts to obstruct was measured as about 89 mm.
+
+See the [build guide](docs/build-guide.md#3-2020-v-slot-base-frame-and-uprights) for cutting and assembly steps.
 
 ## Bill of materials
 
@@ -111,7 +132,8 @@ The machine-readable list is [bom/BOM.csv](bom/BOM.csv). A prose version is [bom
 | XY stage | [Tr8x2 (2 mm lead) T8 lead screw, 300 mm (2 pcs with brass nuts)](https://www.amazon.com/dp/B095MD8B9G) | 2 | X and Y axes | $13.59 | verified |
 | XY stage | [ReliaBot T8 anti-backlash spring-loaded nuts for Tr8x2 (2 pcs)](https://www.amazon.com/dp/B08DJ7Y2GZ) | 2 | r3_05b, r3_08e | $8.99 | verified |
 | XY stage | [NEMA 17 stepper motor, 59 Ncm (2 pack)](https://www.amazon.com/dp/B0HFR4T6K8) | 2 | r3_03x, r3_03y | $14.99 | verified |
-| XY stage | [Dnyta 2020 V-slot aluminum extrusion, 300 mm (4 pcs)](https://www.amazon.com/dp/B0FQ5HB13P) | 6 in current CAD | Base rails, gantry beam, uprights | $14.49 (1 pack) | verified; second pack needed |
+| XY stage | [Dnyta 2020 V-slot aluminum extrusion, 300 mm (4 pcs)](https://www.amazon.com/dp/B0FQ5HB13P) | 6 bars (2 packs, 8 bars, bought; 2 spare) | Base rails (4 full bars), X gantry beam (1 full bar), and two 108 mm vertical columns (cut from 1 bar) | $28.98 (2 packs) | verified |
+| XY stage | 2020 vertical extrusion columns, 108 mm | 2 x 108 mm | Rear base bar to X gantry beam (col_L and col_R); cut from one 300 mm bar above | Included | counted in 300 mm extrusion |
 | XY stage | [CNC Shield V3 with 4x A4988 drivers + Arduino Uno R3 + USB cable](https://www.amazon.com/dp/B0HFCL17TC) | 1 (2 drivers) | r3_17a enclosure | $18.47 | verified |
 | XY stage | [5 mm to 8 mm flexible shaft couplings (5 pcs)](https://www.amazon.com/dp/B0GX1MVLDV) | 2 | X and Y steppers to Tr8x2 | $5.69 | verified |
 | XY stage | [M3 x 4 to 20 mm stainless socket head screw, nut, and washer kit (566 pcs)](https://www.amazon.com/dp/B0CSFKDJTR) | various | Structural captive-nut joints, rails, enclosure | $4.99 | verified |
@@ -133,7 +155,7 @@ The machine-readable list is [bom/BOM.csv](bom/BOM.csv). A prose version is [bom
 | Spark generator | [TC4420EPA MOSFET gate driver, DIP-8 (5 pack)](https://www.amazon.com/dp/B0HNC1118D) | 1 | Logic perfboard in r3_17a | $7.99 | verified |
 | Spark generator | [IRFP250N N-channel MOSFET, 200 V 30 A, TO-247 (5 pack)](https://www.amazon.com/dp/B0CBKD6J2G) | 1 | Power perfboard in r3_17a | $9.99 | verified |
 | Spark generator | [SR5200 Schottky diode, 200 V 5 A (20 pack)](https://www.amazon.com/dp/B0FKBJL157) | 2 | Power board freewheel diode + Pico GP11-to-Hold diode | $5.99 | verified |
-| Spark generator | [50 W 10 ohm aluminum housed wirewound power resistor (2 pack)](https://www.amazon.com/dp/B0DFBGHB8K) | 1 | Rear 2020 bar via r3_16_resistor_clip | $7.09 | verified |
+| Spark generator | [50 W 10 ohm aluminum housed wirewound power resistor (2 pack)](https://www.amazon.com/dp/B0DFBGHB8K) | 1 | Rear-left corner of the rear 2020 bar; hold-down needed | $7.09 | verified |
 | Spark generator | [4.7 uF 250 V polypropylene film capacitor (10 pack)](https://www.amazon.com/dp/B0GSZKF2HK) | 2 | Power perfboard in r3_17a | $8.97 | verified |
 | Spark generator | [1% metal film resistor assortment, 1 ohm to 10 M ohm (500 pcs)](https://www.amazon.com/dp/B0D4QFB2WD) | 6 | Logic perfboard (1x 10 ohm, 3x 10k, 2x 220k) | $7.97 | verified |
 | Spark generator | [5x7 cm double-sided perfboard prototype boards (15 pack)](https://www.amazon.com/dp/B0H3PPG6NP) | 2 | Logic board + Power board in r3_17a (64 x 40.5 mm holes) | $6.49 | verified |
@@ -150,7 +172,7 @@ The machine-readable list is [bom/BOM.csv](bom/BOM.csv). A prose version is [bom
 | Printed parts | ABS filament (1.75 mm) for enclosure and structural/heat-resistant parts | ~550 g est. | All r3_* printed parts (enclosure alone is ~153 g) | TBD | unverified price/link |
 
 
-Verified line total: **$408.94**, excluding tax and the brass-wire shipping charged at checkout. Unverified lines are not included in that total.
+Verified line total: **$423.43**, excluding tax and the brass-wire shipping charged at checkout. Unverified lines are not included in that total.
 
 Still unverified:
 
@@ -250,6 +272,7 @@ G1 Y-5 F200     ; jog Y by -5 mm
 - **No limit switches yet.** Mechanical switches and printed mounts are [#3](https://github.com/pinkMlst/desktop-wire-edm/issues/3). XY-only homing is [#4](https://github.com/pinkMlst/desktop-wire-edm/issues/4). Pico touch-off on Probe/SCL is [#5](https://github.com/pinkMlst/desktop-wire-edm/issues/5).
 - **Soft limits are larger than measured travel.** $130=150 and $131=110, while measured travel is about 145 x 98 mm. See [#7](https://github.com/pinkMlst/desktop-wire-edm/issues/7).
 - **r3_05 drop leg stiffness.** The drive-side riser now carries the table alone. See [#8](https://github.com/pinkMlst/desktop-wire-edm/issues/8).
+- **50 W resistor needs a hold-down.** Rev 3.8z8 removed the r3_16 resistor clip and its M3x8 screw and M3 sliding T-nut. The resistor remains on the rear-left corner of the rear bar, but its mounting ears do not line up with that bar's top slot. See [#9](https://github.com/pinkMlst/desktop-wire-edm/issues/9).
 
 ## Repository layout
 

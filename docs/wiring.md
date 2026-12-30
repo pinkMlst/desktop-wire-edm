@@ -33,7 +33,7 @@ flowchart LR
 
 Keep the high-current spark loop short, neat, and isolated from the aluminum frame:
 
-1. **DROK `+` -> 50 W 10 ohm resistor** (mounted on the rear 2020 bar via `r3_16` for heatsinking).
+1. **DROK `+` -> 50 W 10 ohm resistor** (located on the rear-left corner of the rear 2020 bar for heatsinking; needs a hold-down, see [#9](https://github.com/pinkMlst/desktop-wire-edm/issues/9)).
 2. **50 W 10 ohm resistor output -> HV Node**, which connects together:
    - Both **4.7 uF 250 V polypropylene film capacitors** in parallel (9.4 uF total, other side to star GND).
    - **Workpiece (+)** lead (18 AWG red to workpiece clamp).

@@ -1,13 +1,13 @@
 import math
 """Rev 3 (portrait tank) printable parts (engineering frame, nominal pose) + export with support-free print orientations."""
 import sys, json
-sys.path.insert(0, "project files")
+sys.path.insert(0, ".")
 from r3_lib import *
 from r3_lib import _ccw
 
 # ================= 04y Y rear end block (Rev 2 04 block, trimmed for the butt-jointed bar_L) =================
 def build_04y():
-    sys.path.insert(0, "project files")
+    sys.path.insert(0, "../../history/rev2")
     import scene_rev2 as sr
     m04 = sr.unprint("04_608zz_end_block_x2.stl", [[0,-1,0],[0,0,1],[-1,0,0]], [0,0,313])
     p04 = from_tm(sr.place(m04, sr.Rz(90), (10.0, 0, 0)))
@@ -1069,23 +1069,8 @@ import rev33_parts as R33
 import motor_mounts33 as MM
 LOCAL07B = ("r3_07b_edge_clamp_bar_x2.stl", build_07b, "flat", 2)
 LOCAL07C = ("r3_07c_small_part_crossbar_x1.stl", build_07c, "flat", 1)
-# ================= 16 resistor hold-down clip (Rev 3.4) =================
-def build_16():
-    """Rev 3.4 ABS hold-down clip for the square RX24 on the rear-left corner of bar_Rr.
-    Strap over the resistor top (Z 35..38), bolted at X 45 into the bar_Rr top T-slot; rear leg hooks into the rear side slot,
-    front leg (X 21..26, past the end of bar_L) hooks into the front side slot. Prints strap-top down? -> flat, top face on bed."""
-    m = box(-27.0, 40.0, 323.5, 336.5, 35.0, 38.0)
-    m += box(38.0, 52.0, 323.5, 336.5, 20.0, 38.0)
-    m -= box(38.0, 40.0, 323.0, 337.0, 20.0, 27.0)
-    m -= cyl_z(3.4, 19.0, 39.0, 45.0, 330.0)
-    m -= cyl_z(6.2, 35.0, 39.0, 45.0, 330.0)
-    m += box(5.0, 12.0, 340.2, 343.7, 8.0, 38.0)
-    m += box(5.0, 12.0, 338.4, 340.2, 8.0, 11.5)
-    m += box(5.0, 12.0, 330.0, 343.7, 35.0, 38.0)
-    m += box(21.0, 26.0, 316.3, 319.8, 8.0, 38.0)
-    m += box(21.0, 26.0, 319.8, 321.6, 8.0, 11.5)
-    m += box(21.0, 26.0, 316.3, 330.0, 35.0, 38.0)
-    return m
+# ================= 16 retired (Rev 3.8z8) =================
+# Definition archived in history/removed_r3_16_resistor_clip/retired_build_r3_16.py.txt.
 
 # ================= 18 outside corner bracket, rear-left base corner (, approved Dec 27 2026) =================
 # Frame coords: X right, Y rear, Z up, mm. Base bars Z 0..20, bar_L X 0..20, bar_Rr Y 320..340.
@@ -1142,7 +1127,7 @@ PARTS = [
     ("r3_14_logic_box_lid_x1.stl",                  R33.build_14, "yrear", 1),
     ("r3_15a_uno_enclosure_base_x1.stl",            R33.build_15a, "flat", 1),
     ("r3_15b_uno_enclosure_lid_x1.stl",             R33.build_15b, "upside", 1),
-    ("r3_16_resistor_clip_x1.stl",                  build_16, "upside", 1),
+    # Rev 3.8z8: r3_16 resistor clip retired; excluded from active builds.
     ("r3_18_outside_corner_bracket_x1.stl",         build_18, "flat", 1),
 ]
 def _orient(eng, orient):

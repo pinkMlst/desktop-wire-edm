@@ -1,7 +1,7 @@
 """Rev 3.2: internal electronics of the Logic and Power enclosures, external resistor, 12 V supply/distribution, pump, label anchors.
 World frame: X right, Y rear, Z up. Boxes are vertical: the board plane is X-Z, board top surface at Y 362.0, components grow to +Y."""
 import sys, math
-sys.path.insert(0, "project files")
+sys.path.insert(0, ".")
 from r3_lib import *
 
 YB0, YB1 = 360.4, 362.0          # perfboard Y (printed standoffs 8 mm above the box floor at Y 352.4)
@@ -137,13 +137,8 @@ BOX_SH = (-6.0, -10.0, -24.0)   # Logic / Power electronics were drawn in the ol
 def external_items():
     it = {}
     body, lugs = res_local()
-    it["res50w"] = (res_world(body + lugs), "#d4a017", "RX24 50 W 10 ohm aluminium-case resistor (gold), square at the rear-left corner of bar_Rr, held by r3_16 clip")
-    # Rev 3.4: resistor square at rear-left, held by the r3_16 clip; one M3 x 8 into the bar_Rr top T-slot at X 45
-    px, py = 45.0, 330.0
-    sc_ = cyl_z(3.0, 14.0, 35.0, px, py, 16) + cyl_z(5.5, 35.0, 37.3, px, py, 20)
-    tn = box(px - 5.0, px + 5.0, py - 3.0, py + 3.0, 14.0, 16.4) - cyl_z(3.0, 13.0, 17.0, px, py, 16)
-    it["res_screws"] = (sc_, "#868e96", "M3 x 8 screw of the r3_16 resistor clip into the bar_Rr top T-slot")
-    it["res_tnuts"] = (tn, "#adb5bd", "M3 sliding T-nut of the r3_16 resistor clip")
+    it["res50w"] = (res_world(body + lugs), "#d4a017", "RX24 50 W 10 ohm aluminium-case resistor (gold), square at the rear-left corner of bar_Rr")
+    # Rev 3.8z8: the r3_16 clip and its screw and T-nut at (45, 330) are removed.
     it["s12"] = (box(-45.0, 40.0, 437.0, 492.0, -5.0, 27.0), "#495057", "12 V 2 A supply (85 x 55 x 32)")
     # Rev 3.3: 12 V distribution = two 5-port Wago 221-415 lever nuts stacked (+12 V low, GND high); ports face -Y, 6 mm pitch
     WX0, WX1 = -100.0, -70.0
