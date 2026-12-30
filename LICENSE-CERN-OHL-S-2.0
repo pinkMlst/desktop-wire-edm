@@ -1,0 +1,13 @@
+CERN Open Hardware Licence Version 2 - Strongly Reciprocal (CERN-OHL-S-2.0)
+
+Hardware designs, CAD script output geometry, and STL files in this repository
+(under cad/stl/ and mechanical hardware layouts) are licensed under the
+CERN Open Hardware Licence Version 2 - Strongly Reciprocal (CERN-OHL-S-2.0).
+
+Full license text: https://ohwr.org/cern_ohl_s_v2.txt
+
+Summary:
+- You may study, modify, distribute, and manufacture the hardware designs.
+- If you distribute modified designs or products made from modified designs,
+  you must make the modified design sources available under CERN-OHL-S-2.0.
+- Provided "as is", without warranty of any kind.

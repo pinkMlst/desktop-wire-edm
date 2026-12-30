@@ -1,0 +1,22 @@
+# Desktop Wire EDM - Verified GRBL 1.1 Settings
+# Hardware: Arduino Uno R3 + CNC Shield V3 + 2x A4988 (all 3 microstep jumpers installed = 1/16 step)
+# Mechanics: NEMA 17 (200 steps/rev) + Tr8x2 lead screws (2 mm/rev)
+# Steps/mm = (200 * 16) / 2 = 1600 steps/mm
+
+$1=25        # Step idle delay (ms)
+$100=1600    # X steps/mm (1/16 microstep on Tr8x2)
+$101=1600    # Y steps/mm (1/16 microstep on Tr8x2)
+$110=300     # X max rate (mm/min)
+$111=300     # Y max rate (mm/min)
+$120=20      # X acceleration (mm/sec^2)
+$121=20      # Y acceleration (mm/sec^2)
+$130=150     # X max travel (mm) - measured physical ~145 mm, usable ~139 mm
+$131=110     # Y max travel (mm) - measured physical ~98 mm, usable ~92 mm
+
+# Axis direction conventions:
+# +X moves toward the Y motor
+# +Y moves away from the Y motor
+#
+# Feed Hold behavior:
+# Pulling CNC Shield Hold LOW pauses motion, but GRBL does NOT auto-resume when Hold releases.
+# Send '~' (Cycle Start) over serial to resume.
