@@ -2,7 +2,15 @@
 
 Dated design history of the desktop wire EDM, newest first. Each entry is taken from [cad/MANIFEST.md](cad/MANIFEST.md), which remains the detailed engineering record (dimensions, checks, and file checksums). Superseded files live under [history/](history/).
 
-Current CAD: **Rev 3.8z9** assembly (Y idler side and resistor clip removed) with the **Rev 3.8w2** upper nozzle holder r3_08c. The lower arm r3_09 remains **Rev 3.8w**.
+Current CAD: **Rev 3.8z9** assembly (Y idler side and resistor clip removed) with the **Rev 3.8w4** upper nozzle holder r3_08c. The lower arm r3_09 remains **Rev 3.8w**.
+
+## 2026-12-31: Rev 3.8w3 and Rev 3.8w4: r3_08c extended F4 slot and straight cheek front
+
+- **Rev 3.8w3:** Extended the F4 adjustment slot rearward, changing the range from Y 170.40 to 174.00 into Y 170.40 to 175.00, so the rear end sits directly below F3. Replaced the curved upper cheek blend with a straight slope down to the vertical front edge. See the [Rev 3.8w3 drawing](docs/drawings/r3_08c_rev38w3.png).
+- **Rev 3.8w4:** The cheek front is one straight line, tangent from the F3 ear to the R 4 bottom corner, with a 2.52 mm minimum wall. See the [Rev 3.8w4 drawing](docs/drawings/r3_08c_rev38w4.png).
+- Entry angles are 8.008 to 14.931 deg with 623 pulleys and 6.776 to 13.708 deg with F693ZZ bearings and 0.25 mm wire.
+- At the rear end, wire clearance is 1.25 mm with F693ZZ bearings but is tight (0.1 mm) with 623 pulleys.
+- Rev 3.8w4 is accepted and is printing in Hyper PLA together with r3_09 Rev 3.8w.
 
 ## 2026-12-30: Rev 3.8z9: deeper enclosure for the Uno stack
 

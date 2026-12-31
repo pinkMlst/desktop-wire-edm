@@ -315,7 +315,7 @@ def build(variant="plate", orient="ccw"):
     add("bolt_F3", cyl_x(3.0, XC-12.0, XC+2.4, F3_Y, F3_Z, 24) + cyl_x(5.5, XC-13.5, XC-12.0, F3_Y, F3_Z, 24), "hw", COL["hw"], "x", "M3x16 F3 axle bolt (cantilever)", G)
     add("nut_F3", tube_x(6.0, 3.0, XC+2.4, XC+4.6, F3_Y, F3_Z, 6), "hw", COL["hw"], "x", "M3 nut (F3)", G)
     #  (Rev 3.8u): second upper pulley F4, same 623 V-groove pulley, M3x16 cantilever axle and M3 nut as F3
-    add("pul_F4", cyl_x(2*F_R, XC-F_W/2, XC+F_W/2, B.F4_Y_LD137, B.F4_Z_LD137, 48) - cyl_x(3.0, XC-3, XC+3, B.F4_Y_LD137, B.F4_Z_LD137, 24), "hw", "#e9ecef", "x", "F4 623 V-groove pulley (second upper guide, Rev 3.8w2: adjustable along Y 170.40..174.00)", G)
+    add("pul_F4", cyl_x(2*F_R, XC-F_W/2, XC+F_W/2, B.F4_Y_LD137, B.F4_Z_LD137, 48) - cyl_x(3.0, XC-3, XC+3, B.F4_Y_LD137, B.F4_Z_LD137, 24), "hw", "#e9ecef", "x", "F4 623 V-groove pulley (second upper guide, Rev 3.8w4: adjustable along Y 170.40..175.00)", G)
     add("bolt_F4", cyl_x(3.0, XC-12.0, XC+2.4, B.F4_Y_LD137, B.F4_Z_LD137, 24) + cyl_x(5.5, XC-13.5, XC-12.0, B.F4_Y_LD137, B.F4_Z_LD137, 24), "hw", COL["hw"], "x", "M3x16 F4 axle bolt (cantilever)", G)
     add("nut_F4", tube_x(6.0, 3.0, XC+2.4, XC+4.6, B.F4_Y_LD137, B.F4_Z_LD137, 6), "hw", COL["hw"], "x", "M3 nut (F4)", G)
     # take-up

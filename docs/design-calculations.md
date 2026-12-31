@@ -57,13 +57,18 @@ The firmware compares average drain voltage with average HV voltage.
 
 The 0.6 V offset measured with the HV supply off is well below 15 V, so it stays in the "no HV" state.
 
-## Upper nozzle entry angle, Rev 3.8w2
+## Upper nozzle entry angle, Rev 3.8w4
 
-The shortened F4 slot on r3_08c gives an F4 axle travel of Y 170.40 to 174.00 mm (3.60 mm). With the retained 623 V-groove pulleys, the nozzle entry angle is 8.008 deg at Y 170.40 and 13.447 deg at Y 174.00.
+The F4 slot on r3_08c gives an F4 axle travel of Y 170.40 to 175.00 mm (4.60 mm) at Z 145.0. The slot is 3.4 mm wide with R 1.7 rounded ends. At the rear end, Y 175.00, the F4 axle sits directly below the F3 hole.
 
-A separate check with F693ZZ guide bearings (8 mm running diameter, 9.5 mm flange) found the bearings and wire clear at both ends. With 0.25 mm wire on the 8 mm running surface, the entry angle would be about 6.776 to 12.221 deg.
+| Guide at F3 and F4 | Entry angle at Y 170.40 | Entry angle at Y 175.00 |
+| --- | --- | --- |
+| 623 V-groove pulleys | 8.008 deg | 14.931 deg |
+| F693ZZ, 0.25 mm wire on the 8 mm running surface | 6.776 deg | 13.708 deg |
 
-The slot was shortened because the forward half was not needed for the chosen adjustment range, and filling it leaves a solid cheek.
+At the rear end, wire clearance to the column is 1.251 mm with F693ZZ bearings and 0.25 mm wire, but only 0.100 mm with 623 pulleys and the modeled 0.8 mm supply wire. Check wire tracking before using the rear end with 623 pulleys. Both types of guide clear the cheek by 0.40 mm.
+
+The cheek front of Rev 3.8w4 is one straight line from (Y 168.013, Z 175.422) to (Y 166.007, Z 142.242), tangent to the R 7 F3 ear and to the R 4 bottom corner. The minimum wall between this edge and the F4 slot is 2.52 mm, above the required 2.0 mm.
 
 ## Arm stiffness (from cad/analysis/stiffness.json)
 

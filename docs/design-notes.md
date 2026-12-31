@@ -1,6 +1,6 @@
 # Engineering Design Notes and Lessons Learned
 
-Key mechanical, electrical, and DFM decisions recorded across Rev 3.3 through Rev 3.8z7 and Rev 3.8w2:
+Key mechanical, electrical, and DFM decisions recorded across Rev 3.3 through Rev 3.8z7 and Rev 3.8w4:
 
 ## Mechanical and Structural
 
@@ -8,7 +8,7 @@ Key mechanical, electrical, and DFM decisions recorded across Rev 3.3 through Re
 - **M3 captive nuts everywhere structural:** Early testing showed self-tapping into structural plastic strips under load. Every structural printed joint now uses M3 captive hex nuts (5.80 to 5.90 mm AF slots for ~5.43 mm nuts) with bolt stack-ups within M3 x 20 mm. Self-tapping is reserved strictly for light board/lid mounts in the enclosure.
 - **Direct-drive 12 mm take-up spool (`r3_10d`):** An earlier 4:1 printed spur-gear reducer (Rev 3.7) was removed in favor of a tiny 12 mm barrel / 18 mm flange direct-drive spool on the 5840-31ZY 60 RPM worm gear motor plus a 12 V PWM speed controller. Opening the `r3_10` bracket shaft bore to 20.0 mm lets the spool slide straight through during assembly.
 - **Lower underwater wire guide (`r3_09`):** Replaced dual retainer flanges with a single glued outer-race V-groove sleeve (`r3_09d`) on the 608-2RS full ceramic bearing, paired with modular inner-race spacers (`r3_09e`, 1.0 to 5.4 mm) so vertical wire alignment can be dialed in without reprinting the lower arm. Rev 3.8w adds a large R 13.4 mm corner fillet to strengthen the rear-pulley channel.
-- **Upper nozzle wire entry (`r3_08c`):** Press-fit MK8 0.4 mm hardened steel nozzle (6.2 mm AF hex boss) with two F693ZZ flanged bearings on M3 axles (one fixed, one slotted in Rev 3.8w) to control wire entry angle and ensure reliable electrical contact.
+- **Upper nozzle wire entry (`r3_08c`):** Press-fit MK8 0.4 mm hardened steel nozzle (6.2 mm AF hex boss) with two F693ZZ flanged bearings on M3 axles (one fixed, one slotted in Rev 3.8w) to control wire entry angle and ensure reliable electrical contact. In Rev 3.8w3 the F4 slot was extended rearward to Y 175.00 so the axle can sit directly below F3. Rev 3.8w4 makes the cheek front one straight line, tangent to the F3 ear and the R 4 bottom corner, with a minimum wall of 2.52 mm.
 - **Supply spool cradle (`r3_08f`):** Widened to a 51 mm inner gap for 45 mm spools, located on the carriage saddle with 2x 5x16 mm steel dowel pins in 5.60 mm chamfered open slots.
 
 ## Unified 3-Board ABS Enclosure (`r3_17a` / `r3_17b`, Rev 3.8z9)

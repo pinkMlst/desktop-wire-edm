@@ -7,7 +7,7 @@
 <p align="center">
   <img alt="Status: work in progress" src="https://img.shields.io/badge/status-work%20in%20progress-orange">
   <img alt="CAD: Rev 3.8z9" src="https://img.shields.io/badge/CAD-Rev%203.8z9-blue">
-  <img alt="Nozzle holder: Rev 3.8w2" src="https://img.shields.io/badge/nozzle%20holder-Rev%203.8w2-blue">
+  <img alt="Nozzle holder: Rev 3.8w4" src="https://img.shields.io/badge/nozzle%20holder-Rev%203.8w4-blue">
   <img alt="Code license: MIT" src="https://img.shields.io/badge/code-MIT-green">
   <img alt="Hardware license: CERN-OHL-S-2.0" src="https://img.shields.io/badge/hardware-CERN--OHL--S--2.0-green">
   <img alt="Docs license: CC BY-SA 4.0" src="https://img.shields.io/badge/docs-CC%20BY--SA%204.0-green">
@@ -52,7 +52,7 @@ This repository is meant to be built on. It includes the current CAD, the source
 Current CAD:
 
 - Assembly scene: **Rev 3.8z9**, with the Y idler r3_06 and the r3_16 resistor clip removed.
-- Upper nozzle holder r3_08c: **Rev 3.8w2**, the shortened F4 slot.
+- Upper nozzle holder r3_08c: **Rev 3.8w4**, with a single straight cheek front and the F4 slot extended to sit directly below F3. Printing now in Hyper PLA together with lower arm r3_09 Rev 3.8w.
 - Lower arm r3_09: **Rev 3.8w**.
 - Unified enclosure: **Rev 3.8z9**, 180.0 x 58.2 x 86.0 mm outer size (X width x Y depth x Z height).
 
@@ -64,13 +64,13 @@ See [CHANGELOG.md](CHANGELOG.md) for dated changes and [ROADMAP.md](ROADMAP.md) 
 | --- | --- |
 | ![Rear view](docs/images/render_full_machine_rear.png) | ![X gantry](docs/images/render_x_gantry.png) |
 
-| Nozzle holder, Rev 3.8w2 | Enclosure open, Rev 3.8z9 |
+| Nozzle holder, Rev 3.8w4 | Enclosure open, Rev 3.8z9 |
 | --- | --- |
 | ![Nozzle holder](docs/images/render_nozzle_holder.png) | ![Enclosure open](docs/images/render_enclosure_open.png) |
 
-| Nozzle holder drawing, Rev 3.8w2 | Enclosure drawing, Rev 3.8z9 |
+| Nozzle holder drawing, Rev 3.8w4 | Enclosure drawing, Rev 3.8z9 |
 | --- | --- |
-| ![Nozzle drawing](docs/drawings/r3_08c_rev38w2.png) | ![Enclosure drawing](docs/drawings/r3_17_uno_depth_rev38z9.png) |
+| ![Nozzle drawing](docs/drawings/r3_08c_rev38w4.png) | ![Enclosure drawing](docs/drawings/r3_17_uno_depth_rev38z9.png) |
 
 | Lower arm, Rev 3.8w | Perfboard layout |
 | --- | --- |

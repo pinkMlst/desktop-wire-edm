@@ -32,7 +32,7 @@ Lesson: print the captive-nut coupon before a structural part, and keep structur
 
 ## Nozzle contact
 
-The wire only made reliable electrical contact with the nozzle when pressed against it, because the nozzle hole is larger than the wire. Offsetting the nozzle was rejected because it would tilt the wire away from vertical. The chosen fix is a second guide bearing so the wire is deflected into the nozzle. Rev 3.8w2 is the shortened F4 slot for that adjustment.
+The wire only made reliable electrical contact with the nozzle when pressed against it, because the nozzle hole is larger than the wire. Offsetting the nozzle was rejected because it would tilt the wire away from vertical. The chosen fix is a second guide bearing so the wire is deflected into the nozzle. Rev 3.8w2 removed the unused forward half of the F4 slot. The current Rev 3.8w4 extends that slot rearward, giving a range of Y 170.40 to 175.00 and aligning the rear position directly below F3. Its cheek front is a single straight line tangent to the retained upper and lower curves. At the rear end, wire clearance is 1.25 mm with F693ZZ bearings but only 0.10 mm with 623 pulleys, so check clearance again when extending an adjustment slot.
 
 ## Lower ceramic guide
 

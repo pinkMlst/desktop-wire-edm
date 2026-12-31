@@ -1,3 +1,32 @@
+## Rev 3.8w4 (Dec 30 2026): r3_08c single straight cheek front
+- Previous public Rev 3.8w2 files are in history/snapshots/before_rev38w4_single_straight_cheek_20261231/.
+- Based on the designer's markup. Edited canonical build_rev3.py; scene_rev3.py label updated.
+- Removed the intermediate kink and the separate vertical front edge. The entire front of the cheek is one straight line from (Y 168.013, Z 175.422) to (Y 166.007, Z 142.242), tangent to the retained R 7 F3 ear at the top and to the retained R 4 bottom corner (centre Y 170.00, Z 142.00) at the bottom. The upper F3 ear, bottom Z 138.00, R 4 corner and R 2 root fillet are retained. The new straight edge joins the ear directly and smoothly, above which the ear is unchanged.
+- F4 slot unchanged: axle center Y 170.40..175.00 at Z 145.0, width 3.40 mm, R 1.7 ends, cut Y 168.70..176.70. Entry angles unchanged: 623 pulleys 8.008 to 14.931 deg; F693ZZ with 0.25 mm wire 6.776 to 13.708 deg.
+- Minimum wall 2.518 mm perpendicular to the new front edge, was 2.70 mm. This is above the required 2.0 mm, so the line was not pivoted.
+- Rechecked both slot ends. 623 pulleys, full modeled 0.8 mm supply wire: clearance to holder 1.400 mm front and 0.100 mm rear. F693ZZ with 0.25 mm wire: 2.275 mm front and 1.251 mm rear; F693ZZ flange envelope with 0.25 mm wire: 2.275 mm front and 0.500 mm rear. All F3 and F4 pulley and bearing flanges remain 0.400 mm from the cheek, with zero overlap. The pre-existing tight rear clearance near the column remains. The same conservative F693ZZ flange envelope with 0.8 mm display wire still overlaps by 0.004 mm3 at the rear end.
+- Machine travel checked at both slot ends at nine positions: no new overlaps.
+- r3_08c_upper_nozzle_holder_x1.stl MD5 45a13f17749dd0c10957044894205652 (was dabb85ed250a4ecafdc310d3bf04da29), 26.578 cm3 (was 26.790). Print extents 43.5 x 90.0 x 24.0, orientation and origin unchanged (xface). Watertight, consistent winding, 1 body, no overhangs needing support.
+- cad/scripts/build_rev3.py MD5 3bdb0dc7ba44bf7cadd9e2753a7c5034; cad/scripts/r3_lib.py MD5 f0121b434f17acb58d0593f4df6353e2; cad/scripts/scene_rev3.py MD5 774f9e40a4ab2ca0d43f83d6f2831438; cad/viewer/viewer_scene.json MD5 1c6fa5f7eb0a12b2bd6b08a146e06733; cad/viewer/wire_edm_rev35_x_gantry_viewer.html MD5 f37a6de59f90ec6ba265c9d4d65b3aa6.
+- Updated the viewer scene and the offline X-gantry viewer.
+- Drawing: docs/drawings/r3_08c_rev38w4.png.
+- Rev 3.8w4 accepted and printing in Hyper PLA together with lower arm r3_09 Rev 3.8w.
+
+## Rev 3.8w3 (Dec 30 2026): r3_08c straight cheek front and extended F4 idler slot
+- Intermediate revision between Rev 3.8w2 and Rev 3.8w4; superseded by Rev 3.8w4.
+- Based on the designer's markup. Edited canonical build_rev3.py; scene_rev3.py label updated.
+- Cheek X 138.0..147.6, 9.6 mm thick. The curved front blend is replaced by one straight line from the F3 ear at about (Y 168.26, Z 176.90) to the vertical front edge at (Y 166.00, Z 164.00). R 1 concave fillet at the F3 ear and R 1 convex fillet at the vertical front edge. Retained R 4 bottom corner, bottom Z 138.00 and R 2 root fillet.
+- F4 axle center range Y 170.40..175.00 (4.60 mm travel), Z 145.0. Rear axle position is directly below the F3 hole at Y 175.00. Slot width 3.40 mm, rounded ends R 1.7; cut extents Y 168.70..176.70.
+- Minimum wall around the slot 2.70 mm at the front; 5.30 mm to the bottom; 3.93 mm from the slot to the rear D-column. The slot does not enter the column or the nozzle bore.
+- Entry angles: 623 V-groove pulleys 8.008 to 14.931 deg. F693ZZ (8 mm running diameter, 0.25 mm wire) 6.776 to 13.708 deg; F693ZZ flange envelope 7.835 to 14.759 deg.
+- Wire clearance to holder with 623 pulleys and the modeled 0.8 mm supply wire: 1.400 mm at the front end, 0.100 mm at the rear end near the column. F693ZZ with 0.25 mm wire: 2.275 mm front, 1.251 mm rear; with the F693ZZ flange envelope, 2.275 mm front and 0.500 mm rear. A conservative F693ZZ flange envelope with 0.8 mm display wire overlaps the holder by 0.004 mm3 at the rear end.
+- Checked both slot ends and intermediate positions, and both ends at nine machine positions covering X offsets -70..70 mm and Y offsets -53.75..53.75 mm: no unintended overlaps for the normal 623 and F693ZZ cases. F3 and F4 pulley flanges and F693ZZ bearing flanges remain 0.40 mm from the cheek. Rear-end clearance to the column is tight; check wire tracking before using the full rear end.
+- F4 hardware unchanged: 623 V-groove pulley, M3x16, M3 nut and one M3 washer.
+- r3_08c_upper_nozzle_holder_x1.stl MD5 dabb85ed250a4ecafdc310d3bf04da29 (was 4a0d73c7da0d273397ffa3a16241ddc3), 26.790 cm3 (was 26.800). Print extents 43.5 x 90.0 x 24.0, orientation and origin unchanged (xface). Watertight, consistent winding, 1 body, no overhangs needing support.
+- Updated the viewer scene and the offline X-gantry viewer.
+- Drawing: docs/drawings/r3_08c_rev38w3.png.
+- Intermediate design, superseded by Rev 3.8w4.
+
 ## Rev 3.8z9 (Dec 30 2026): deeper unified enclosure for the Uno stack
 - Previous files are in history/snapshots/before_rev38z9_uno_depth_20261230/. Updated the enclosure source following cancellation of the previous enclosure print.
 - Rev 3.8z9: the enclosure is 10.0 mm deeper, with an outer depth of 58.2 mm (was 48.2 mm). The rim is Y 395.4 and the lid outside is Y 398.2. The Uno PCB bottom remains at Y 353.2, giving 42.2 mm to the lid underside. The measured Uno stack is shown as a 36.0 mm envelope, with a separate 5.0 mm wire-bend zone that ends 1.2 mm below the lid. The back plate, Uno 10 mm standoffs, Logic/Power 12 mm standoffs, board positions, PWM controller and 2.6 mm pilots are unchanged. Cable ports, partitions, lid bosses, pinch tabs and the lid bus moved 10.0 mm with the rim. The two USB opening floors remain aligned with their fixed connectors. The PWM retaining tabs extend from the new lid back to the unchanged PWM controller. Both flat 18 mm capacitors and the heatsink are at least 20.6 and 21.1 mm below the lid underside, respectively. Sliced ABS: 170.58 g at 30% gyroid (base 129.90 g, lid 40.68 g), 174.30 g at 40%; no supports.

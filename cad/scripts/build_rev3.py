@@ -734,8 +734,8 @@ def build_08c():
 F4_Y_LD137 = 170.40           # nominal position, 8.0 deg nozzle entry
 F4_Z_LD137 = 145.0
 F4_SLOT_Y0_LD137 = 170.40     # Rev 3.8w2: axle centre range starts at the nominal position
-F4_SLOT_Y1_LD137 = 174.00     # rear end limited by wire clearance to the column
-F4_CHEEK_FRONT_LD137 = 166.00 # Rev 3.8w2: 2.70 mm in front of the slot at its front end
+F4_SLOT_Y1_LD137 = F3_Y       # Rev 3.8w3: rear axle centre directly below the F3 hole centre
+F4_CHEEK_FRONT_LD137 = 166.00 # locates the retained bottom corner centre at Y 170.00
 F4_CHEEK_BOT_LD137 = 138.0
 F4_CHEEK_BACK_LD137 = 190.0
 F4_CHEEK_BOT_R_LD137 = 4.0
@@ -748,17 +748,26 @@ def f4_slot_ld137():
     return Manifold.batch_hull([cyl_x(M3, a, b, y0, z), cyl_x(M3, a, b, y1, z)])
 
 def cheek_f4_ld137():
-    """Rev 3.8w2 solid slab with front edge Y 166.00, matching the shortened F4 slot near the designer's drawn outline.
-    A tangent S blend joins it to the front of the F3 ear at (Y 168, Z 175)."""
+    """Rev 3.8w4 solid slab: one straight front edge, tangent to the retained R 7 F3 ear arc
+    at the top and to the retained R 4 bottom corner at the bottom."""
     yf, zb, yk = F4_CHEEK_FRONT_LD137, F4_CHEEK_BOT_LD137, F4_CHEEK_BACK_LD137
     rb = F4_CHEEK_BOT_R_LD137
-    y3, z3 = F3_Y - 7.0, F3_Z
-    p0 = np.array([y3, z3]); p1 = np.array([y3, z3 - 6.0])
-    p2 = np.array([yf, z3 - 7.0]); p3 = np.array([yf, z3 - 13.0])
-    blend = [tuple((1-t)**3*p0 + 3*(1-t)**2*t*p1 + 3*(1-t)*t**2*p2 + t**3*p3) for t in np.linspace(0.0, 1.0, 65)]
-    # bottom front corner: from the front edge down and back to the horizontal bottom
-    corner = [(yf + rb + rb*math.cos(a), zb + rb + rb*math.sin(a)) for a in np.linspace(math.pi, 1.5*math.pi, 49)]
-    prof = [(yk, z3)] + [tuple(map(float, q)) for q in blend] + corner + [(yk, zb)]
+    C = np.array([F3_Y, F3_Z], float)
+    ear_r = 7.0
+    Bc = np.array([yf + rb, zb + rb], float)
+
+    # Outward normal of the front common tangent: (C - Bc) dot no = rb - ear_r.
+    v = C - Bc
+    ang = math.atan2(v[1], v[0])
+    off = math.acos((rb - ear_r) / float(np.linalg.norm(v)))
+    no = next(n for n in [np.array([math.cos(ang + sg * off), math.sin(ang + sg * off)])
+                          for sg in (-1, 1)] if n[0] < 0)
+    top = C + ear_r * no
+    bot = Bc + rb * no
+    a0 = math.atan2(bot[1] - Bc[1], bot[0] - Bc[0]) % (2.0 * math.pi)
+    corner = [(float(Bc[0] + rb * math.cos(a)), float(Bc[1] + rb * math.sin(a)))
+              for a in np.linspace(a0, 1.5 * math.pi, 49)]
+    prof = [(yk, float(top[1])), tuple(map(float, top))] + corner + [(yk, zb)]
     slab = prism_yz(prof, XC - 12.0, XC - 2.4)
 
     # Concave fillet beneath the cheek where its horizontal bottom meets the curved column front.

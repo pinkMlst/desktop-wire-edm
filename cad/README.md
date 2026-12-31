@@ -1,6 +1,6 @@
 # CAD Files and 3D Printing Guide
 
-All mechanical parts are generated parametrically in Python using `manifold3d`, `trimesh`, and `numpy`. The `stl/` directory contains the current, watertight, support-free print-ready meshes for Rev 3.8z9 assembly, r3_08c Rev 3.8w2, lower arm r3_09 Rev 3.8w, and the unified enclosure Rev 3.8z9.
+All mechanical parts are generated parametrically in Python using `manifold3d`, `trimesh`, and `numpy`. The `stl/` directory contains the current, watertight, support-free print-ready meshes for Rev 3.8z9 assembly, r3_08c Rev 3.8w4, lower arm r3_09 Rev 3.8w, and the unified enclosure Rev 3.8z9.
 
 ## Print Material and Fastener Rules
 
@@ -24,7 +24,7 @@ All mechanical parts are generated parametrically in Python using `manifold3d`, 
 | `r3_07b_edge_clamp_bar_x2.stl` | 2 | Workpiece edge clamp bars |
 | `r3_07c_small_part_crossbar_x1.stl` | 1 | Optional crossbar for clamping small workpieces |
 | `r3_08_moving_c_frame_carriage_x1.stl` | 1 | X-axis moving C-frame carriage (MGN12H) |
-| `r3_08c_upper_nozzle_holder_x1.stl` | 1 | Upper MK8 nozzle holder with F3/F4 guide bearings (Rev 3.8w2, shortened F4 slot) |
+| `r3_08c_upper_nozzle_holder_x1.stl` | 1 | Upper MK8 nozzle holder with F3/F4 guide bearings (Rev 3.8w4, single straight cheek front and extended F4 slot) |
 | `r3_08d_upper_arm_x1.stl` | 1 | Upper C-frame arm |
 | `r3_08e_x_nut_tower_x1.stl` | 1 | X-axis Tr8x2 anti-backlash nut tower |
 | `r3_08f_spool_cradle_x1.stl` | 1 | Supply wire spool cradle (51 mm inner gap, 5.6 mm dowel slots) |

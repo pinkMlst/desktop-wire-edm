@@ -18,4 +18,5 @@ Open work on the desktop wire EDM. Each open item has a GitHub issue.
 - [x] Motion calibration: steps/mm set to 1600 on both axes.
 - [x] Unified 3-board enclosure through Rev 3.8z6.
 - [x] Y idler r3_06 removed from the current scene in Rev 3.8z7 and archived.
-- [x] r3_08c shortened F4 slot chosen, Rev 3.8w2.
+- [x] r3_08c Rev 3.8w4 accepted: F4 slot extended to Y 170.40 to 175.00 and cheek front simplified to one straight tangent line. Printing in Hyper PLA together with r3_09 Rev 3.8w.
+- [x] r3_08c shortened F4 slot chosen, Rev 3.8w2 (superseded by Rev 3.8w4).

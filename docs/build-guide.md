@@ -60,11 +60,11 @@ The current CAD joins the 2020 extrusion with 3D-printed flat plates and M3 slid
 
 ## 6. Wire Path: Upper Nozzle, Lower Ceramic Guide, and Take-Up
 
-1. **Upper nozzle holder (`r3_08c`):** Press-fit the 0.4 mm hardened steel MK8 nozzle into the 6.2 mm hex boss of `r3_08c_upper_nozzle_holder_x1.stl`. Install the **2x uxcell F693ZZ flanged ball bearings** (3 mm ID x 8 mm OD x 4 mm) onto the M3 axles (upper fixed bore F3 and lower slotted bore F4) to guide the wire cleanly into the nozzle mouth at the desired entry angle, then bolt `r3_08c` to `r3_08d`.
+1. **Upper nozzle holder (`r3_08c`):** Press-fit the 0.4 mm hardened steel MK8 nozzle into the 6.2 mm hex boss of `r3_08c_upper_nozzle_holder_x1.stl`. Install the **2x uxcell F693ZZ flanged ball bearings** (3 mm ID x 8 mm OD x 4 mm) onto the M3 axles (upper fixed bore F3 and lower slotted bore F4) to guide the wire cleanly into the nozzle mouth at the desired entry angle, then bolt `r3_08c` to `r3_08d`. Use r3_08c Rev 3.8w4. The F4 axle adjusts from Y 170.40 to 175.00 mm; at Y 175.00 it sits directly below F3. At that rear end, wire clearance to the column is 1.25 mm with F693ZZ bearings and 0.25 mm wire, but only 0.10 mm with 623 pulleys and the modeled 0.8 mm supply wire.
 2. **Lower ceramic guide (`r3_09`):** Glue `r3_09d_ceramic_guide_sleeve_x1.stl` onto the outer race of the **608-2RS full ceramic bearing** (do not glue to the inner race). Mount the bearing on an M8x25 or M8x35 bolt in `r3_09_lower_underpass_arm_x1.stl` using a matched pair of `r3_09e_inner_race_spacer_*.stl` spacers (1.0 to 5.4 mm) to align the cutting wire dead vertical beneath the upper MK8 nozzle.
 3. **Rear pulleys and take-up:** Mount the two `r3_09b_rear_abs_pulley_x2.stl` pulleys along the return path. Bolt the 12 V 5840-31ZY worm gear motor to `r3_10_worm_takeup_bracket_x1.stl` (M4 bolts), slide `r3_10d_direct_drive_takeup_spool_x1.stl` onto the 8 mm double-D shaft (it passes directly through the 20 mm bracket bore), and bolt `r3_10` to `r3_08`.
 
-![Upper Nozzle Holder Rev 3.8w2](drawings/r3_08c_rev38w2.png)
+![Upper Nozzle Holder Rev 3.8w4](drawings/r3_08c_rev38w4.png)
 
 ## 7. Unified 3-Board Enclosure (`r3_17a` / `r3_17b`, Rev 3.8z9)
 
